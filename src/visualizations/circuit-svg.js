@@ -2,7 +2,7 @@
 // el qubit 0 es la línea de arriba). Lo usan el editor y el cuestionario de circuitos.
 
 import { svg } from '../utils/dom.js';
-import { CTRL, TARG } from '../utils/circuit.js';
+import { CTRL, TARG, SWAP, GATES } from '../utils/circuit.js';
 
 const ROW = 46, COL = 54, LEFT = 74, TOP = 26;
 
@@ -30,12 +30,14 @@ export function drawCircuit(n, columns, { measure = true, onCell = null, active 
   }
 
   columns.forEach((col, k) => {
-    const ci = col.indexOf(CTRL), ti = col.indexOf(TARG);
-    if (ci >= 0 && ti >= 0) pic.append(svg('line', { x1: x(k), x2: x(k), y1: y(ci), y2: y(ti), class: 'cs-link' }));
+    // Línea vertical que une los símbolos de una compuerta de varios qubits (●, ⊕, ×).
+    const linked = col.reduce((acc, g, q) => ([CTRL, TARG, SWAP].includes(g) ? [...acc, q] : acc), []);
+    if (linked.length >= 2) pic.append(svg('line', { x1: x(k), x2: x(k), y1: y(Math.min(...linked)), y2: y(Math.max(...linked)), class: 'cs-link' }));
     col.forEach((g, q) => {
       if (g === CTRL) pic.append(svg('circle', { cx: x(k), cy: y(q), r: 6, class: 'cs-ctrl' }));
       else if (g === TARG) pic.append(svg('circle', { cx: x(k), cy: y(q), r: 12, class: 'cs-targ' }), svg('line', { x1: x(k) - 12, x2: x(k) + 12, y1: y(q), y2: y(q), class: 'cs-targ-line' }), svg('line', { x1: x(k), x2: x(k), y1: y(q) - 12, y2: y(q) + 12, class: 'cs-targ-line' }));
-      else if (g) pic.append(svg('rect', { x: x(k) - 15, y: y(q) - 15, width: 30, height: 30, rx: 4, class: `cs-gate g-${g}` }), svg('text', { x: x(k), y: y(q) + 5, class: 'cs-gate-label', 'text-anchor': 'middle' }, g));
+      else if (g === SWAP) pic.append(svg('line', { x1: x(k) - 8, x2: x(k) + 8, y1: y(q) - 8, y2: y(q) + 8, class: 'cs-targ-line' }), svg('line', { x1: x(k) - 8, x2: x(k) + 8, y1: y(q) + 8, y2: y(q) - 8, class: 'cs-targ-line' }));
+      else if (g) pic.append(svg('rect', { x: x(k) - 15, y: y(q) - 15, width: 30, height: 30, rx: 4, class: `cs-gate g-${g}` }), svg('text', { x: x(k), y: y(q) + 5, class: 'cs-gate-label', 'text-anchor': 'middle' }, GATES[g]?.label ?? g));
       if (onCell) pic.append(svg('rect', { x: LEFT + k * COL + 2, y: y(q) - ROW / 2 + 2, width: COL - 4, height: ROW - 4, class: 'cs-hit', tabindex: '0', role: 'button', 'aria-label': `Qubit ${q}, columna ${k + 1}`, onclick: () => onCell(q, k), onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onCell(q, k); } } }));
     });
   });

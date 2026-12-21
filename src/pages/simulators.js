@@ -7,7 +7,6 @@ import { breadcrumbs, setTitle } from '../components/ui.js';
 const PLANNED = [
   ['Plano complejo, vectores y matrices', 4],
   ['Producto tensorial', 4],
-  ['Histogramas y shots', 5],
   ['Teleportación, superdense coding, BB84 y E91', 6],
   ['Amplificación de amplitudes (Grover)', 7],
   ['QFT y búsqueda de período (Shor)', 7],

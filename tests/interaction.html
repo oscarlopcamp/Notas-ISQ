@@ -94,7 +94,7 @@
     await go('#/progreso', () => doc().querySelector('.stat b'));
     check('«Mi progreso» cuenta 1 lección completada', doc().querySelector('.stat b')?.textContent === '1');
     check('«Mi progreso» lista el favorito', doc().querySelector('.page').textContent.includes('¿Cómo representa información'));
-    await go('#/leccion/compuertas-x-h-z', () => doc().querySelector('.pending-note'));
+    await go('#/leccion/numeros-complejos', () => doc().querySelector('.pending-note'));
     check('una lección pendiente lo indica y no muestra contenido provisional', Boolean(doc().querySelector('.pending-note')));
     await go('#/referencias/rfc3629', () => doc().getElementById('ref-rfc3629')?.textContent.includes('Citada en'));
     check('las referencias muestran en qué lección se citan', doc().getElementById('ref-rfc3629')?.textContent.includes('Citada en'));
@@ -338,6 +338,65 @@
     [...cb.querySelectorAll('.cb-palette .chip')].find((c) => c.textContent.startsWith('⊕')).click();
     cb.querySelectorAll('.cs-hit')[4].dispatchEvent(new MouseEvent('click', { bubbles: true })); // columna 3, q0
     check('editor: un ⊕ sin control se señala como error', cb.querySelector('.cb-error').textContent.includes('Columna 3'));
+
+    // ---------- Módulo 3, unidades 3.5 a 3.8 ----------
+    const sphere = () => widgetsByTitle('Compuertas en la esfera')[0];
+    await go('#/leccion/compuertas-x-h-z', () => sphere()?.querySelector('.bs-svg circle'));
+    btn(sphere(), 'H').click(); btn(sphere(), 'Z').click();
+    check('esfera: H y Z desde |0⟩ dan |−⟩', sphere().querySelector('.gs-state').textContent.includes('|−⟩'), sphere().querySelector('.gs-state').textContent);
+    check('esfera: el reto «|−⟩ con dos compuertas» se marca', sphere().querySelector('.ab-challenges li').classList.contains('ok'));
+    await go('#/leccion/compuertas-y-s-t', () => sphere()?.querySelector('.bs-svg circle') && btn(sphere(), 'T'));
+    for (let i = 0; i < 4; i += 1) btn(sphere(), 'T').click();
+    check('esfera: cuatro T llevan |+⟩ a |−⟩ y superan el reto', sphere().querySelector('.gs-state').textContent.includes('|−⟩') && sphere().querySelector('.ab-challenges li').classList.contains('ok'), sphere().querySelector('.gs-state').textContent);
+
+    await go('#/leccion/compuertas-multiqubit', () => widgetsByTitle('Editor de circuitos')[0]?.querySelector('.cs-svg'));
+    const cm = widgetsByTitle('Editor de circuitos')[0];
+    const cmAmps = () => [...cm.querySelectorAll('.qr-row:not(.head)')].map((r) => r.querySelector('.qr-amp b').textContent).join();
+    check('editor multi: CZ entre dos |+⟩ deja negativa solo |11⟩', cmAmps() === '0.500,0.500,0.500,−0.500', cmAmps());
+    const cmSel = cm.querySelector('select');
+    cmSel.value = 'Toffoli: 1 AND 1'; cmSel.dispatchEvent(new Event('change', { bubbles: true }));
+    check('editor multi: el reto de la Toffoli se supera con el ejemplo 1 AND 1', cm.querySelectorAll('.ab-challenges li')[2]?.classList.contains('ok'));
+
+    await go('#/leccion/medicion-cuantica', () => widgetsByTitle('Laboratorio de medición')[0]?.querySelector('.ml-grid'));
+    const ml = widgetsByTitle('Laboratorio de medición')[0];
+    for (let i = 0; i < 5; i += 1) btn(ml, 'Medir en la base +/−').click();
+    const mlDone = [...ml.querySelectorAll('.ab-challenges li')].map((li) => li.classList.contains('ok'));
+    check('medición: |+⟩ da cinco «+» seguidos y la repetición se marca', mlDone[0] && mlDone[2], mlDone.join());
+
+    await go('#/leccion/shots-histogramas', () => widgetsByTitle('Shots e histogramas')[0]?.querySelector('.sh-hist'));
+    const sh = widgetsByTitle('Shots e histogramas')[0];
+    btn(sh, 'Ejecutar').click();
+    const shText = sh.querySelector('.sh-dict').textContent, shNums = [...shText.matchAll(/: (\d+)/g)].map((m) => Number(m[1]));
+    check('shots: el par de Bell solo da 00 y 11, y los recuentos suman 1000', /^counts = \{'00': \d+, '11': \d+\}$/.test(shText) && shNums[0] + shNums[1] === 1000, shText);
+
+    await go('#/leccion/ruido-decoherencia', () => widgetsByTitle('Laboratorio de decoherencia')[0]?.querySelector('.dl-svg path'));
+    const dl = widgetsByTitle('Laboratorio de decoherencia')[0];
+    check('decoherencia: con T1 = 100 µs y 50 µs de espera sigue en 1 el 60,7 %', dl.querySelector('.dl-bar b').textContent === '60,7 %', dl.querySelector('.dl-bar b').textContent);
+    btn(dl, 'Medir 1000 veces con esta espera').click();
+    check('decoherencia: medir añade un punto a cada curva', dl.querySelectorAll('.dl-pt').length === 2);
+
+    await go('#/leccion/qubits-logicos', () => widgetsByTitle('Código de repetición')[0]?.querySelector('.rc-qubit'));
+    const rc = widgetsByTitle('Código de repetición')[0];
+    rc.querySelectorAll('.rc-qubit')[1].click();
+    check('repetición: un error en q1 lo señalan las dos comprobaciones', rc.querySelector('.rc-checks').textContent.includes('corregirá q1'));
+    rc.querySelectorAll('.rc-qubit')[2].click();
+    btn(rc, 'Corregir según las comprobaciones').click();
+    check('repetición: dos errores producen un error lógico y el reto se marca', rc.querySelector('.sc-why').textContent.includes('Error lógico') && rc.querySelector('.ab-challenges li').classList.contains('ok'));
+
+    await go('#/leccion/hardware-cuantico', () => widgetsByTitle('Anatomía de un qubit')[0]?.querySelector('.qa-table dd'));
+    const qa = widgetsByTitle('Anatomía de un qubit')[0];
+    btn(qa.querySelector('.sc-item'), 'Fotónica').click();
+    check('anatomía: el primer escenario es la fotónica', qa.querySelector('.sc-item').classList.contains('ok'));
+
+    await go('#/leccion/sistemas-de-control', () => widgetsByTitle('Enrutador de qubits')[0]?.querySelector('.cr-svg circle'));
+    const cr = widgetsByTitle('Enrutador de qubits')[0];
+    btn(cr, 'Todos con todos (5)').click();
+    btn(cr, 'Aplicar la CNOT').click();
+    check('enrutador: con conectividad total no hace falta ningún SWAP', cr.querySelector('.sc-why').textContent.startsWith('✓'), cr.querySelector('.sc-why').textContent);
+    const shn = widgetsByTitle('Shots e histogramas')[0];
+    shn.querySelector('input[type="checkbox"]').click();
+    btn(shn, 'Ejecutar').click();
+    check('hardware simulado: con ruido aparecen cadenas imposibles (01 o 10)', /'0[1]'|'10'/.test(shn.querySelector('.sh-dict').textContent), shn.querySelector('.sh-dict').textContent);
 
     try { frame.contentWindow.localStorage.removeItem('isq.v1'); } catch {}
     document.body.dataset.status = failed ? 'fail' : 'pass';

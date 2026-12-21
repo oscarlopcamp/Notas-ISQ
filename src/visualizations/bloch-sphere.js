@@ -16,13 +16,13 @@ const rad = (d) => (d * Math.PI) / 180;
 const pct = (p) => `${(p * 100).toLocaleString('es', { maximumFractionDigits: 1 })} %`;
 
 /** Proyección ortográfica: coordenadas de pantalla y profundidad (> 0, delante). */
-function project({ x, y, z }) {
+export function project({ x, y, z }) {
   const x1 = x * Math.cos(AZ) - y * Math.sin(AZ);
   const y1 = x * Math.sin(AZ) + y * Math.cos(AZ);
   return { sx: C + R * y1, sy: C - R * (-Math.sin(EL) * x1 + Math.cos(EL) * z), depth: Math.cos(EL) * x1 + Math.sin(EL) * z };
 }
 
-function circlePath(theta, cls) {
+export function circlePath(theta, cls) {
   // Paralelo de latitud θ: delante, línea continua; detrás, discontinua.
   const parts = [];
   for (let i = 0; i < 72; i += 1) {

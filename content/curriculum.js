@@ -133,30 +133,30 @@ export const modules = [
       {
         title: '3.5 Compuertas cuánticas',
         lessons: [
-          L('compuertas-x-h-z', 'Compuertas X, H y Z', ['X', 'H', 'Z']),
-          L('compuertas-y-s-t', 'Compuertas Y, S y T', ['Y', 'S', 'T']),
-          L('compuertas-multiqubit', 'CNOT, CZ, SWAP y Toffoli', ['CNOT', 'CZ', 'SWAP', 'Toffoli']),
+          L('compuertas-x-h-z', 'Compuertas X, H y Z', ['X', 'H', 'Z'], { load: () => import('./module-03/compuertas-x-h-z.js'), minutes: 35 }),
+          L('compuertas-y-s-t', 'Compuertas Y, S y T', ['Y', 'S', 'T'], { load: () => import('./module-03/compuertas-y-s-t.js'), minutes: 35 }),
+          L('compuertas-multiqubit', 'CNOT, CZ, SWAP y Toffoli', ['CNOT', 'CZ', 'SWAP', 'Toffoli'], { load: () => import('./module-03/compuertas-multiqubit.js'), minutes: 45 }),
         ],
       },
       {
         title: '3.6 Medición cuántica',
         lessons: [
-          L('medicion-cuantica', '¿Qué significa medir un qubit?', ['¿Qué significa medir?', 'Resultado clásico', 'Medición en base computacional', 'Probabilidades', 'Estado posterior a una medición ideal', 'Introducción a bases de medición']),
-          L('shots-histogramas', 'Shots, histogramas y distribuciones', ['Shots', 'Histogramas', 'Distribución de resultados']),
+          L('medicion-cuantica', '¿Qué significa medir un qubit?', ['¿Qué significa medir?', 'Resultado clásico', 'Medición en base computacional', 'Probabilidades', 'Estado posterior a una medición ideal', 'Introducción a bases de medición'], { load: () => import('./module-03/medicion-cuantica.js'), minutes: 40 }),
+          L('shots-histogramas', 'Shots, histogramas y distribuciones', ['Shots', 'Histogramas', 'Distribución de resultados'], { load: () => import('./module-03/shots-histogramas.js'), minutes: 35 }),
         ],
       },
       {
         title: '3.7 Del qubit ideal al qubit real',
         lessons: [
-          L('ruido-decoherencia', 'Ruido, decoherencia, T1 y T2', ['Qubit ideal', 'Qubit físico', 'Ruido', 'Decoherencia', 'Relajación', 'T1', 'T2', 'Errores de compuertas', 'Errores de medición', 'Fidelidad']),
-          L('qubits-logicos', 'Qubits físicos, qubits lógicos y corrección de errores', ['Qubits físicos', 'Qubits lógicos', 'Corrección de errores', 'Mitigación de errores', 'No clonación']),
+          L('ruido-decoherencia', 'Ruido, decoherencia, T1 y T2', ['Qubit ideal', 'Qubit físico', 'Ruido', 'Decoherencia', 'Relajación', 'T1', 'T2', 'Errores de compuertas', 'Errores de medición', 'Fidelidad'], { load: () => import('./module-03/ruido-decoherencia.js'), minutes: 45 }),
+          L('qubits-logicos', 'Qubits físicos, qubits lógicos y corrección de errores', ['Qubits físicos', 'Qubits lógicos', 'Corrección de errores', 'Mitigación de errores', 'No clonación'], { load: () => import('./module-03/qubits-logicos.js'), minutes: 45 }),
         ],
       },
       {
         title: '3.8 Hardware cuántico',
         lessons: [
-          L('hardware-cuantico', 'Tecnologías de qubits', ['Qubits superconductores', 'Iones atrapados', 'Fotones', 'Átomos neutros', 'Otras tecnologías']),
-          L('sistemas-de-control', 'Refrigeración, control, conectividad y simuladores', ['Refrigeración', 'Sistemas de control', 'Conectividad', 'Limitaciones físicas', 'Simuladores frente a hardware real']),
+          L('hardware-cuantico', 'Tecnologías de qubits', ['Qubits superconductores', 'Iones atrapados', 'Fotones', 'Átomos neutros', 'Otras tecnologías'], { load: () => import('./module-03/hardware-cuantico.js'), minutes: 35 }),
+          L('sistemas-de-control', 'Refrigeración, control, conectividad y simuladores', ['Refrigeración', 'Sistemas de control', 'Conectividad', 'Limitaciones físicas', 'Simuladores frente a hardware real'], { load: () => import('./module-03/sistemas-de-control.js'), minutes: 40 }),
         ],
       },
     ],

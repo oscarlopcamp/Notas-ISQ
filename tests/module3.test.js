@@ -1,13 +1,19 @@
-// Pruebas del Módulo 3 (unidad 3.1). Los valores coinciden con los programas
+// Pruebas del Módulo 3 (unidades 3.1 a 3.8). Los valores coinciden con los programas
 // Python de las lecciones 3.3 y 3.4 (CPython 3.14).
 
 import { suite, equal, assert } from './run.js';
 import { probabilities, norm2, isNormalized, normalize, measure, fromTheta, blochProbabilities, blochPoint, ketText, mix, runOps, mixContributions, phaseMixP0, mixQubit, BELL, measurePair, isProduct, basisLabel, productState, ghzState, sampleIndex } from '../src/utils/qubit.js';
 import { seededRandom } from '../src/utils/hardware.js';
-import { simulate, columnError, probabilitiesOf, applyGate, zeroState, CTRL, TARG } from '../src/utils/circuit.js';
+import { simulate, columnError, probabilitiesOf, applyGate, zeroState, CTRL, TARG, SWAP } from '../src/utils/circuit.js';
 import { QUESTIONS } from '../src/visualizations/circuit-quiz.js';
+import { runGates, blochOf, sameState, stateName, stateFromBloch, NAMED, probs1, phaseDegrees } from '../src/utils/gates.js';
+import { probsZ, probsX, measureIn, sampleCounts, countsDict, noisyProbs, totalVariation } from '../src/utils/measurement.js';
+import { relaxP1, dephaseP0, clampT2, estimateT1, syndrome, correct, logicalError, simulateBlocks } from '../src/utils/noise.js';
+import { COUPLINGS, distance, minSwaps, cnotsWithSwaps, connected } from '../src/utils/routing.js';
+import { TECHS, SCENARIOS } from '../src/visualizations/qubit-anatomy.js';
 
 const close = (a, b, eps = 1e-12) => Math.abs(a - b) < eps;
+const R = Math.SQRT1_2;
 
 suite('3.1 El qubit (src/utils/qubit.js)', (t) => {
   t('regla de Born: 0,6|0⟩ + 0,8|1⟩ da 0,36 y 0,64 (como amplitudes.py)', () => {
@@ -175,3 +181,145 @@ suite('3.4 Circuitos (src/utils/circuit.js)', (t) => {
   });
 });
 
+
+suite('3.5 Compuertas de un qubit (src/utils/gates.js)', (t) => {
+  const from = (name) => stateFromBloch(...NAMED[name]);
+  const after = (gates, start = '|0⟩') => runGates(gates, from(start)).at(-1);
+  t('tabla de la lección 3.11: X, H y Z sobre los cuatro estados', () => {
+    const table = { '|0⟩': ['|1⟩', '|+⟩', '|0⟩'], '|1⟩': ['|0⟩', '|−⟩', '|1⟩'], '|+⟩': ['|+⟩', '|0⟩', '|−⟩'], '|−⟩': ['|−⟩', '|1⟩', '|+⟩'] };
+    Object.entries(table).forEach(([s, outs]) => ['X', 'H', 'Z'].forEach((g, i) => equal(stateName(after([g], s)), outs[i], `${g}${s}`)));
+  });
+  t('H Z H = X y H X H = Z en los cuatro estados', () => Object.keys(NAMED).forEach((s) => {
+    assert(sameState(after(['H', 'Z', 'H'], s), after(['X'], s)) && sameState(after(['H', 'X', 'H'], s), after(['Z'], s)), s);
+  }));
+  t('dos veces la misma (X, H, Z) no hace nada', () => ['X', 'H', 'Z'].forEach((g) => assert(sameState(after([g, g], '|+⟩'), from('|+⟩')) && sameState(after([g, g], '|0⟩'), from('|0⟩')), g)));
+  t('el orden importa: H, Z da |−⟩ y Z, H da |+⟩', () => { equal(stateName(after(['H', 'Z'])), '|−⟩'); equal(stateName(after(['Z', 'H'])), '|+⟩'); });
+  t('fases: T T = S, S S = Z, T⁴ = Z, T⁸ = nada, S S† = nada (como fases.py)', () => {
+    const p = (gs) => phaseDegrees(after(gs, '|+⟩'));
+    equal([p(['T']), p(['S']), p(['T', 'T']), p(['S', 'S']), p(['T', 'T', 'T', 'T']), p(['S', 'Sdg']), p(['Tdg'])], [45, 90, 90, 180, 180, 0, 315]);
+    assert(sameState(after(Array(8).fill('T'), '|+⟩'), from('|+⟩')));
+  });
+  t('S y T no cambian las probabilidades', () => ['S', 'T', 'Sdg', 'Tdg', 'Z'].forEach((g) => {
+    const s = stateFromBloch(1.1, 0.4);
+    assert(Math.abs(probs1(runGates([g], s).at(-1)).p0 - probs1(s).p0) < 1e-12, g);
+  }));
+  t('tras S y H, P(0) = cos²(45°) = 0,5', () => assert(close(probs1(after(['S', 'H'], '|+⟩')).p0, 0.5)));
+  t('Y equivale a Z y después X, salvo fase global', () => Object.keys(NAMED).concat([]).forEach((s) => assert(sameState(after(['Y'], s), after(['Z', 'X'], s)), s)));
+  t('ángulos de Bloch: H|0⟩ en el ecuador con fase 0; S|+⟩ con fase 90°', () => {
+    const b = blochOf(after(['H']));
+    assert(close(b.theta, Math.PI / 2) && close(b.phi, 0));
+    equal(phaseDegrees(after(['S'], '|+⟩')), 90);
+  });
+  t('X|−⟩ = −|−⟩: mismo estado salvo fase global', () => {
+    const s = after(['X'], '|−⟩');
+    assert(close(s.re[0], -R) && close(s.re[1], R) && stateName(s) === '|−⟩');
+  });
+});
+
+suite('3.5 Compuertas de varios qubits (src/utils/circuit.js)', (t) => {
+  const R = Math.SQRT1_2;
+  const amps = (n, cols) => Array.from(simulate(n, cols, { multi: true }).at(-1).re);
+  const near = (u, v) => u.every((x, i) => close(x, v[i], 1e-12));
+  const basis = (n, x) => { const cols = []; for (let q = 0; q < n; q += 1) if ((x >> q) & 1) { const c = Array(n).fill(null); c[q] = 'X'; cols.push(c); } return cols; };
+  const unit = (n, x) => Array.from({ length: 2 ** n }, (_, i) => (i === x ? 1 : 0));
+  t('SWAP: |01⟩ → |10⟩ y |11⟩ → |11⟩', () => { assert(near(amps(2, [...basis(2, 1), [SWAP, SWAP]]), unit(2, 2))); assert(near(amps(2, [...basis(2, 3), [SWAP, SWAP]]), unit(2, 3))); });
+  t('CZ entre dos |+⟩: solo |11⟩ cambia de signo', () => assert(near(amps(2, [['H', 'H'], [CTRL, CTRL]]), [0.5, 0.5, 0.5, -0.5])));
+  t('CZ sobre |+⟩|+⟩ entrelaza (como en la lección 3.13)', () => assert(!isProduct(amps(2, [['H', 'H'], [CTRL, CTRL]]))));
+  t('H, CZ, H en el objetivo = CNOT (para las cuatro entradas)', () => [0, 1, 2, 3].forEach((x) => {
+    const viaCZ = amps(2, [...basis(2, x), [null, 'H'], [CTRL, CTRL], [null, 'H']]);
+    const cnot = amps(2, [...basis(2, x), [CTRL, TARG]]);
+    assert(near(viaCZ, cnot), `entrada ${x}`);
+  }));
+  t('tres CNOT alternas = SWAP', () => assert(near(amps(2, [['H', null], ['Z', 'X'], [CTRL, TARG], [TARG, CTRL], [CTRL, TARG]]), amps(2, [['H', null], ['Z', 'X'], [SWAP, SWAP]]))));
+  t('Toffoli: tabla de verdad (como compuertas2.py)', () => {
+    const out = [0, 1, 2, 3].map((x) => probabilitiesOf(simulate(3, [...basis(3, x), [CTRL, CTRL, TARG]], { multi: true }).at(-1)).findIndex((p) => p > 0.5));
+    equal(out, [0, 1, 2, 7]);
+  });
+  t('columnas válidas con multi: CNOT, Toffoli, CZ y SWAP; inválidas: SWAP suelto, compuerta junto a CZ', () => {
+    const m = { multi: true };
+    assert(!columnError([CTRL, TARG, null], m) && !columnError([CTRL, CTRL, TARG], m) && !columnError([CTRL, CTRL, null], m) && !columnError([SWAP, null, SWAP], m));
+    assert(columnError([SWAP, null, null], m) && columnError([CTRL, CTRL, 'H'], m) && columnError([SWAP, SWAP, SWAP], m) && columnError([CTRL, null, null], m));
+  });
+  t('sin multi, el editor de la lección 3.10 sigue siendo estricto', () => assert(columnError([CTRL, CTRL]) && columnError([SWAP, SWAP]) && !columnError([CTRL, TARG])));
+  t('Y, S y T en el simulador de circuitos: S S = Z sobre |+⟩', () => {
+    const s = simulate(1, [['H'], ['S'], ['S']]).at(-1), z = simulate(1, [['H'], ['Z']]).at(-1);
+    assert(close(s.re[1], z.re[1]) && close(s.im[1], z.im[1]) && close(z.re[1], -R));
+  });
+});
+
+suite('3.6 Medición y shots (src/utils/measurement.js)', (t) => {
+  t('probabilidades en las dos bases', () => {
+    equal(probsZ(0.6, 0.8)['1'].toFixed(2), '0.64');
+    assert(close(probsX(R, R)['+'], 1) && close(probsX(R, -R)['−'], 1) && close(probsX(1, 0)['+'], 0.5));
+  });
+  t('medir en la base +/− deja |+⟩ o |−⟩; medir otra vez repite', () => {
+    const rnd = seededRandom(5);
+    for (let i = 0; i < 50; i += 1) {
+      const r = measureIn('X', 1, 0, rnd);
+      equal(r.after, r.outcome === '+' ? [R, R] : [R, -R]);
+      equal(measureIn('X', ...r.after, rnd).outcome, r.outcome);
+    }
+  });
+  t('|0⟩ medido en la base +/− da los dos resultados', () => {
+    const rnd = seededRandom(8), seen = new Set();
+    for (let i = 0; i < 100; i += 1) seen.add(measureIn('X', 1, 0, rnd).outcome);
+    equal([...seen].sort(), ['+', '−']);
+  });
+  t('recuentos: suman los shots y nunca sale una cadena imposible', () => {
+    const c = sampleCounts([0.5, 0, 0, 0.5], 5000, seededRandom(2));
+    equal(c[0] + c[3], 5000); equal(c[1] + c[2], 0);
+    equal(Object.keys(countsDict(c, 2)).sort(), ['00', '11']);
+  });
+  t('las frecuencias se acercan a las probabilidades', () => {
+    const c = sampleCounts([0.36, 0.64], 20000, seededRandom(4));
+    assert(Math.abs(c[1] / 20000 - 0.64) < 0.015, c.join());
+  });
+  t('modelo de ruido: sin ruido no cambia nada; con ruido suma 1 y aparecen 01 y 10', () => {
+    const bell = [0.5, 0, 0, 0.5];
+    equal(noisyProbs(bell, 2), bell);
+    const m = 0.03, nz = noisyProbs(bell, 2, { readout: m });
+    assert(close(nz.reduce((a, b) => a + b, 0), 1) && close(nz[1], m * (1 - m)) && close(nz[2], m * (1 - m)));
+    const dep = noisyProbs(bell, 2, { depol: 0.2 });
+    assert(close(dep[1], 0.05) && close(dep[0], 0.45) && close(totalVariation(bell, dep), 0.1));
+  });
+});
+
+suite('3.7 Ruido y corrección de errores (src/utils/noise.js)', (t) => {
+  t('relajación: tras T1 sigue en 1 el 37 % (como decoherencia.py)', () => assert(close(relaxP1(100, 100), Math.exp(-1)) && relaxP1(0, 50) === 1));
+  t('desfase: de 1 a 1/2', () => assert(dephaseP0(0, 60) === 1 && close(dephaseP0(1e9, 60), 0.5) && Number(dephaseP0(100, 60).toFixed(2)) === 0.59));
+  t('T2 nunca supera 2·T1', () => { equal(clampT2(100, 250), 200); equal(clampT2(100, 60), 60); });
+  t('estimar T1 deshace la relajación (ejemplo de decoherencia.py: 100 µs)', () => { assert(close(estimateT1(50, relaxP1(50, 73)), 73, 1e-9)); equal(Math.round(estimateT1(80, 0.45)), 100); });
+  t('código de repetición: corrige cualquier error único', () => [[0, 0, 0], [1, 1, 1]].forEach((good) => [0, 1, 2].forEach((k) => {
+    const b = good.map((v, i) => (i === k ? 1 - v : v));
+    equal(correct(b), good, `${good} con error en q${k}`);
+  })));
+  t('dos errores producen un error lógico; el síndrome de 000 es (0, 0)', () => { equal(correct([1, 1, 0]), [1, 1, 1]); equal(correct([1, 0, 1]), [1, 1, 1]); equal(syndrome([0, 0, 0]), [0, 0]); });
+  t('error lógico: 3p² − 2p³ con 3 copias, p con 1 y 0,5 en el umbral', () => {
+    [0.01, 0.05, 0.2].forEach((p) => assert(close(logicalError(p, 3), 3 * p * p - 2 * p ** 3), String(p)));
+    assert(close(logicalError(0.07, 1), 0.07));
+    [1, 3, 5, 7].forEach((d) => assert(close(logicalError(0.5, d), 0.5), String(d)));
+  });
+  t('tabla de repeticion.py', () => equal([1, 3, 5, 7].map((d) => logicalError(0.05, d).toExponential(1)), ['5.0e-2', '7.3e-3', '1.2e-3', '1.9e-4']));
+  t('reto del simulador: con p = 5 %, 7 copias es la menor que baja del 0,1 %', () => assert(logicalError(0.05, 5) > 0.001 && logicalError(0.05, 7) < 0.001));
+  t('por encima del umbral, repetir empeora', () => assert(logicalError(0.55, 3) > 0.55));
+  t('la simulación de bloques se acerca a la fórmula', () => assert(Math.abs(simulateBlocks(0.1, 3, 100000, seededRandom(3)) / 100000 - 0.028) < 0.003));
+});
+
+suite('3.8 Hardware: conectividad y tecnologías', (t) => {
+  t('distancias en los mapas de acoplamiento', () => {
+    equal(distance(COUPLINGS.line5, 0, 4), 4); equal(distance(COUPLINGS.grid6, 0, 5), 3);
+    equal(distance(COUPLINGS.ring6, 0, 3), 3); equal(distance(COUPLINGS.ring6, 0, 5), 1);
+    assert([1, 2, 3, 4].every((b) => distance(COUPLINGS.all5, 0, b) === 1));
+  });
+  t('SWAP mínimos y CNOT totales (como enrutado.py)', () => {
+    equal([1, 2, 4].map((b) => minSwaps(COUPLINGS.line5, 0, b)), [0, 1, 3]);
+    equal([0, 1, 3].map(cnotsWithSwaps), [1, 4, 10]);
+    equal(minSwaps(COUPLINGS.grid6, 0, 5), 2);
+  });
+  t('los enlaces son simétricos', () => assert(connected(COUPLINGS.line5, 1, 0) && !connected(COUPLINGS.line5, 0, 2)));
+  t('anatomía: cada tecnología describe todos los ingredientes y cada escenario tiene respuesta', () => {
+    TECHS.forEach((tech) => ['qubit', 'prep', 'one', 'two', 'measure', 'noise', 'conn', 'cite'].forEach((k) => assert(tech[k], `${tech.id}.${k}`)));
+    SCENARIOS.forEach((s) => assert(TECHS.some((tech) => tech.id === s.right), s.text));
+    equal(new Set(SCENARIOS.map((s) => s.right)).size, SCENARIOS.length);
+  });
+});

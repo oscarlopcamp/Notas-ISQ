@@ -13,7 +13,7 @@ Combina libro de texto, curso autodidacta, laboratorio de simulaciones, glosario
 |---|---|---|
 | 1 | Arquitectura, interfaz, navegación, modelo de contenido, referencias y lección 1.1 completa | **Terminada** |
 | 2 | Módulo 1 completo (fundamentos clásicos): 11 lecciones, 32 simuladores | **Terminada** |
-| 3 | Módulos 2 y 3 (introducción y fundamentos conceptuales cuánticos) | En curso: Módulo 2 completo (6 lecciones); del Módulo 3, las unidades 3.1 a 3.4, de «El qubit» a «Circuitos cuánticos» (lecciones 3.1 a 3.10) |
+| 3 | Módulos 2 y 3 (introducción y fundamentos conceptuales cuánticos): 6 + 19 lecciones | **Terminada** |
 | 4 | Módulo 4 (matemáticas) | Pendiente |
 | 5 | Módulo 5 (Python y Qiskit) y tutoriales | Pendiente |
 | 6 | Módulos 6 y 7 (protocolos; Grover y Shor) | Pendiente |
@@ -21,7 +21,7 @@ Combina libro de texto, curso autodidacta, laboratorio de simulaciones, glosario
 | 8 | Módulo 9 (ciberseguridad cuántica) | Pendiente |
 | 9 | Revisión integral | Pendiente |
 
-El índice muestra el programa completo (9 módulos, 102 lecciones). El Módulo 1 (11 lecciones) está publicado completo, y también el Módulo 2 (6 lecciones): «Qué es y de dónde viene», «Motivaciones y límites» y «El sistema de cómputo». Del Módulo 3 están publicadas las unidades «El qubit», «Propiedades cuánticas», «Sistemas de varios qubits» y «Circuitos cuánticos» (lecciones 3.1 a 3.10). Las demás lecciones aparecen como «pendiente» con los temas que cubrirán, sin contenido provisional.
+El índice muestra el programa completo (9 módulos, 102 lecciones). Están publicados completos el Módulo 1 (11 lecciones), el Módulo 2 (6 lecciones) y el Módulo 3 (19 lecciones, de «El qubit» a «Refrigeración, control, conectividad y simuladores»). Las demás lecciones aparecen como «pendiente» con los temas que cubrirán, sin contenido provisional.
 
 ## Código editable y ejecutable
 
@@ -110,4 +110,4 @@ Navegación completa con teclado (atajo `/` para buscar, enlace para saltar al c
 - La ejecución en el navegador usa Python 3.12 (Pyodide) y necesita conexión la primera vez. No admite `input()` interactivo ni bibliotecas que no estén en Pyodide; para Qiskit (Módulo 5) se indicará cómo ejecutarlo en local.
 - El progreso no se sincroniza entre dispositivos (se puede exportar como JSON desde «Mi progreso»).
 - La MiniCPU de la lección 1.9 es un procesador educativo propio, no una ISA real; la lección lo indica y la compara con RISC-V.
-- Los simuladores cuánticos (esfera de Bloch, editor de circuitos, etc.) llegarán en etapas posteriores. La página «Simuladores» enumera los previstos.
+- Los simuladores cuánticos del Módulo 3 son propios: calculan exactamente el vector de estado de pocos qubits (hasta 3 en el editor de circuitos). Los modelos de ruido (decoherencia, histogramas con ruido, código de repetición) son simplificados y lo indican en su pie. La página «Simuladores» enumera los previstos para los módulos siguientes.

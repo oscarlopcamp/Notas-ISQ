@@ -139,3 +139,23 @@ Criterio nuevo: una lección no usa conceptos cuyas bases todavía no se han pre
 - **Sin temas adelantados:** el circuito solo usa operaciones ya presentadas, con sus símbolos estándar: la mezcla (H), el cambio de signo (Z), el intercambio (X) y la CNOT de la lección 1.6. Sus nombres y las demás compuertas quedan para la unidad 3.5. Los circuitos dinámicos solo se mencionan.
 - **Comprobación:** el simulador del navegador (`src/utils/circuit.js`) se prueba frente a los resultados conocidos (Bell, GHZ, HZH = X), y las respuestas del cuestionario se verifican con él. `circuito.py` se ejecutó con CPython 3.14 y se comprobó en Pyodide (51 coincidencias).
 - **Corrección de presentación:** la etiqueta corta de la guía de Qiskit se redujo a «Bit-ordering», porque las citas no se parten de línea y desbordaban a 360 px.
+
+## Unidades 3.5 a 3.8: compuertas, medición, ruido y hardware (2026-12-20)
+
+- **Referencias nuevas, verificadas en Crossref y en arXiv:** Krantz et al. (2019), *Applied Physics Reviews* 6(2):021318 (arXiv:1904.06560); Barenco et al. (1995), *Physical Review A* 52(5):3457–3467; Fowler et al. (2012), *Physical Review A* 86(3):032324 (arXiv:1208.0928); Temme, Bravyi y Gambetta (2017), *Physical Review Letters* 119(18):180509 (arXiv:1612.02058). Página consultada: biblioteca de circuitos de Qiskit (`qiskit.circuit.library`), con los nombres `x`, `y`, `z`, `h`, `s`, `sdg`, `t`, `tdg`, `cx`, `cz`, `swap` y `ccx`.
+- **Sin temas adelantados:**
+  - S y T se presentan como giros de la fase relativa en grados (lección 3.6).
+  - Y se presenta como «Z y después X, salvo fase global».
+  - Los números complejos, las matrices de 2 × 2 y de 4 × 4, el producto tensorial, los proyectores y las matrices de densidad solo aparecen en «Para profundizar» (Módulo 4).
+  - El simulador de la esfera muestra altura y fase, y no amplitudes complejas, cuando la fase no es 0° ni 180°.
+  - Los códigos de superficie se presentan a gran escala.
+- **Cifras de hardware:** como en la lección 2.6, se dan órdenes de magnitud ilustrativos tomados de artículos de revisión (coherencia de microsegundos y compuertas de decenas a cientos de nanosegundos en superconductores; coherencia de segundos y compuertas más lentas en iones). No se dan cifras de equipos concretos.
+- **Modelos simplificados (indicados en los pies):**
+  - Decaimientos exponenciales con T1 y T2 fijos, con T2 ≤ 2·T1.
+  - Ruido de histograma: una fracción de ejecuciones con una cadena al azar, más errores de lectura independientes por bit.
+  - Código de repetición: solo frente a errores de bit, con errores independientes.
+  - Enrutado: un 1 % de error por CNOT y errores independientes.
+- **Comprobación:**
+  - `src/utils/circuit.js` (Y, S, T, S†, T†, CZ, SWAP y Toffoli), `gates.js`, `measurement.js`, `noise.js` y `routing.js` se prueban en `tests/module3.test.js`. Entre otras cosas se comprueban las identidades H Z H = X, H X H = Z, Y ≅ Z·X, T² = S, S² = Z y H·CZ·H = CNOT, que un SWAP equivale a tres CNOT, la tabla de la Toffoli y la fórmula 3p² − 2p³.
+  - Las respuestas numéricas de los ejercicios se calcularon con CPython 3.14.
+  - Los nueve programas nuevos se ejecutaron con CPython 3.14 y se comprobaron en Pyodide (60 coincidencias en total).
