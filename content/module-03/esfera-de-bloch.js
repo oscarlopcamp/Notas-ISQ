@@ -2,7 +2,7 @@
 // Salida de código obtenida con CPython 3.14 (2026-10-15). La geometría del
 // simulador se prueba en tests/module3.test.js.
 // La fase se presenta a gran escala (se estudia en la lección 3.6) y la fórmula
-// con números complejos va en «Para profundizar» (Módulo 4).
+// con números complejos va en «Para profundizar» (Módulo 5).
 
 export default {
   id: 'esfera-de-bloch',
@@ -69,7 +69,7 @@ export default {
           blocks: [
             { type: 'p', text: 'Si mueves solo $\\varphi$, el punto da vueltas a la misma altura y las probabilidades no cambian. Por ejemplo, $|+\\rangle$ y $|-\\rangle$ están en el ecuador a 180° de distancia y ambos dan mitad y mitad. Su diferencia, el signo de la lección 3.3, es un caso particular de <b>fase</b>: lo que mide el giro.' },
             { type: 'p', text: 'La fase no se ve al medir 0 o 1 directamente, pero cambia lo que ocurre cuando el estado se transforma antes de medirlo, como en el interferómetro de la lección 2.1. La estudiaremos en la lección 3.6.' },
-            { type: 'callout', kind: 'note', title: '¿Y los estados con amplitudes reales?', text: 'Con las amplitudes reales que hemos usado hasta ahora solo se llega a una «rebanada» de la esfera: la circunferencia que pasa por los polos, $|+\\rangle$ y $|-\\rangle$ ($\\varphi = 0°$ o $180°$). El resto de la esfera necesita amplitudes complejas (Módulo 4). Por eso el reto «mitad y mitad, pero que no sea $|+\\rangle$ ni $|-\\rangle$» lleva a estados que todavía no sabemos escribir.' },
+            { type: 'callout', kind: 'note', title: '¿Y los estados con amplitudes reales?', text: 'Con las amplitudes reales que hemos usado hasta ahora solo se llega a una «rebanada» de la esfera: la circunferencia que pasa por los polos, $|+\\rangle$ y $|-\\rangle$ ($\\varphi = 0°$ o $180°$). El resto de la esfera necesita amplitudes complejas (Módulo 5). Por eso el reto «mitad y mitad, pero que no sea $|+\\rangle$ ni $|-\\rangle$» lleva a estados que todavía no sabemos escribir.' },
           ],
         },
         {
@@ -94,7 +94,7 @@ export default {
             { type: 'math', tex: 'P(0) = \\cos^2\\!\\left(\\tfrac{\\theta}{2}\\right), \\qquad P(1) = \\sin^2\\!\\left(\\tfrac{\\theta}{2}\\right)' },
             { type: 'p', text: 'Ejemplo: con $\\theta = 60°$, $\\cos(30°) \\approx 0{,}866$ y $0{,}866^2 = 0{,}75$. Es la segunda fila de la tabla del nivel 1. El ángulo aparece dividido entre 2: es la «duplicación» de la advertencia anterior.' },
             { deep: true, type: 'p', text: 'El estado completo, con su fase, es:' },
-            { deep: true, type: 'math', tex: '|\\psi\\rangle = \\cos\\!\\left(\\tfrac{\\theta}{2}\\right)|0\\rangle + e^{i\\varphi}\\sin\\!\\left(\\tfrac{\\theta}{2}\\right)|1\\rangle', note: '$e^{i\\varphi}$ es un número complejo de módulo 1 (Módulo 4). Con $\\varphi = 0°$ vale 1 y con $\\varphi = 180°$ vale $-1$: son los estados con amplitudes reales. Así, $\\theta = 90°$ y $\\varphi = 180°$ da $\\tfrac{1}{\\sqrt2}|0\\rangle - \\tfrac{1}{\\sqrt2}|1\\rangle = |-\\rangle$ [@nielsen2010].' },
+            { deep: true, type: 'math', tex: '|\\psi\\rangle = \\cos\\!\\left(\\tfrac{\\theta}{2}\\right)|0\\rangle + e^{i\\varphi}\\sin\\!\\left(\\tfrac{\\theta}{2}\\right)|1\\rangle', note: '$e^{i\\varphi}$ es un número complejo de módulo 1 (Módulo 5). Con $\\varphi = 0°$ vale 1 y con $\\varphi = 180°$ vale $-1$: son los estados con amplitudes reales. Así, $\\theta = 90°$ y $\\varphi = 180°$ da $\\tfrac{1}{\\sqrt2}|0\\rangle - \\tfrac{1}{\\sqrt2}|1\\rangle = |-\\rangle$ [@nielsen2010].' },
             { deep: true, type: 'p', text: 'La regla del nivel 1 se deduce de la fórmula: la altura es $z = \\cos\\theta$, y como $\\cos^2(\\theta/2) = (1 + \\cos\\theta)/2$, resulta $P(0) = (1 + z)/2$.' },
           ],
         },

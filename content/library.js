@@ -98,15 +98,15 @@ export const concepts = [
   { q: '¿Qué es la decoherencia?', lesson: 'ruido-decoherencia', tags: ['ruido', 'decoherencia'] },
   { q: '¿Qué es un qubit lógico?', lesson: 'qubits-logicos', tags: ['corrección de errores'] },
   // Módulo 4
+  { q: '¿Cómo se utiliza Qiskit?', lesson: 'primer-circuito', tags: ['qiskit', 'python'] },
+  { q: '¿Qué es la transpilación?', lesson: 'transpilacion-hardware', tags: ['qiskit', 'transpilación'] },
+  // Módulo 5
   { q: '¿Qué es el producto tensorial?', lesson: 'producto-tensorial', tags: ['matemáticas'] },
   { q: '¿Qué es la regla de Born?', lesson: 'regla-de-born', tags: ['matemáticas', 'medición'] },
   { q: '¿Qué es una matriz de densidad?', lesson: 'matrices-de-densidad', tags: ['matemáticas', 'ruido'] },
-  // Módulo 5
-  { q: '¿Cómo se utiliza Qiskit?', lesson: 'primer-circuito', tags: ['qiskit', 'python'] },
-  { q: '¿Qué es la transpilación?', lesson: 'transpilacion-hardware', tags: ['qiskit', 'transpilación'] },
-  // Módulo 6–7
+  // Módulos 6, 7 y 9
   { q: '¿Qué es la teleportación cuántica?', lesson: 'teleportacion', tags: ['protocolos'] },
-  { q: '¿Qué es BB84?', lesson: 'bb84', tags: ['protocolos', 'qkd'] },
+  { q: '¿Qué es BB84?', lesson: 'bb84', tags: ['criptografía cuántica', 'qkd'] },
   { q: '¿Cómo funciona Grover?', lesson: 'grover-oraculo-difusion', tags: ['algoritmos', 'grover'] },
   { q: '¿Cómo funciona Shor?', lesson: 'shor-periodo', tags: ['algoritmos', 'shor'] },
   // Módulo 8–9

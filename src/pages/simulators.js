@@ -5,9 +5,10 @@ import { breadcrumbs, setTitle } from '../components/ui.js';
 
 // Simuladores previstos en el programa que aún no están implementados.
 const PLANNED = [
-  ['Plano complejo, vectores y matrices', 4],
-  ['Producto tensorial', 4],
-  ['Teleportación, superdense coding, BB84 y E91', 6],
+  ['Plano complejo, vectores y matrices', 5],
+  ['Producto tensorial', 5],
+  ['Teleportación y codificación superdensa', 6],
+  ['BB84 y E91', 9],
   ['Amplificación de amplitudes (Grover)', 7],
   ['QFT y búsqueda de período (Shor)', 7],
   ['Arquitecturas híbridas y ciclo de vida', 8],

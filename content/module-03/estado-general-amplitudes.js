@@ -1,7 +1,7 @@
 // Lección 3.3 — Estado general y amplitudes de probabilidad
 // Salida de código obtenida con CPython 3.14 (2026-10-15). La lógica del
 // constructor de amplitudes se prueba en tests/module3.test.js.
-// Amplitudes reales; los números complejos solo se mencionan (Módulo 4).
+// Amplitudes reales; los números complejos solo se mencionan (Módulo 5).
 
 export default {
   id: 'estado-general-amplitudes',
@@ -66,7 +66,7 @@ export default {
           title: 'Si no cambia las probabilidades, ¿para qué sirve el signo?',
           blocks: [
             { type: 'p', text: '$0{,}6|0\\rangle + 0{,}8|1\\rangle$ y $0{,}6|0\\rangle - 0{,}8|1\\rangle$ dan exactamente las mismas probabilidades, porque $(-0{,}8)^2 = 0{,}8^2$. Midiendo uno solo de ellos, nunca los distinguirías. Pero son estados distintos, y la diferencia aparece cuando el estado se transforma antes de medirlo: las amplitudes se suman, y un signo opuesto puede cancelarlas. Es lo que ocurría en el interferómetro de la lección 2.1, y la base de los algoritmos cuánticos (lecciones 3.6 y 3.8).' },
-            { type: 'callout', kind: 'preview', title: 'En general, las amplitudes son números complejos', text: 'En este módulo usamos amplitudes que son números reales (positivos o negativos), y bastan para entender casi todo. En general, una amplitud puede ser un número complejo, y la regla se escribe con su «módulo» al cuadrado. El signo es el caso más sencillo de lo que se llama <b>fase</b>. Lo veremos en la lección 3.6 y lo formalizaremos en el Módulo 4.' },
+            { type: 'callout', kind: 'preview', title: 'En general, las amplitudes son números complejos', text: 'En este módulo usamos amplitudes que son números reales (positivos o negativos), y bastan para entender casi todo. En general, una amplitud puede ser un número complejo, y la regla se escribe con su «módulo» al cuadrado. El signo es el caso más sencillo de lo que se llama <b>fase</b>. Lo veremos en la lección 3.6 y lo formalizaremos en el Módulo 5.' },
           ],
         },
       ],
@@ -82,7 +82,7 @@ export default {
           blocks: [
             { type: 'p', text: 'Si $a^2 + b^2 = L^2$, dividir ambas por $L$ da cuadrados que suman 1. Ejemplo con $[3, 4]$:' },
             { type: 'math', tex: 'L = \\sqrt{3^2 + 4^2} = 5 \\quad\\Rightarrow\\quad \\big[\\tfrac35,\\ \\tfrac45\\big] = [0{,}6,\\ 0{,}8]' },
-            { deep: true, type: 'p', text: '$L$ es la longitud del vector $[a, b]$ (teorema de Pitágoras), y normalizar es escalarlo para que mida 1. Por eso los estados de un qubit con amplitudes reales son los puntos de una circunferencia de radio 1. Con amplitudes complejas, $a = a_r + i\\,a_i$, la condición es $|a|^2 + |b|^2 = 1$, donde $|a|^2 = a_r^2 + a_i^2$ (Módulo 4).' },
+            { deep: true, type: 'p', text: '$L$ es la longitud del vector $[a, b]$ (teorema de Pitágoras), y normalizar es escalarlo para que mida 1. Por eso los estados de un qubit con amplitudes reales son los puntos de una circunferencia de radio 1. Con amplitudes complejas, $a = a_r + i\\,a_i$, la condición es $|a|^2 + |b|^2 = 1$, donde $|a|^2 = a_r^2 + a_i^2$ (Módulo 5).' },
             { deep: true, type: 'p', text: 'Multiplicar todo el estado por $-1$ da $-a|0\\rangle - b|1\\rangle$, con las mismas probabilidades. A diferencia de cambiar el signo de una sola amplitud, este cambio («fase global») no tiene ningún efecto observable, ni siquiera en la interferencia: $|\\psi\\rangle$ y $-|\\psi\\rangle$ representan el mismo estado físico [@nielsen2010].' },
           ],
         },
@@ -134,7 +134,7 @@ print(round(a, 3), round(b, 3), probabilidades(a, b))`,
     'Todo estado de un qubit es $a|0\\rangle + b|1\\rangle$.',
     'Al medir, sale 0 con probabilidad $a^2$ y 1 con probabilidad $b^2$ (regla de Born) [@born1926].',
     'Las amplitudes deben cumplir $a^2 + b^2 = 1$ (normalización).',
-    'El signo de una amplitud no cambia las probabilidades, pero sí la interferencia. En general las amplitudes son complejas (Módulo 4).',
+    'El signo de una amplitud no cambia las probabilidades, pero sí la interferencia. En general las amplitudes son complejas (Módulo 5).',
   ],
 
   exercises: [

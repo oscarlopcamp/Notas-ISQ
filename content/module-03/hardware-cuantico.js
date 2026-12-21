@@ -74,7 +74,7 @@ export default {
           id: 'software',
           title: 'Qué cambia para el software',
           blocks: [
-            { type: 'p', text: 'Cada equipo acepta un conjunto propio de <b>[[compuertas-nativas|compuertas nativas]]</b> (por ejemplo, una CZ en lugar de una CNOT) y tiene su propia conectividad. El compilador traduce tu circuito a ese conjunto y a esa conectividad, y por eso el mismo programa puede acabar siendo más largo en un equipo que en otro [@qiskit-docs]. En Qiskit, cada equipo (<i>backend</i>) declara sus compuertas nativas y su mapa de conexiones; lo usarás en el Módulo 5.' },
+            { type: 'p', text: 'Cada equipo acepta un conjunto propio de <b>[[compuertas-nativas|compuertas nativas]]</b> (por ejemplo, una CZ en lugar de una CNOT) y tiene su propia conectividad. El compilador traduce tu circuito a ese conjunto y a esa conectividad, y por eso el mismo programa puede acabar siendo más largo en un equipo que en otro [@qiskit-docs]. En Qiskit, cada equipo (<i>backend</i>) declara sus compuertas nativas y su mapa de conexiones; lo usarás en el Módulo 4.' },
           ],
         },
       ],

@@ -3,7 +3,7 @@
 // se simula en src/utils/measurement.js y se prueba en tests/module3.test.js.
 // Sin temas adelantados: la regla de Born (3.3), el estado posterior (3.1), la
 // mezcla (3.5) y las compuertas H (3.11) ya se conocen. Los proyectores y la regla
-// de Born general quedan para el Módulo 4.
+// de Born general quedan para el Módulo 5.
 
 export default {
   id: 'medicion-cuantica',
@@ -55,7 +55,7 @@ export default {
             { type: 'p', text: 'Medir en la base 0/1 (la <b>base computacional</b>) pregunta: «¿0 o 1?». Pero se puede hacer otra pregunta: «¿$|+\\rangle$ o $|-\\rangle$?». Eso se llama medir en la <b>[[base-de-medicion|base]] +/−</b>, y se hace con lo que ya sabes: aplicar H, medir en la base 0/1 y, si se quiere conservar el estado, volver a aplicar H. H lleva $|+\\rangle$ a $|0\\rangle$ y $|-\\rangle$ a $|1\\rangle$, así que un 0 significa «+» y un 1, «−».' },
             { type: 'p', text: 'Las dos preguntas son incompatibles. $|0\\rangle$ da 0 con certeza en la base 0/1, pero mitad y mitad en la base +/−. Con $|+\\rangle$ ocurre lo contrario. Ningún estado de un qubit da un resultado seguro en las dos bases, y medir en una borra lo que se sabía de la otra. Compruébalo:' },
             { type: 'widget', id: 'measurement-lab', caption: 'Medición ideal. Cada medición deja el qubit en el estado que salió: compara las barras antes y después. El tercer reto muestra que, para |+⟩, la base +/− sí da un resultado seguro.' },
-            { type: 'callout', kind: 'preview', title: 'Para qué sirve', text: 'Que medir en una base destruya la información de la otra es la base del protocolo BB84 de distribución de claves (Módulo 6): un espía que mide en la base equivocada deja rastro.' },
+            { type: 'callout', kind: 'preview', title: 'Para qué sirve', text: 'Que medir en una base destruya la información de la otra es la base del protocolo BB84 de distribución de claves (Módulo 9): un espía que mide en la base equivocada deja rastro.' },
           ],
         },
         {
@@ -94,7 +94,7 @@ export default {
               { text: 'Si sale 1, se tacha $|00\\rangle$. Quedan dos amplitudes iguales, que se reescalan para que sus cuadrados sumen 1:', tex: '\\tfrac{1}{\\sqrt2}\\big(|01\\rangle + |11\\rangle\\big)' },
               { text: 'Ahora q1 está en $|+\\rangle$: medirlo daría 0 o 1 mitad y mitad. Si hubiera salido q0 = 0, el estado sería $|00\\rangle$ y q1 daría 0 con certeza.' },
             ] },
-            { deep: true, type: 'p', text: 'En general, una medición se describe con proyectores $P_m$, uno por resultado. La probabilidad del resultado $m$ es $\\langle\\psi|P_m|\\psi\\rangle$ y el estado posterior, $P_m|\\psi\\rangle / \\sqrt{\\langle\\psi|P_m|\\psi\\rangle}$. Medir en la base +/− usa los proyectores sobre $|+\\rangle$ y $|-\\rangle$. Es la regla de Born general, que se estudia en el Módulo 4 [@nielsen2010].' },
+            { deep: true, type: 'p', text: 'En general, una medición se describe con proyectores $P_m$, uno por resultado. La probabilidad del resultado $m$ es $\\langle\\psi|P_m|\\psi\\rangle$ y el estado posterior, $P_m|\\psi\\rangle / \\sqrt{\\langle\\psi|P_m|\\psi\\rangle}$. Medir en la base +/− usa los proyectores sobre $|+\\rangle$ y $|-\\rangle$. Es la regla de Born general, que se estudia en el Módulo 5 [@nielsen2010].' },
           ],
         },
       ],

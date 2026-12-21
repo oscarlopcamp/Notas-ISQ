@@ -70,7 +70,7 @@ export default {
           id: 'qiskit',
           title: 'En Qiskit',
           blocks: [
-            { type: 'p', text: 'Al ejecutar un circuito con medición, Qiskit devuelve un diccionario de recuentos como <code>{\'00\': 503, \'11\': 497}</code>, con las cadenas en el orden de la lección 3.9 (q0 a la derecha) y sin las cadenas que no han salido. También incluye una función para dibujarlo como histograma. El número de shots es un parámetro de la ejecución [@qiskit-docs; @qiskit-bit-ordering]. Lo usarás en el Módulo 5.' },
+            { type: 'p', text: 'Al ejecutar un circuito con medición, Qiskit devuelve un diccionario de recuentos como <code>{\'00\': 503, \'11\': 497}</code>, con las cadenas en el orden de la lección 3.9 (q0 a la derecha) y sin las cadenas que no han salido. También incluye una función para dibujarlo como histograma. El número de shots es un parámetro de la ejecución [@qiskit-docs; @qiskit-bit-ordering]. Lo usarás en el Módulo 4.' },
           ],
         },
       ],

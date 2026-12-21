@@ -1,4 +1,4 @@
-// Tutoriales guiados de programación (Módulo 5 y siguientes).
+// Tutoriales guiados de programación (Módulo 4 y siguientes).
 // Cada tutorial tendrá: objetivo, explicación conceptual, circuito visual,
 // código completo, explicación línea por línea, resultado esperado,
 // interpretación, errores frecuentes y referencias.

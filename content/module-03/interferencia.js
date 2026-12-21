@@ -87,7 +87,7 @@ export default {
               { text: 'Cambiar signo del 1:', tex: '\\left(\\tfrac{1}{\\sqrt2},\\ -\\tfrac{1}{\\sqrt2}\\right)' },
               { text: 'Mezclar: al 0 llegan $\\tfrac12$ y $-\\tfrac12$; al 1, $\\tfrac12$ y $+\\tfrac12$:', tex: '\\left(\\tfrac12 - \\tfrac12,\\ \\tfrac12 + \\tfrac12\\right) = (0,\\ 1)' },
             ] },
-            { deep: true, type: 'p', text: 'En general, si dos contribuciones $x$ e $y$ llegan al mismo resultado, la probabilidad es $(x + y)^2 = x^2 + y^2 + 2xy$. Los dos primeros términos son lo que darían las probabilidades por separado; el tercero, $2xy$, es el <b>término de interferencia</b>. Es positivo si $x$ e $y$ tienen el mismo signo (constructiva) y negativo si tienen signos opuestos (destructiva). Con amplitudes complejas, el término es $2\\,\\mathrm{Re}(x\\,\\bar y)$ y depende del ángulo de fase entre ellas (Módulo 4).' },
+            { deep: true, type: 'p', text: 'En general, si dos contribuciones $x$ e $y$ llegan al mismo resultado, la probabilidad es $(x + y)^2 = x^2 + y^2 + 2xy$. Los dos primeros términos son lo que darían las probabilidades por separado; el tercero, $2xy$, es el <b>término de interferencia</b>. Es positivo si $x$ e $y$ tienen el mismo signo (constructiva) y negativo si tienen signos opuestos (destructiva). Con amplitudes complejas, el término es $2\\,\\mathrm{Re}(x\\,\\bar y)$ y depende del ángulo de fase entre ellas (Módulo 5).' },
           ],
         },
       ],

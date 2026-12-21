@@ -76,7 +76,7 @@ export default {
           id: 'bucle-hibrido',
           title: 'Un bucle entre los dos mundos',
           blocks: [
-            { type: 'p', text: 'En algunos algoritmos, la colaboración es un bucle. La QPU ejecuta un circuito que tiene «perillas» de ajuste. La computadora clásica mira lo cerca que está el resultado del objetivo y mueve las perillas. Se repite hasta que el resultado deja de mejorar. Muchos algoritmos de la era NISQ funcionan así [@peruzzo2014; @farhi2014]; los programarás en el Módulo 5.' },
+            { type: 'p', text: 'En algunos algoritmos, la colaboración es un bucle. La QPU ejecuta un circuito que tiene «perillas» de ajuste. La computadora clásica mira lo cerca que está el resultado del objetivo y mueve las perillas. Se repite hasta que el resultado deja de mejorar. Muchos algoritmos de la era NISQ funcionan así [@peruzzo2014; @farhi2014]; los programarás en el Módulo 7.' },
             { type: 'p', text: 'Pruébalo con el caso más pequeño posible: un qubit, una sola perilla y el objetivo de obtener 1 un porcentaje concreto de las veces. Primero haz tú de computadora clásica moviendo la perilla; después deja que lo haga el optimizador automático, un programa clásico sencillo.' },
             { type: 'widget', id: 'hybrid-loop', caption: 'La QPU está simulada: no sabes qué probabilidad da cada posición de la perilla, solo ves recuentos de ceros y unos. Con pocas repeticiones el resultado salta mucho; con más, se estabiliza, pero cada trabajo cuesta más tiempo de QPU.' },
             { type: 'callout', kind: 'model', status: 'simplificacion', text: 'Un algoritmo real tiene decenas o cientos de perillas, un objetivo más complejo (por ejemplo, la energía de una molécula) y optimizadores más elaborados. La estructura del bucle es la misma.' },
@@ -104,7 +104,7 @@ export default {
     },
 
     implementar: {
-      intro: 'El bucle en unas quince líneas de Python. La QPU está simulada con números aleatorios; en el Módulo 5 la sustituirás por un circuito de verdad.',
+      intro: 'El bucle en unas quince líneas de Python. La QPU está simulada con números aleatorios; en el Módulo 7 la sustituirás por un circuito de verdad.',
       sections: [
         {
           id: 'python-bucle',

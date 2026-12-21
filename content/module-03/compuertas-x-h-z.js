@@ -3,7 +3,7 @@
 // simulan en src/utils/circuit.js y src/utils/gates.js (tests/module3.test.js).
 // Sin temas adelantados: las tres operaciones ya se conocen (lecciones 3.5, 3.8 y
 // 3.10); aquí reciben su nombre y su imagen en la esfera de Bloch (lección 3.4).
-// Las matrices se nombran solo en «Para profundizar» (Módulo 4).
+// Las matrices se nombran solo en «Para profundizar» (Módulo 5).
 
 export default {
   id: 'compuertas-x-h-z',
@@ -110,7 +110,7 @@ export default {
             ] },
             { type: 'p', text: 'Ejemplo: H, Z, H sobre $|0\\rangle = (1, 0)$. H da $(0{,}707,\\ 0{,}707)$; Z, $(0{,}707,\\ -0{,}707)$; H, $(0,\\ 1)$. El resultado es $|1\\rangle$, lo mismo que X.' },
             { deep: true, type: 'math', tex: 'X = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}, \\quad Z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}, \\quad H = \\tfrac{1}{\\sqrt2}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}' },
-            { deep: true, type: 'p', text: 'Cada regla es una matriz que multiplica el vector de amplitudes, y encadenar compuertas es multiplicar matrices: $HZH = X$ y $HXH = Z$. Las tres cumplen $X^2 = Z^2 = H^2 = I$ (la identidad). Las matrices de las compuertas preservan la normalización; se llaman unitarias y se estudian en el Módulo 4 [@nielsen2010].' },
+            { deep: true, type: 'p', text: 'Cada regla es una matriz que multiplica el vector de amplitudes, y encadenar compuertas es multiplicar matrices: $HZH = X$ y $HXH = Z$. Las tres cumplen $X^2 = Z^2 = H^2 = I$ (la identidad). Las matrices de las compuertas preservan la normalización; se llaman unitarias y se estudian en el Módulo 5 [@nielsen2010].' },
           ],
         },
       ],

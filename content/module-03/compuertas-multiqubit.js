@@ -3,7 +3,7 @@
 // qubits se simulan en src/utils/circuit.js y se prueban en tests/module3.test.js.
 // Sin temas adelantados: CNOT y Toffoli vienen de la lección 1.6, el semisumador de
 // la 1.7, el entrelazamiento de la 3.7 y H Z H = X de la 3.11. Las matrices de 4 × 4
-// y el producto tensorial quedan para «Para profundizar» (Módulo 4).
+// y el producto tensorial quedan para «Para profundizar» (Módulo 5).
 
 export default {
   id: 'compuertas-multiqubit',
@@ -109,7 +109,7 @@ export default {
               ['SWAP', 'Intercambia las de $|01\\rangle$ y $|10\\rangle$'],
             ] },
             { type: 'p', text: 'Ejemplo: CZ sobre dos qubits en $|+\\rangle$. Las cuatro amplitudes valen $\\tfrac12$; tras la CZ son $\\left(\\tfrac12, \\tfrac12, \\tfrac12, -\\tfrac12\\right)$. Las probabilidades no cambian (25 % cada una), pero el estado ya está entrelazado: no se puede escribir como un qubit por un lado y otro por otro (lección 3.7).' },
-            { deep: true, type: 'p', text: 'Cada compuerta de dos qubits es una matriz de $4 \\times 4$; la de una compuerta de un qubit sobre uno de los dos se obtiene con el producto tensorial (Módulo 4). La identidad $\\mathrm{CNOT} = (I \\otimes H)\\,\\mathrm{CZ}\\,(I \\otimes H)$ es la versión matricial de «H antes y después del objetivo». Y $\\mathrm{SWAP} = \\mathrm{CNOT}_{01}\\,\\mathrm{CNOT}_{10}\\,\\mathrm{CNOT}_{01}$ [@nielsen2010].' },
+            { deep: true, type: 'p', text: 'Cada compuerta de dos qubits es una matriz de $4 \\times 4$; la de una compuerta de un qubit sobre uno de los dos se obtiene con el producto tensorial (Módulo 5). La identidad $\\mathrm{CNOT} = (I \\otimes H)\\,\\mathrm{CZ}\\,(I \\otimes H)$ es la versión matricial de «H antes y después del objetivo». Y $\\mathrm{SWAP} = \\mathrm{CNOT}_{01}\\,\\mathrm{CNOT}_{10}\\,\\mathrm{CNOT}_{01}$ [@nielsen2010].' },
           ],
         },
       ],

@@ -13,7 +13,7 @@ export default {
 
   context: {
     learn: 'Qué es un circuito cuántico y cómo se leen sus elementos: líneas de qubits, estado inicial, compuertas, CNOT, mediciones y registros clásicos. También, la trampa del orden entre el diagrama y las cadenas de resultados.',
-    why: 'Los circuitos son el «código fuente» visual de la computación cuántica: aparecen en la documentación de Qiskit, en los artículos y en las herramientas de depuración. Saber leerlos es imprescindible antes de escribirlos en el Módulo 5.',
+    why: 'Los circuitos son el «código fuente» visual de la computación cuántica: aparecen en la documentación de Qiskit, en los artículos y en las herramientas de depuración. Saber leerlos es imprescindible antes de escribirlos en el Módulo 4.',
     previous: 'En [[>interferencia|la lección 3.8]] encadenamos operaciones sobre un qubit; en [[>varios-qubits|la 3.9]], registros de varios qubits y el orden de Qiskit; en [[>compuertas-logicas|la 1.6]], la compuerta CNOT; y en [[>circuitos-logicos|la 1.7]], los circuitos lógicos clásicos.',
     next: 'La unidad 3.5 presenta con su nombre cada compuerta: X, H y Z (lección 3.11), Y, S y T (3.12) y las de varios qubits (3.13).',
   },
@@ -91,7 +91,7 @@ export default {
           title: 'Un circuito como programa',
           blocks: [
             { type: 'p', text: 'Para un ingeniero de software, un circuito es un programa sin bucles: una lista fija de instrucciones que se ejecuta de principio a fin y se repite muchas veces (lección 2.5). Antes de ejecutarse, el compilador lo adapta al equipo concreto, a veces añadiendo operaciones. Por eso el circuito que escribes y el que se ejecuta pueden dibujarse distinto [@qiskit-docs].' },
-            { type: 'callout', kind: 'note', title: 'Medir antes del final', text: 'Algunos equipos actuales permiten medir a mitad de circuito y decidir qué hacer después según el resultado, como un <code>if</code>. Se llaman circuitos dinámicos y los veremos al programar en el Módulo 5. En este módulo, la medición siempre va al final.' },
+            { type: 'callout', kind: 'note', title: 'Medir antes del final', text: 'Algunos equipos actuales permiten medir a mitad de circuito y decidir qué hacer después según el resultado, como un <code>if</code>. Se llaman circuitos dinámicos y los veremos al programar en el Módulo 4. En este módulo, la medición siempre va al final.' },
           ],
         },
       ],
@@ -110,7 +110,7 @@ export default {
               { text: 'H en q0 (el bit de la derecha):', tex: '\\tfrac{1}{\\sqrt2}\\big(|00\\rangle + |01\\rangle\\big)' },
               { text: 'CNOT con control q0 y objetivo q1: en $|01\\rangle$ el control vale 1 y el objetivo cambia, $|01\\rangle \\to |11\\rangle$:', tex: '\\tfrac{1}{\\sqrt2}\\big(|00\\rangle + |11\\rangle\\big)' },
             ] },
-            { deep: true, type: 'p', text: 'Cada compuerta es una matriz que multiplica el vector de amplitudes, y un circuito completo es el producto de esas matrices en orden. Una compuerta de un qubit en un sistema de $n$ qubits actúa como una matriz de $2^n \\times 2^n$ construida con el producto tensorial (Módulo 4).' },
+            { deep: true, type: 'p', text: 'Cada compuerta es una matriz que multiplica el vector de amplitudes, y un circuito completo es el producto de esas matrices en orden. Una compuerta de un qubit en un sistema de $n$ qubits actúa como una matriz de $2^n \\times 2^n$ construida con el producto tensorial (Módulo 5).' },
           ],
         },
       ],

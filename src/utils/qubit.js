@@ -1,4 +1,4 @@
-// Unidad 3.1: un qubit con amplitudes reales (las complejas llegan en el Módulo 4),
+// Unidad 3.1: un qubit con amplitudes reales (las complejas llegan en el Módulo 5),
 // su medición y su posición en la esfera de Bloch.
 
 /** Probabilidades de obtener 0 y 1: el cuadrado de cada amplitud. */

@@ -1,7 +1,7 @@
 // Lección 3.6 — Fase relativa
 // Salida de código obtenida con CPython 3.14 (2026-10-16).
 // La fase general es un ángulo; con amplitudes reales se reduce a un signo.
-// La versión con números complejos va en «Para profundizar» (Módulo 4).
+// La versión con números complejos va en «Para profundizar» (Módulo 5).
 
 export default {
   id: 'fase-relativa',
@@ -38,7 +38,7 @@ export default {
           title: 'Del signo al ángulo',
           blocks: [
             { type: 'p', text: 'En $|+\\rangle$ las dos amplitudes tienen el mismo signo; en $|-\\rangle$, signos opuestos. Esa relación entre las dos amplitudes se llama fase relativa: $0°$ para $|+\\rangle$ y $180°$ para $|-\\rangle$.' },
-            { type: 'p', text: 'En general la fase relativa puede ser cualquier ángulo entre 0° y 360°. Es exactamente el giro $\\varphi$ de la esfera de Bloch (lección 3.4): todos los estados del ecuador son «mitad y mitad» y solo se diferencian en su fase. Los ángulos que no son 0° ni 180° necesitan amplitudes complejas, que estudiaremos en el Módulo 4; aquí basta con la idea del ángulo [@nielsen2010].' },
+            { type: 'p', text: 'En general la fase relativa puede ser cualquier ángulo entre 0° y 360°. Es exactamente el giro $\\varphi$ de la esfera de Bloch (lección 3.4): todos los estados del ecuador son «mitad y mitad» y solo se diferencian en su fase. Los ángulos que no son 0° ni 180° necesitan amplitudes complejas, que estudiaremos en el Módulo 5; aquí basta con la idea del ángulo [@nielsen2010].' },
           ],
         },
         {
@@ -82,7 +82,7 @@ export default {
           blocks: [
             { type: 'math', tex: 'P(0 \\text{ tras mezclar}) = \\cos^2\\!\\left(\\tfrac{\\varphi}{2}\\right)' },
             { type: 'p', text: 'Con amplitudes reales hay dos casos: $\\varphi = 0°$ ($|+\\rangle$, probabilidad 1) y $\\varphi = 180°$ ($|-\\rangle$, probabilidad 0). Coinciden con la tabla de la lección 3.5.' },
-            { deep: true, type: 'p', text: 'Con amplitudes complejas, el estado es $\\tfrac{1}{\\sqrt2}\\big(|0\\rangle + e^{i\\varphi}|1\\rangle\\big)$. La mezcla da para el 0 la amplitud $\\tfrac12(1 + e^{i\\varphi})$, cuyo módulo al cuadrado es $\\tfrac14|1 + e^{i\\varphi}|^2 = \\tfrac12(1 + \\cos\\varphi) = \\cos^2(\\varphi/2)$. Los números complejos se estudian en el Módulo 4.' },
+            { deep: true, type: 'p', text: 'Con amplitudes complejas, el estado es $\\tfrac{1}{\\sqrt2}\\big(|0\\rangle + e^{i\\varphi}|1\\rangle\\big)$. La mezcla da para el 0 la amplitud $\\tfrac12(1 + e^{i\\varphi})$, cuyo módulo al cuadrado es $\\tfrac14|1 + e^{i\\varphi}|^2 = \\tfrac12(1 + \\cos\\varphi) = \\cos^2(\\varphi/2)$. Los números complejos se estudian en el Módulo 5.' },
             { deep: true, type: 'p', text: 'Fase global: multiplicar todo el estado por $e^{i\\gamma}$ multiplica también cada amplitud tras cualquier operación, y su módulo no cambia porque $|e^{i\\gamma}| = 1$. Por eso ninguna probabilidad la detecta.' },
           ],
         },
@@ -108,7 +108,7 @@ fase  45°: P(0) directa = 0.50, P(0) tras mezclar = 0.85
 fase  90°: P(0) directa = 0.50, P(0) tras mezclar = 0.50
 fase 135°: P(0) directa = 0.50, P(0) tras mezclar = 0.15
 fase 180°: P(0) directa = 0.50, P(0) tras mezclar = 0.00` },
-            { type: 'p', text: 'La primera columna no cambia nunca: medir directamente no ve la fase. La segunda recorre todos los valores. El programa usa la fórmula del nivel 2; en el Módulo 4, con números complejos, la obtendrás aplicando la mezcla a las amplitudes.' },
+            { type: 'p', text: 'La primera columna no cambia nunca: medir directamente no ve la fase. La segunda recorre todos los valores. El programa usa la fórmula del nivel 2; en el Módulo 5, con números complejos, la obtendrás aplicando la mezcla a las amplitudes.' },
           ],
         },
       ],

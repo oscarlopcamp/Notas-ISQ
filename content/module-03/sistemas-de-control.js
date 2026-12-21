@@ -3,7 +3,7 @@
 // está en src/utils/routing.js y el modelo de ruido del histograma en
 // src/utils/measurement.js (tests/module3.test.js).
 // Sin temas adelantados: SWAP (3.13), errores y T1/T2 (3.16), corrección en tiempo
-// real (3.17) y tecnologías (3.18). La transpilación detallada queda para el Módulo 5.
+// real (3.17) y tecnologías (3.18). La transpilación detallada queda para el Módulo 4.
 
 export default {
   id: 'sistemas-de-control',
@@ -15,7 +15,7 @@ export default {
     learn: 'Por qué algunos qubits necesitan refrigeración extrema, cómo convierte la electrónica de control un circuito en pulsos, qué es el mapa de acoplamiento y cuánto cuesta enrutar, cuáles son los límites físicos para crecer y en qué se diferencian simuladores y hardware real.',
     why: 'Cuando envíes un circuito a una QPU, el compilador lo adaptará a su conectividad, la electrónica lo convertirá en pulsos y el ruido lo deformará. Saber qué ocurre en cada paso explica por qué el resultado del hardware no coincide con el del simulador, y cómo reducir la diferencia.',
     previous: 'En [[>qpu-computacion-hibrida|la lección 2.5]] vimos la arquitectura de un sistema cuántico; en [[>compuertas-multiqubit|la 3.13]], el SWAP; en [[>ruido-decoherencia|la 3.16]], los tipos de error; y en [[>hardware-cuantico|la 3.18]], las tecnologías por dentro.',
-    next: 'Con esta lección termina el Módulo 3. El Módulo 4 formaliza con matemáticas lo aprendido: números complejos, vectores, matrices y producto tensorial.',
+    next: 'Con esta lección termina el Módulo 3. El Módulo 4 lleva a código lo aprendido, con Python y Qiskit; el Módulo 5 lo formaliza con matemáticas.',
   },
 
   objectives: [
@@ -171,5 +171,5 @@ CNOT entre 0 y 4: 3 SWAP → 10 CNOT reales, éxito ≈ 0.90` },
   ],
 
   related: ['qpu-computacion-hibrida', 'compuertas-multiqubit', 'ruido-decoherencia', 'hardware-cuantico', 'shots-histogramas'],
-  next: 'numeros-complejos',
+  next: 'entorno-desarrollo',
 };

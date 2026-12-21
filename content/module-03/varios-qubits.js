@@ -52,7 +52,7 @@ export default {
           id: 'orden',
           title: 'Cómo se numeran los qubits (y la trampa del orden)',
           blocks: [
-            { type: 'p', text: 'Los qubits de un sistema se numeran desde 0: qubit 0, qubit 1, … , qubit $n-1$. Al escribir una cadena hay que decidir qué qubit va en cada posición. Qiskit, la biblioteca que usaremos en el Módulo 5, sigue este [[orden-de-qubits|convenio]] [@qiskit-bit-ordering]:' },
+            { type: 'p', text: 'Los qubits de un sistema se numeran desde 0: qubit 0, qubit 1, … , qubit $n-1$. Al escribir una cadena hay que decidir qué qubit va en cada posición. Qiskit, la biblioteca que usaremos en el Módulo 4, sigue este [[orden-de-qubits|convenio]] [@qiskit-bit-ordering]:' },
             { type: 'callout', kind: 'note', status: 'establecido', title: 'Convenio de Qiskit (el que usaremos desde ahora)', text: 'El qubit 0 es el bit de la <b>derecha</b> y el qubit $n-1$, el de la izquierda. Así, la cadena se lee como un número binario normal, y ese número es la posición de su amplitud en la lista: $|110\\rangle$ es el número 6.' },
             { type: 'p', text: 'Ejemplo: con tres qubits, si el qubit 0 vale 0 y los qubits 1 y 2 valen 1, la cadena es $110$. Es el mismo problema de «en qué orden se escriben las partes» que el de la [[endianness|endianness]] de la lección 1.8.' },
             { type: 'callout', kind: 'warning', title: 'No todo el mundo usa el mismo orden', text: 'Muchos libros y otras herramientas escriben el qubit 0 a la <em>izquierda</em>, y la propia guía de Qiskit advierte de que algunas de sus funciones devuelven los resultados en el orden contrario [@qiskit-bit-ordering]. Antes de interpretar una cadena de bits, comprueba siempre qué convenio sigue la herramienta. En las lecciones 3.7 y anteriores no hacía falta: los estados eran simétricos.' },
@@ -96,7 +96,7 @@ export default {
           blocks: [
             { type: 'p', text: 'Con tres qubits en $|+\\rangle$, cada cadena tiene amplitud:' },
             { type: 'math', tex: '\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{1}{\\sqrt2} = \\tfrac{1}{\\sqrt8} \\approx 0{,}354 \\quad\\Rightarrow\\quad P = \\tfrac18' },
-            { deep: true, type: 'p', text: 'Formalmente, el estado de qubits independientes es el <b>producto tensorial</b> de sus estados, $|\\psi_1\\rangle \\otimes |\\psi_0\\rangle$, y $|1\\rangle \\otimes |0\\rangle$ se abrevia $|10\\rangle$. El espacio de $n$ qubits tiene dimensión $2^n$ (Módulo 4). Un estado producto se describe con $2n$ números, pero el espacio completo necesita $2^n$: la diferencia la ocupan los estados entrelazados.' },
+            { deep: true, type: 'p', text: 'Formalmente, el estado de qubits independientes es el <b>producto tensorial</b> de sus estados, $|\\psi_1\\rangle \\otimes |\\psi_0\\rangle$, y $|1\\rangle \\otimes |0\\rangle$ se abrevia $|10\\rangle$. El espacio de $n$ qubits tiene dimensión $2^n$ (Módulo 5). Un estado producto se describe con $2n$ números, pero el espacio completo necesita $2^n$: la diferencia la ocupan los estados entrelazados.' },
           ],
         },
       ],

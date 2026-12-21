@@ -1,6 +1,6 @@
 // Lección 3.2 — Notación de Dirac: |0⟩ y |1⟩
 // Salida de código obtenida con CPython 3.14 (2026-10-15).
-// Amplitudes reales: los números complejos llegan en el Módulo 4.
+// Amplitudes reales: los números complejos llegan en el Módulo 5.
 
 export default {
   id: 'notacion-dirac',
@@ -37,7 +37,7 @@ export default {
           blocks: [
             { type: 'p', text: 'El estado base 0 se escribe $|0\\rangle$ y el estado base 1, $|1\\rangle$. Se leen «ket cero» y «ket uno». La barra y el ángulo, $|\\;\\rangle$, forman un [[ket|ket]]: un envoltorio que dice «esto es un estado cuántico». Lo de dentro es solo una etiqueta, igual que el nombre de una variable.' },
             { type: 'callout', kind: 'warning', title: '|0⟩ no es el número 0', text: 'El número 0 y el estado $|0\\rangle$ son cosas distintas. $|0\\rangle$ es el estado de un qubit que, al medirlo, da 0 con certeza. Por eso se envuelve en un ket: para no confundirlo con un número.' },
-            { type: 'p', text: 'De dónde viene el nombre: Dirac llamó <i>bra-ket</i> a una expresión que se escribe $\\langle\\;|\\;\\rangle$, como los corchetes (<i>brackets</i>) en inglés, y la partió en dos mitades: el «bra», $\\langle\\;|$, y el «ket», $|\\;\\rangle$ [@dirac1939]. Los bras los necesitaremos en el Módulo 4; por ahora basta con los kets.' },
+            { type: 'p', text: 'De dónde viene el nombre: Dirac llamó <i>bra-ket</i> a una expresión que se escribe $\\langle\\;|\\;\\rangle$, como los corchetes (<i>brackets</i>) en inglés, y la partió en dos mitades: el «bra», $\\langle\\;|$, y el «ket», $|\\;\\rangle$ [@dirac1939]. Los bras los necesitaremos en el Módulo 5; por ahora basta con los kets.' },
           ],
         },
         {
@@ -78,7 +78,7 @@ export default {
           blocks: [
             { type: 'p', text: 'Multiplicar una lista por un número multiplica cada elemento; sumar dos listas suma posición a posición. Con eso:' },
             { type: 'math', tex: '0{,}6 \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} + 0{,}8 \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 0{,}6 \\\\ 0 \\end{bmatrix} + \\begin{bmatrix} 0 \\\\ 0{,}8 \\end{bmatrix} = \\begin{bmatrix} 0{,}6 \\\\ 0{,}8 \\end{bmatrix}' },
-            { deep: true, type: 'p', text: 'En lenguaje matemático, $|0\\rangle$ y $|1\\rangle$ forman una <b>base</b> del espacio de vectores de dos componentes: cualquier vector $[a, b]$ se escribe de una única forma como $a|0\\rangle + b|1\\rangle$. De ahí el nombre de «estados base». En general las amplitudes son números complejos, y el espacio se llama $\\mathbb{C}^2$; lo formalizaremos en el Módulo 4.' },
+            { deep: true, type: 'p', text: 'En lenguaje matemático, $|0\\rangle$ y $|1\\rangle$ forman una <b>base</b> del espacio de vectores de dos componentes: cualquier vector $[a, b]$ se escribe de una única forma como $a|0\\rangle + b|1\\rangle$. De ahí el nombre de «estados base». En general las amplitudes son números complejos, y el espacio se llama $\\mathbb{C}^2$; lo formalizaremos en el Módulo 5.' },
           ],
         },
       ],

@@ -3,7 +3,7 @@
 // relajación y desfase están en src/utils/noise.js (tests/module3.test.js).
 // Sin temas adelantados: la fase (3.6), la interferencia y su fragilidad (3.8), la
 // mezcla (3.5), los errores X, Y y Z (3.12) y la tasa de error (2.6) ya se conocen.
-// Las matrices de densidad y los canales de ruido quedan para el Módulo 4.
+// Las matrices de densidad y los canales de ruido quedan para el Módulo 5.
 
 export default {
   id: 'ruido-decoherencia',
@@ -106,7 +106,7 @@ export default {
           blocks: [
             { type: 'math', tex: 'P(\\text{sigue en } 1) = e^{-t/T_1}, \\qquad P(0 \\text{ tras mezclar}) = \\tfrac12 + \\tfrac12\\,e^{-t/T_2}' },
             { type: 'p', text: 'Ejemplo con T1 = 100 µs: tras 50 µs, $e^{-0{,}5} \\approx 0{,}61$; tras 100 µs, $0{,}37$; tras 200 µs, $0{,}14$. Para estimar T1, se mide la probabilidad $p$ tras una espera $t$ y se despeja: $T_1 = -t / \\ln p$.' },
-            { deep: true, type: 'p', text: 'El desfase tiene dos causas: la propia relajación y las fluctuaciones que solo afectan a la fase, con un tiempo $T_\\varphi$. Se combinan como $\\frac{1}{T_2} = \\frac{1}{2T_1} + \\frac{1}{T_\\varphi}$, de donde sale $T_2 \\le 2T_1$ [@krantz2019]. Un estado que ha sufrido decoherencia ya no se puede describir con una lista de amplitudes: hace falta una matriz de densidad, que describe estados «mixtos» y se estudia en el Módulo 4 [@nielsen2010].' },
+            { deep: true, type: 'p', text: 'El desfase tiene dos causas: la propia relajación y las fluctuaciones que solo afectan a la fase, con un tiempo $T_\\varphi$. Se combinan como $\\frac{1}{T_2} = \\frac{1}{2T_1} + \\frac{1}{T_\\varphi}$, de donde sale $T_2 \\le 2T_1$ [@krantz2019]. Un estado que ha sufrido decoherencia ya no se puede describir con una lista de amplitudes: hace falta una matriz de densidad, que describe estados «mixtos» y se estudia en el Módulo 5 [@nielsen2010].' },
           ],
         },
       ],

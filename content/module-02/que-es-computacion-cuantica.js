@@ -135,8 +135,8 @@ export default {
             { type: 'p', text: 'Si se bloquea el camino inferior, solo queda una contribución para cada detector:' },
             { type: 'math', tex: 'a(D_0) = \\tfrac12, \\quad a(D_1) = \\tfrac12 \\;\\Rightarrow\\; P(D_0) = P(D_1) = \\tfrac14, \\quad P(\\text{absorbido}) = \\tfrac12' },
             { type: 'p', text: 'D1 pasa de probabilidad 0 a $\\tfrac14$: quitar una posibilidad eliminó la cancelación.' },
-            { deep: true, type: 'p', text: 'Un desfase de media longitud de onda (180°) en un camino cambia el signo de su amplitud, y las dos salidas se intercambian: $a(D_0) = 0$ y $a(D_1) = -1$. Para un desfase general $\\varphi$ hacen falta números complejos (Módulo 4); el resultado, que usa el simulador, es:' },
-            { deep: true, type: 'math', tex: 'P(D_0) = \\cos^2\\!\\left(\\tfrac{\\varphi}{2}\\right), \\qquad P(D_1) = \\sin^2\\!\\left(\\tfrac{\\varphi}{2}\\right)', note: 'Para $\\varphi = 0$ da 1 y 0; para $\\varphi = 180°$, 0 y 1. Lo demostraremos en el Módulo 4.' },
+            { deep: true, type: 'p', text: 'Un desfase de media longitud de onda (180°) en un camino cambia el signo de su amplitud, y las dos salidas se intercambian: $a(D_0) = 0$ y $a(D_1) = -1$. Para un desfase general $\\varphi$ hacen falta números complejos (Módulo 5); el resultado, que usa el simulador, es:' },
+            { deep: true, type: 'math', tex: 'P(D_0) = \\cos^2\\!\\left(\\tfrac{\\varphi}{2}\\right), \\qquad P(D_1) = \\sin^2\\!\\left(\\tfrac{\\varphi}{2}\\right)', note: 'Para $\\varphi = 0$ da 1 y 0; para $\\varphi = 180°$, 0 y 1. Lo demostraremos en el Módulo 5.' },
           ],
         },
         {

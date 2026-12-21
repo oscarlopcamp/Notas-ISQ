@@ -98,7 +98,7 @@ export default {
             { type: 'math', tex: '\\left(\\tfrac{\\frac{1}{\\sqrt2} + \\frac{1}{\\sqrt2}}{\\sqrt2},\\ \\tfrac{\\frac{1}{\\sqrt2} - \\frac{1}{\\sqrt2}}{\\sqrt2}\\right) = \\left(\\tfrac{2/\\sqrt2}{\\sqrt2},\\ 0\\right) = (1,\\ 0) = |0\\rangle' },
             { type: 'p', text: 'Mezclar $|0\\rangle = (1, 0)$ da $(\\tfrac{1}{\\sqrt2}, \\tfrac{1}{\\sqrt2}) = |+\\rangle$. Por tanto, mezclar dos veces devuelve el estado inicial.' },
             { deep: true, type: 'p', text: 'Por qué la moneda da mitad y mitad tras la mezcla: con probabilidad 1/2 es $|0\\rangle$, que pasa a $|+\\rangle$ (P(0) = 1/2), y con probabilidad 1/2 es $|1\\rangle$, que pasa a $|-\\rangle$ (P(0) = 1/2). En total, $\\tfrac12 \\cdot \\tfrac12 + \\tfrac12 \\cdot \\tfrac12 = \\tfrac12$. En la moneda se promedian <em>probabilidades</em>; en $|+\\rangle$ se suman <em>amplitudes</em>. Es la misma distinción que en el interferómetro (lección 2.1).' },
-            { deep: true, type: 'p', text: 'La mezcla es una operación lineal y se escribe como una matriz de 2 × 2 que multiplica la lista $[a, b]$. Las operaciones sobre qubits como matrices se estudian en el Módulo 4.' },
+            { deep: true, type: 'p', text: 'La mezcla es una operación lineal y se escribe como una matriz de 2 × 2 que multiplica la lista $[a, b]$. Las operaciones sobre qubits como matrices se estudian en el Módulo 5.' },
           ],
         },
       ],

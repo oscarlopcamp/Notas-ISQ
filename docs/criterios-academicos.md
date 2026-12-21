@@ -159,3 +159,12 @@ Criterio nuevo: una lección no usa conceptos cuyas bases todavía no se han pre
   - `src/utils/circuit.js` (Y, S, T, S†, T†, CZ, SWAP y Toffoli), `gates.js`, `measurement.js`, `noise.js` y `routing.js` se prueban en `tests/module3.test.js`. Entre otras cosas se comprueban las identidades H Z H = X, H X H = Z, Y ≅ Z·X, T² = S, S² = Z y H·CZ·H = CNOT, que un SWAP equivale a tres CNOT, la tabla de la Toffoli y la fórmula 3p² − 2p³.
   - Las respuestas numéricas de los ejercicios se calcularon con CPython 3.14.
   - Los nueve programas nuevos se ejecutaron con CPython 3.14 y se comprobaron en Pyodide (60 coincidencias en total).
+
+## Reordenación del programa (2026-12-20)
+
+Con criterio pedagógico de lo concreto a lo abstracto (concepto → código → formalización → aplicaciones):
+
+- **Programación (Python y Qiskit) pasa a ser el Módulo 4 y Matemáticas el Módulo 5.** El lector programa lo que entendió en el Módulo 3 antes de formalizarlo. Las matemáticas siguen llegando antes de los algoritmos (Módulo 7), que es donde se necesitan.
+- **La distribución cuántica de claves (BB84, E91 y su seguridad) pasa del Módulo 6 al 9**, como unidad 9.3, justo antes de la comparación entre PQC y QKD. El Módulo 6 se queda con los protocolos de comunicación (teleportación y codificación superdensa) e incorpora las desigualdades de Bell como tema.
+- **Los algoritmos variacionales (circuitos variacionales y programas híbridos) pasan de Programación a Algoritmos**, como unidad 7.3, porque necesitan las matemáticas del Módulo 5.
+- No cambia ningún identificador de lección (las URL y el progreso guardado siguen siendo válidos), ni el total de 102 lecciones. Se actualizaron las referencias «Módulo N» del contenido ya publicado. Los registros fechados anteriores de este documento conservan la numeración que tenían al escribirse.

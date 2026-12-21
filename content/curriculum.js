@@ -98,7 +98,7 @@ export const modules = [
     number: '03',
     title: 'Fundamentos conceptuales',
     fullTitle: 'Fundamentos conceptuales de computación cuántica',
-    objective: 'Comprender los fundamentos de la computación cuántica antes de profundizar en matemáticas.',
+    objective: 'Comprender los fundamentos de la computación cuántica antes de programarlos y formalizarlos.',
     units: [
       {
         title: '3.1 El qubit',
@@ -164,9 +164,36 @@ export const modules = [
   {
     id: 'm04',
     number: '04',
+    title: 'Programación cuántica',
+    fullTitle: 'Programación cuántica con Python y Qiskit',
+    objective: 'Llevar a código lo aprendido en el Módulo 3: construir, simular, ejecutar y analizar programas cuánticos.',
+    units: [
+      {
+        title: 'Entorno y primeros circuitos',
+        lessons: [
+          L('entorno-desarrollo', 'Entorno de desarrollo: Python, entornos virtuales, Qiskit y Jupyter', ['Entorno de desarrollo', 'Instalación de Python', 'Entornos virtuales', 'Instalación de Qiskit', 'Jupyter Notebook']),
+          L('primer-circuito', 'Primer circuito con QuantumCircuit', ['Primer circuito', 'QuantumCircuit', 'Registros cuánticos', 'Registros clásicos', 'Inicialización']),
+          L('compuertas-qiskit', 'Compuertas de un qubit en Qiskit', ['Compuerta X', 'Compuerta Y', 'Compuerta Z', 'Compuerta H', 'Compuertas parametrizadas']),
+          L('multiqubit-qiskit', 'Circuitos de varios qubits, CNOT y estados de Bell', ['Circuitos de múltiples qubits', 'CNOT', 'Estados de Bell']),
+        ],
+      },
+      {
+        title: 'Ejecutar y analizar',
+        lessons: [
+          L('medicion-simulacion-qiskit', 'Mediciones, shots, simulación e histogramas', ['Mediciones', 'Shots', 'Simulación', 'Histogramas']),
+          L('statevector-operadores', 'Statevector y operadores', ['Statevector', 'Operadores']),
+          L('transpilacion-hardware', 'Transpilación y ejecución en hardware real', ['Transpilación', 'Hardware real', 'Interpretación de resultados']),
+          L('ruido-qiskit', 'Modelos de ruido', ['Modelos de ruido']),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'm05',
+    number: '05',
     title: 'Matemáticas para computación cuántica',
     fullTitle: 'Matemáticas para computación cuántica',
-    objective: 'Formalizar matemáticamente los conceptos aprendidos anteriormente.',
+    objective: 'Formalizar matemáticamente lo que ya se ha visto y programado, comprobando cada resultado con código.',
     units: [
       {
         title: 'Números y vectores',
@@ -198,61 +225,19 @@ export const modules = [
     ],
   },
   {
-    id: 'm05',
-    number: '05',
-    title: 'Programación cuántica',
-    fullTitle: 'Programación cuántica con Python y Qiskit',
-    objective: 'Aprender a construir, simular, ejecutar y analizar programas cuánticos.',
-    units: [
-      {
-        title: 'Entorno y primeros circuitos',
-        lessons: [
-          L('entorno-desarrollo', 'Entorno de desarrollo: Python, entornos virtuales, Qiskit y Jupyter', ['Entorno de desarrollo', 'Instalación de Python', 'Entornos virtuales', 'Instalación de Qiskit', 'Jupyter Notebook']),
-          L('primer-circuito', 'Primer circuito con QuantumCircuit', ['Primer circuito', 'QuantumCircuit', 'Registros cuánticos', 'Registros clásicos', 'Inicialización']),
-          L('compuertas-qiskit', 'Compuertas de un qubit en Qiskit', ['Compuerta X', 'Compuerta Y', 'Compuerta Z', 'Compuerta H', 'Compuertas parametrizadas']),
-          L('multiqubit-qiskit', 'Circuitos de varios qubits, CNOT y estados de Bell', ['Circuitos de múltiples qubits', 'CNOT', 'Estados de Bell']),
-        ],
-      },
-      {
-        title: 'Ejecutar y analizar',
-        lessons: [
-          L('medicion-simulacion-qiskit', 'Mediciones, shots, simulación e histogramas', ['Mediciones', 'Shots', 'Simulación', 'Histogramas']),
-          L('statevector-operadores', 'Statevector y operadores', ['Statevector', 'Operadores']),
-          L('transpilacion-hardware', 'Transpilación y ejecución en hardware real', ['Transpilación', 'Hardware real', 'Interpretación de resultados']),
-          L('ruido-qiskit', 'Modelos de ruido', ['Modelos de ruido']),
-        ],
-      },
-      {
-        title: 'Programas híbridos',
-        lessons: [
-          L('circuitos-variacionales', 'Circuitos parametrizados y variacionales', ['Circuitos parametrizados', 'Circuitos variacionales']),
-          L('programas-hibridos', 'Programas híbridos clásico-cuánticos', ['Programas híbridos']),
-        ],
-      },
-    ],
-  },
-  {
     id: 'm06',
     number: '06',
-    title: 'Protocolos cuánticos',
-    fullTitle: 'Protocolos cuánticos',
+    title: 'Protocolos de comunicación',
+    fullTitle: 'Protocolos de comunicación cuántica',
     objective: 'Comprender cómo se utilizan recursos cuánticos para tareas de comunicación y procesamiento de información.',
     units: [
       {
         title: 'Comunicación cuántica',
         lessons: [
           L('que-es-protocolo', '¿Qué es un protocolo cuántico?', ['¿Qué es un protocolo cuántico?', 'Diferencia entre protocolo y algoritmo', 'Comunicación cuántica', 'Comunicación clásica y cuántica']),
-          L('estados-bell-recurso', 'Estados de Bell como recurso', ['Estados de Bell']),
+          L('estados-bell-recurso', 'Estados de Bell como recurso', ['Estados de Bell', 'Desigualdades de Bell']),
           L('teleportacion', 'Teleportación cuántica', ['Teleportación cuántica']),
           L('superdense-coding', 'Codificación superdensa', ['Superdense coding']),
-        ],
-      },
-      {
-        title: 'Distribución cuántica de claves',
-        lessons: [
-          L('bb84', 'BB84', ['Distribución cuántica de claves', 'BB84']),
-          L('e91', 'E91', ['E91']),
-          L('seguridad-protocolos', 'Seguridad, limitaciones y aplicaciones', ['Seguridad de protocolos', 'Limitaciones', 'Aplicaciones']),
         ],
       },
     ],
@@ -288,6 +273,13 @@ export const modules = [
           L('shor-periodo', 'Búsqueda de período y aritmética modular', ['Búsqueda de período', 'Aritmética modular', 'Reducción del problema']),
           L('shor-circuito', 'Circuito, QFT, estimación de fase y procesamiento clásico', ['Transformada cuántica de Fourier', 'Estimación de fase', 'Circuito', 'Procesamiento clásico', 'Ejemplo numérico', 'Implementación educativa']),
           L('shor-recursos-rsa', 'Recursos necesarios e implicaciones para RSA', ['Recursos necesarios', 'Limitaciones actuales', 'Implicaciones para RSA']),
+        ],
+      },
+      {
+        title: '7.3 Algoritmos variacionales híbridos',
+        lessons: [
+          L('circuitos-variacionales', 'Circuitos parametrizados y variacionales', ['Circuitos parametrizados', 'Circuitos variacionales']),
+          L('programas-hibridos', 'Programas híbridos clásico-cuánticos', ['Programas híbridos']),
         ],
       },
     ],
@@ -355,7 +347,15 @@ export const modules = [
         ],
       },
       {
-        title: '9.3 Criptografía poscuántica',
+        title: '9.3 Criptografía cuántica: distribución de claves (QKD)',
+        lessons: [
+          L('bb84', 'BB84', ['Distribución cuántica de claves', 'BB84']),
+          L('e91', 'E91', ['E91']),
+          L('seguridad-protocolos', 'Seguridad, limitaciones y aplicaciones de la QKD', ['Seguridad de protocolos', 'Limitaciones', 'Aplicaciones']),
+        ],
+      },
+      {
+        title: '9.4 Criptografía poscuántica',
         lessons: [
           L('pqc-vs-qkd', '¿Qué es PQC? Diferencias con QKD', ['¿Qué es PQC?', 'Diferencias entre PQC y QKD']),
           L('familias-pqc', 'Retículas, códigos y firmas poscuánticas', ['Criptografía basada en retículas', 'Criptografía basada en códigos', 'Firmas poscuánticas']),
@@ -364,7 +364,7 @@ export const modules = [
         ],
       },
       {
-        title: '9.4 Seguridad de sistemas cuánticos',
+        title: '9.5 Seguridad de sistemas cuánticos',
         lessons: [
           L('superficie-ataque', 'Superficie de ataque y seguridad de plataformas', ['Superficie de ataque', 'Seguridad de plataformas', 'Servicios en la nube', 'Sistemas híbridos']),
           L('seguridad-apis-credenciales', 'APIs, autenticación, autorización y credenciales', ['Seguridad de APIs', 'Autenticación', 'Autorización', 'Protección de credenciales', 'Protección de datos clásicos', 'Envío de trabajos cuánticos', 'Procesamiento de resultados']),
