@@ -7,6 +7,11 @@ export default {
   title: 'Ejecución de programas: del código fuente a la máquina',
   lede: 'Escribimos programas en Python, no en lenguaje máquina. ¿Qué ocurre entre el texto del programa y las instrucciones que ejecuta la CPU? Esta lección recorre ese camino: compilación, interpretación, procesos, memoria y la pila de llamadas.',
   updated: '2026-10-14',
+  essentials: [
+    'Un compilador traduce el código fuente en varias fases hasta llegar a algo que la máquina ejecuta.',
+    'Python compila a bytecode y lo ejecuta en una máquina virtual de pila.',
+    'Cada llamada a función ocupa un marco en la pila; una recursión demasiado profunda la agota.',
+  ],
 
   context: {
     learn: 'Las fases de un compilador (análisis léxico, sintáctico y generación de código), la diferencia entre compilar e interpretar, el bytecode de Python, qué es un proceso y cómo organiza su memoria, y cómo funciona la pila de llamadas.',

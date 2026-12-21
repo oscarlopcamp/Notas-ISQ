@@ -6,6 +6,11 @@ export default {
   title: 'Motivaciones: simular la naturaleza',
   lede: 'La primera razón para construir computadoras cuánticas, y todavía una de las más sólidas, es simular sistemas cuánticos: moléculas, materiales y reacciones químicas. Esta lección explica por qué ese problema es tan difícil para las computadoras clásicas y qué se puede esperar, con cifras, de las cuánticas.',
   updated: '2026-10-14',
+  essentials: [
+    'Simular sistemas cuánticos en una computadora clásica cuesta el doble con cada partícula añadida.',
+    'Una computadora cuántica podría simularlos de forma eficiente: química y materiales son los objetivos más citados.',
+    'Los recursos necesarios para casos útiles superan con mucho el hardware actual.',
+  ],
 
   context: {
     learn: 'Por qué simular sistemas cuánticos es exponencialmente costoso para una computadora clásica, qué ofrece un simulador cuántico, qué problemas de química y materiales motivan el campo y qué recursos harían falta.',

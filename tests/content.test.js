@@ -36,7 +36,7 @@ function walkStrings(value, fn, path = '') {
 }
 
 suite('Programa académico (content/curriculum.js)', (t) => {
-  t('nueve módulos, en orden', () => equal(modules.map((m) => m.number), ['01', '02', '03', '04', '05', '06', '07', '08', '09']));
+  t('ocho módulos, en orden', () => equal(modules.map((m) => m.number), ['01', '02', '03', '04', '05', '06', '07', '08']));
   t('identificadores de lección únicos', () => {
     const ids = lessons.map((l) => l.id);
     equal(ids.length, new Set(ids).size);
@@ -58,6 +58,11 @@ suite('Lecciones publicadas', async (t) => {
       ['title', 'objectives', 'context', 'introduction', 'levels', 'summary', 'references'].forEach((k) => assert(lesson[k], `falta «${k}»`));
       assert(lesson.levels.comprender, 'falta el nivel «comprender»');
       ['learn', 'why', 'previous', 'next'].forEach((k) => assert(lesson.context[k], `falta context.${k}`));
+    });
+    t(`${meta.id}: tiene «En 1 minuto» con 2 a 4 ideas y sin fórmulas`, () => {
+      const e = lesson.essentials || [];
+      assert(e.length >= 2 && e.length <= 4, `essentials: ${e.length}`);
+      assert(e.every((x) => typeof x === 'string' && !x.includes('$')), 'las ideas clave no llevan fórmulas');
     });
     t(`${meta.id}: citas, términos y enlaces resuelven`, () => {
       const problems = [];

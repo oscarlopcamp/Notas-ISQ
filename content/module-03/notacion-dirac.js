@@ -7,6 +7,11 @@ export default {
   title: 'Notación de Dirac: |0⟩ y |1⟩',
   lede: 'Los estados de un qubit se escriben con una notación propia, la de Dirac, que aparece en todos los libros, artículos y documentaciones. Esta lección enseña a leerla y a traducirla a algo que un programador ya conoce: una lista de dos números.',
   updated: '2026-10-15',
+  essentials: [
+    '|0⟩ y |1⟩ son los nombres de los estados base; las barras y el ángulo solo indican «esto es un estado».',
+    'Un estado se escribe como una combinación de los dos, con un número (amplitud) delante de cada uno.',
+    'Para un programador, un estado de un qubit es una lista de dos números; así lo guardan los simuladores.',
+  ],
 
   context: {
     learn: 'Qué significan |0⟩ y |1⟩, cómo se escribe y se lee un estado como 0,6|0⟩ + 0,8|1⟩, qué son los estados |+⟩ y |−⟩ y cómo se corresponde todo con una lista de amplitudes.',

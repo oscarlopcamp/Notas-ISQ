@@ -7,6 +7,11 @@ export default {
   title: 'Tablas de verdad y circuitos lógicos',
   lede: 'Combinando compuertas se construyen circuitos que suman, eligen y comparan. Esta lección construye, pieza a pieza, el sumador que usamos en la lección 1.2, y demuestra que cualquier tabla de verdad se puede convertir en un circuito.',
   updated: '2026-10-14',
+  essentials: [
+    'Combinando compuertas se construyen circuitos útiles, como el sumador de dos bits (semisumador).',
+    'Toda tabla de verdad se puede convertir en un circuito, y hay métodos para simplificarlo.',
+    'Los circuitos con realimentación guardan bits: son la base de registros y memorias.',
+  ],
 
   context: {
     learn: 'Qué es un circuito combinacional, cómo se construyen el semisumador, el sumador completo, el sumador de n bits y el multiplexor, cómo se pasa de una tabla de verdad a un circuito (suma de productos) y cómo se simplifica. También, brevemente, cómo se guarda un bit con un circuito secuencial.',

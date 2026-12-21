@@ -11,6 +11,11 @@ export default {
   title: 'Entrelazamiento y correlación clásica',
   lede: 'Dos qubits entrelazados dan resultados al azar que, sin embargo, siempre coinciden. Parecería un simple acuerdo previo, como dos sobres con la misma carta. Esta lección muestra en qué se diferencia el entrelazamiento de esa correlación clásica, y qué no permite hacer.',
   updated: '2026-10-16',
+  essentials: [
+    'Dos qubits entrelazados forman un único estado: no se puede describir cada uno por separado.',
+    'Sus resultados coinciden incluso tras mezclarlos, algo que ninguna correlación clásica preparada de antemano consigue.',
+    'El entrelazamiento no sirve para enviar mensajes por sí solo.',
+  ],
 
   context: {
     learn: 'Cómo se describe un estado de dos qubits, qué es un estado entrelazado, en qué se diferencia de una correlación clásica y por qué no permite comunicarse más rápido que la luz.',
@@ -74,7 +79,7 @@ export default {
               'Quien está en Lima ve, al medir su qubit, un 0 o un 1 al azar, mitad y mitad, haga lo que haga quien está en Madrid. Sus resultados por sí solos no contienen ningún mensaje.',
               'La coincidencia solo se descubre al comparar los dos resultados, y para eso hay que comunicarlos por un canal normal, que no supera la velocidad de la luz.',
             ] },
-            { type: 'p', text: 'El entrelazamiento es un recurso valioso, por ejemplo para la teleportación (Módulo 6) o la distribución cuántica de claves (Módulo 9), pero siempre combinado con comunicación clásica.' },
+            { type: 'p', text: 'El entrelazamiento es un recurso valioso, por ejemplo para la teleportación (Módulo 6) o la distribución cuántica de claves, pero siempre combinado con comunicación clásica.' },
           ],
         },
       ],

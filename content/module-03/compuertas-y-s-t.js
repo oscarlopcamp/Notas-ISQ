@@ -10,11 +10,16 @@ export default {
   title: 'Compuertas Y, S y T',
   lede: 'Z gira la fase media vuelta. S y T la giran un cuarto y un octavo de vuelta, y Y combina X y Z. Con ellas, la fase deja de ser «más o menos» y pasa a ser cualquier ángulo. Esta lección las presenta como giros, sin necesidad de números complejos.',
   updated: '2026-12-20',
+  essentials: [
+    'S y T giran la fase un cuarto y un octavo de vuelta; Z es media vuelta.',
+    'S y T no se deshacen solas: hacen falta sus inversas, S† y T†.',
+    'Con H, T y CNOT se puede aproximar cualquier programa cuántico, igual que con NAND cualquier circuito clásico.',
+  ],
 
   context: {
     learn: 'Qué hacen las compuertas S, T y Y, cómo se relacionan entre sí y con Z, cómo se deshacen (S† y T†) y por qué H, T y CNOT bastan para construir cualquier programa cuántico.',
     why: 'S y T son las compuertas de fase más usadas: aparecen en los algoritmos que manipulan fases (Módulo 7) y en las listas de compuertas que acepta el hardware. Y completa el trío de Pauli que se usa para describir errores (unidad 3.7).',
-    previous: 'En [[>fase-relativa|la lección 3.6]] vimos que la fase relativa puede ser cualquier ángulo y que, tras mezclar, $P(0) = \\cos^2(\\varphi/2)$. En [[>compuertas-x-h-z|la 3.11]], que Z es media vuelta alrededor del eje vertical.',
+    previous: 'En [[>fase-relativa|la lección 3.6]] vimos que la fase relativa puede ser cualquier ángulo y que, tras mezclar, la probabilidad de 0 baja del 100 % al 0 % a medida que la fase pasa de 0° a 180°. En [[>compuertas-x-h-z|la 3.11]], que Z es media vuelta alrededor del eje vertical.',
     next: 'La lección 3.13 presenta las compuertas de varios qubits: CNOT, CZ, SWAP y Toffoli.',
   },
 
@@ -47,7 +52,7 @@ export default {
             { type: 'p', text: 'Como Z, S y T no cambian $|0\\rangle$ ni $|1\\rangle$ (los polos no se mueven al girar alrededor del eje vertical). Su efecto aparece en los estados del ecuador: S lleva $|+\\rangle$ a un estado con fase 90°, y dos S lo llevan a $|-\\rangle$.' },
             { type: 'p', text: 'Pruébalo en la esfera. Empieza en $|+\\rangle$, aplica S o T y observa que la altura, y con ella las probabilidades, no cambia:' },
             { type: 'widget', id: 'gate-sphere', options: { gates: ['X', 'Y', 'Z', 'H', 'S', 'T', 'Sdg', 'Tdg'], challenges: 'yst', start: '|+⟩' }, caption: 'S y T giran el punto alrededor del eje vertical; S† y T†, en sentido contrario. Cuando la fase no es 0° ni 180°, el simulador muestra la altura y la fase en lugar de las amplitudes, que serían números complejos (Módulo 5).' },
-            { type: 'p', text: 'Para que la fase se note hay que mezclar antes de medir. Tras una H, la probabilidad de 0 es $\\cos^2(\\varphi/2)$ (lección 3.6): 100 % con fase 0°, 85 % con 45° (una T), 50 % con 90° (una S) y 0 % con 180° (una Z).' },
+            { type: 'p', text: 'Para que la fase se note hay que mezclar antes de medir. Tras una H, la probabilidad de 0 baja a medida que crece la fase (lección 3.6): 100 % con fase 0°, 85 % con 45° (una T), 50 % con 90° (una S) y 0 % con 180° (una Z).' },
           ],
         },
         {
@@ -154,7 +159,7 @@ for secuencia in [[], ["T"], ["S"], ["T", "T"], ["S", "S"], ["Z"], ["T"] * 4, ["
 
   exercises: [
     { level: 'comprender', question: '¿Cuántas T seguidas equivalen a una Z? ¿Cuántas dejan el qubit como estaba?', answer: 'Cuatro T suman 180°, como Z. Ocho suman 360°: una vuelta completa, como no hacer nada.' },
-    { level: 'comprender', question: 'Un qubit en $|+\\rangle$ pasa por S, después por H y se mide. ¿Con qué probabilidad sale 0?', answer: 'S deja la fase en 90°, y tras la H, $P(0) = \\cos^2(45°) = 50\\ \\%$.' },
+    { level: 'comprender', question: 'Un qubit en $|+\\rangle$ pasa por S, después por H y se mide. ¿Con qué probabilidad sale 0?', answer: 'S deja la fase en 90°, y tras la H la probabilidad de 0 es del 50 %, como en el dial de fase de la lección 3.6.' },
     { level: 'matematico', question: 'Partiendo de $|+\\rangle$, aplica T, T, S y T†. ¿Qué fase queda y qué probabilidad de 0 da tras una H?', answer: '$45° + 45° + 90° - 45° = 135°$. $P(0) = \\cos^2(67{,}5°) \\approx 0{,}15$.' },
     { level: 'implementar', question: 'Añade a <code>fases.py</code> una secuencia que, después de T T S, vuelva a la fase 0° usando solo S† y T†.', answer: 'T T S suma 180°. Valen, por ejemplo, <code>["T", "T", "S", "S†", "S†"]</code> o <code>["T", "T", "S", "S†", "T†", "T†"]</code>: ambas terminan en fase 0° y P(0) = 1.00.' },
   ],

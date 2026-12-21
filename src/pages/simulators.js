@@ -8,11 +8,9 @@ const PLANNED = [
   ['Plano complejo, vectores y matrices', 5],
   ['Producto tensorial', 5],
   ['Teleportación y codificación superdensa', 6],
-  ['BB84 y E91', 9],
   ['Amplificación de amplitudes (Grover)', 7],
   ['QFT y búsqueda de período (Shor)', 7],
   ['Arquitecturas híbridas y ciclo de vida', 8],
-  ['Superficie de ataque y límites de confianza', 9],
 ];
 
 export function render(main) {

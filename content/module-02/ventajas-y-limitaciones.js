@@ -7,6 +7,11 @@ export default {
   title: 'Posibles ventajas y limitaciones',
   lede: '¿Para qué servirá, y para qué no, una computadora cuántica? Esta lección ordena las ventajas conocidas por su tamaño, explica por qué una ventaja teórica no siempre se convierte en una práctica y presenta los límites que hacen de la computación cuántica una herramienta especializada.',
   updated: '2026-10-14',
+  essentials: [
+    'Las ventajas conocidas van de exponenciales (pocos problemas concretos) a cuadráticas, inciertas o nulas.',
+    'Cargar muchos datos y leer resultados grandes puede anular la ventaja.',
+    'La computación cuántica complementa a la clásica: es una herramienta especializada, no un sustituto.',
+  ],
 
   context: {
     learn: 'Los tipos de ventaja (exponencial, polinómica, heurística o ninguna), el caso de la optimización, las limitaciones prácticas (corrección de errores, carga de datos, lectura de resultados) y por qué la computación cuántica complementa a la clásica en lugar de sustituirla.',
@@ -166,6 +171,6 @@ s = 1e+09: gana a partir de N = 1e+18, tras 1e+09 s (32 años)` },
     { key: 'grover1996', use: 'Búsqueda cuántica (clasificador).' },
   ],
 
-  related: ['motivaciones-simulacion', 'limites-complejidad', 'qpu-computacion-hibrida', 'grover-problema', 'impacto-shor-grover'],
+  related: ['motivaciones-simulacion', 'limites-complejidad', 'qpu-computacion-hibrida', 'grover-problema'],
   next: 'qpu-computacion-hibrida',
 };

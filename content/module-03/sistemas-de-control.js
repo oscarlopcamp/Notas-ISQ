@@ -10,6 +10,11 @@ export default {
   title: 'Refrigeración, control, conectividad y simuladores',
   lede: 'Un chip cuántico es una pieza pequeña dentro de una máquina grande: refrigeradores, kilómetros de cable y armarios de electrónica clásica. Esta lección recorre lo que rodea a los qubits, muestra con un simulador cuánto cuesta la conectividad limitada y compara la simulación con el hardware real.',
   updated: '2026-12-20',
+  essentials: [
+    'Alrededor del chip hay refrigeradores, cables y electrónica clásica que convierte cada compuerta en un pulso.',
+    'Si dos qubits no están conectados en el chip, el compilador añade SWAP, y cada uno cuesta tres CNOT.',
+    'Flujo de trabajo: simulador ideal para depurar, simulador con ruido para prever, hardware para ejecutar.',
+  ],
 
   context: {
     learn: 'Por qué algunos qubits necesitan refrigeración extrema, cómo convierte la electrónica de control un circuito en pulsos, qué es el mapa de acoplamiento y cuánto cuesta enrutar, cuáles son los límites físicos para crecer y en qué se diferencian simuladores y hardware real.',

@@ -46,5 +46,5 @@ export function lessonRow(lesson, extra = null) {
 }
 
 export function setTitle(title) {
-  document.title = title ? `${title} — Ingeniería de Software Cuántico` : 'Ingeniería de Software Cuántico — Libro interactivo';
+  document.title = title ? `${title} — Del bit al qubit` : 'Del bit al qubit: ingeniería de software cuántico';
 }

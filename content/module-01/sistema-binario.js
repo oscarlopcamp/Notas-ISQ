@@ -10,6 +10,11 @@ export default {
   title: 'Sistema binario y representación de números',
   lede: 'Una computadora guarda cada número en un número fijo de bits. Esa decisión, aparentemente pequeña, explica por qué 127 + 1 puede dar −128, por qué 0,1 + 0,2 no da exactamente 0,3 y cómo se representan los números negativos y los decimales.',
   updated: '2026-10-14',
+  essentials: [
+    'El hardware trabaja con un número fijo de bits; si un resultado no cabe, hay desbordamiento.',
+    'Los negativos se guardan en complemento a dos: el mismo sumador sirve para números con y sin signo.',
+    'Los decimales usan punto flotante (IEEE 754), que redondea: por eso 0.1 + 0.2 no da exactamente 0.3 y se compara con tolerancia.',
+  ],
 
   context: {
     learn: 'Cómo se representan los enteros con un ancho fijo de bits, cómo se suman, cómo se codifican los negativos (complemento a dos) y los números reales (punto flotante IEEE 754), y qué consecuencias tiene: desbordamiento y error de redondeo.',

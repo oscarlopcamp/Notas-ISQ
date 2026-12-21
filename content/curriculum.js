@@ -289,89 +289,54 @@ export const modules = [
     number: '08',
     title: 'Ingeniería de software cuántico',
     fullTitle: 'Ingeniería de software cuántico',
-    objective: 'Conectar los fundamentos cuánticos con la ingeniería de software.',
+    objective: 'Aplicar las prácticas de la ingeniería de software (ciclo de vida, arquitectura, pruebas, depuración, despliegue y mantenimiento) a sistemas que incluyen componentes cuánticos.',
     units: [
       {
-        title: 'Sistemas y arquitectura',
+        title: '8.1 Fundamentos',
         lessons: [
-          L('que-es-isq', '¿Qué es la ingeniería de software cuántico?', ['¿Qué es ingeniería de software cuántico?', 'Programación frente a ingeniería de software']),
-          L('arquitecturas-hibridas', 'Sistemas híbridos y arquitecturas clásico-cuánticas', ['Sistemas híbridos', 'Arquitecturas clásicas-cuánticas', 'Componentes']),
-          L('servicios-cuanticos', 'APIs, servicios cuánticos y computación en la nube', ['APIs', 'Servicios cuánticos', 'Computación en la nube']),
+          L('que-es-isq', '¿Qué es la ingeniería de software cuántico?', ['¿Qué es ingeniería de software cuántico?', 'Programación frente a ingeniería de software', 'Qué cambia respecto al software clásico']),
+          L('ciclo-de-vida', 'El ciclo de vida del software cuántico', ['Ciclo de vida', 'Fases', 'Modelos de proceso', 'Metodologías ágiles en proyectos cuánticos']),
         ],
       },
       {
-        title: 'Proceso de desarrollo',
+        title: '8.2 Requisitos y diseño',
         lessons: [
-          L('requisitos-diseno', 'Requisitos, diseño y modelado', ['Ingeniería de requisitos', 'Diseño', 'Modelado']),
-          L('patrones-ciclos-vida', 'Patrones de diseño, ciclos de vida y metodologías', ['Patrones de diseño', 'Ciclos de vida', 'Metodologías']),
+          L('requisitos-viabilidad', 'Requisitos y viabilidad: ¿cuándo usar un componente cuántico?', ['Ingeniería de requisitos', 'Viabilidad', 'Estimación de recursos', 'Criterios de decisión']),
+          L('diseno-modelado', 'Diseño y modelado de software cuántico', ['Diseño', 'Modelado', 'Abstracciones', 'Notaciones de modelado']),
+          L('patrones-diseno', 'Patrones de diseño cuánticos', ['Patrones de diseño', 'Patrones de codificación de datos', 'Patrones híbridos']),
         ],
       },
       {
-        title: 'Calidad y verificación',
+        title: '8.3 Arquitectura',
         lessons: [
-          L('pruebas-cuanticas', 'Pruebas y testing estadístico', ['Pruebas', 'Testing estadístico']),
-          L('depuracion-verificacion', 'Depuración, verificación y validación', ['Depuración', 'Verificación', 'Validación']),
-          L('mantenimiento-code-smells', 'Mantenimiento, refactorización, code smells y deuda técnica', ['Mantenimiento', 'Refactorización', 'Code smells', 'Deuda técnica']),
+          L('arquitecturas-hibridas', 'Arquitecturas híbridas clásico-cuánticas', ['Sistemas híbridos', 'Arquitecturas clásico-cuánticas', 'Componentes', 'Flujo de datos']),
+          L('servicios-cuanticos', 'Servicios cuánticos, APIs y computación en la nube', ['APIs', 'Servicios cuánticos', 'Computación cuántica como servicio', 'Colas y costes']),
+          L('arquitecturas-referencia', 'Arquitecturas de referencia y atributos de calidad', ['Arquitecturas de referencia', 'Atributos de calidad', 'Decisiones de arquitectura']),
         ],
       },
       {
-        title: 'Operación',
+        title: '8.4 Pruebas y depuración',
+        lessons: [
+          L('pruebas-cuanticas', 'Pruebas de programas cuánticos', ['Pruebas', 'El problema del oráculo', 'Testing estadístico', 'Pruebas en simulador y en hardware']),
+          L('tecnicas-pruebas', 'Técnicas de prueba: unitarias, por propiedades y de mutación', ['Pruebas unitarias', 'Pruebas basadas en propiedades', 'Pruebas de mutación', 'Cobertura']),
+          L('depuracion', 'Depuración y errores típicos', ['Depuración', 'Bugs frecuentes', 'Aserciones', 'Herramientas']),
+          L('verificacion-validacion', 'Verificación y validación', ['Verificación formal', 'Validación', 'Equivalencia de circuitos']),
+        ],
+      },
+      {
+        title: '8.5 Construcción, despliegue y operación',
         lessons: [
           L('optimizacion-recursos', 'Optimización de circuitos, transpilación y gestión de recursos', ['Optimización de circuitos', 'Transpilación', 'Gestión de recursos']),
-          L('reproducibilidad-devops', 'Reproducibilidad, integración continua, despliegue y observabilidad', ['Reproducibilidad', 'Integración continua', 'Despliegue', 'Observabilidad']),
-          L('calidad-arquitecturas-referencia', 'Calidad y arquitecturas de referencia', ['Calidad', 'Arquitecturas de referencia']),
-          L('problemas-abiertos-isq', 'Problemas abiertos en ingeniería de software cuántico', ['Problemas abiertos']),
-        ],
-      },
-    ],
-  },
-  {
-    id: 'm09',
-    number: '09',
-    title: 'Ciberseguridad cuántica',
-    fullTitle: 'Ciberseguridad cuántica',
-    objective: 'Comprender el impacto de la computación cuántica sobre la seguridad clásica y los problemas de seguridad de los propios sistemas cuánticos.',
-    units: [
-      {
-        title: '9.1 Fundamentos',
-        lessons: [
-          L('fundamentos-seguridad', 'Propiedades de seguridad y modelos de amenazas', ['Confidencialidad', 'Integridad', 'Disponibilidad', 'Autenticación', 'Modelos de amenazas']),
-          L('criptografia-clasica', 'Criptografía simétrica, asimétrica, RSA, ECC y hash', ['Criptografía simétrica', 'Criptografía asimétrica', 'RSA', 'Curvas elípticas', 'Funciones hash']),
+          L('reproducibilidad-devops', 'Reproducibilidad, integración continua y despliegue', ['Reproducibilidad', 'Control de versiones', 'Integración continua', 'Despliegue']),
+          L('operacion-observabilidad', 'Operación y observabilidad', ['Monitorización', 'Observabilidad', 'Deriva de calibración', 'Costes']),
         ],
       },
       {
-        title: '9.2 Amenazas cuánticas',
+        title: '8.6 Mantenimiento y calidad',
         lessons: [
-          L('impacto-shor-grover', 'Impacto de Shor y Grover sobre la criptografía', ['Impacto de Shor', 'Impacto de Grover', 'RSA', 'ECC', 'Criptografía simétrica']),
-          L('harvest-now-decrypt-later', 'Harvest now, decrypt later y riesgos de transición', ['Harvest now, decrypt later', 'Riesgos de transición']),
-        ],
-      },
-      {
-        title: '9.3 Criptografía cuántica: distribución de claves (QKD)',
-        lessons: [
-          L('bb84', 'BB84', ['Distribución cuántica de claves', 'BB84']),
-          L('e91', 'E91', ['E91']),
-          L('seguridad-protocolos', 'Seguridad, limitaciones y aplicaciones de la QKD', ['Seguridad de protocolos', 'Limitaciones', 'Aplicaciones']),
-        ],
-      },
-      {
-        title: '9.4 Criptografía poscuántica',
-        lessons: [
-          L('pqc-vs-qkd', '¿Qué es PQC? Diferencias con QKD', ['¿Qué es PQC?', 'Diferencias entre PQC y QKD']),
-          L('familias-pqc', 'Retículas, códigos y firmas poscuánticas', ['Criptografía basada en retículas', 'Criptografía basada en códigos', 'Firmas poscuánticas']),
-          L('estandares-nist', 'Estándares NIST: ML-KEM, ML-DSA y SLH-DSA', ['Estándares NIST', 'ML-KEM', 'ML-DSA', 'SLH-DSA']),
-          L('criptoagilidad-migracion', 'Criptoagilidad, migración y retos de implementación', ['Criptoagilidad', 'Migración', 'Retos de implementación']),
-        ],
-      },
-      {
-        title: '9.5 Seguridad de sistemas cuánticos',
-        lessons: [
-          L('superficie-ataque', 'Superficie de ataque y seguridad de plataformas', ['Superficie de ataque', 'Seguridad de plataformas', 'Servicios en la nube', 'Sistemas híbridos']),
-          L('seguridad-apis-credenciales', 'APIs, autenticación, autorización y credenciales', ['Seguridad de APIs', 'Autenticación', 'Autorización', 'Protección de credenciales', 'Protección de datos clásicos', 'Envío de trabajos cuánticos', 'Procesamiento de resultados']),
-          L('seguridad-software-cuantico', 'Dependencias, vulnerabilidades, bugs y verificación', ['Dependencias', 'Vulnerabilidades', 'Bugs', 'Code smells', 'Verificación de programas', 'Seguridad de compiladores', 'Seguridad de transpiladores']),
-          L('amenazas-hardware', 'Amenazas de hardware y modelos de amenazas', ['Amenazas de hardware', 'Modelos de amenazas']),
-          L('caso-estudio-hibrido', 'Caso de estudio: seguridad de una aplicación híbrida', ['Arquitectura', 'Componentes', 'Activos', 'Límites de confianza', 'Amenazas', 'Vulnerabilidades', 'Controles', 'Pruebas', 'Riesgos residuales']),
-          L('problemas-abiertos-seguridad', 'Problemas abiertos', ['Problemas abiertos']),
+          L('mantenimiento-code-smells', 'Mantenimiento, refactorización, code smells y deuda técnica', ['Mantenimiento', 'Refactorización', 'Code smells', 'Deuda técnica']),
+          L('calidad-metricas', 'Calidad y métricas del software cuántico', ['Calidad', 'Métricas', 'Estándares']),
+          L('problemas-abiertos-isq', 'Problemas abiertos en ingeniería de software cuántico', ['Problemas abiertos', 'Líneas de investigación']),
         ],
       },
     ],

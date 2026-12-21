@@ -8,6 +8,11 @@ export default {
   title: 'Historia: Feynman, Deutsch, Shor y Grover',
   lede: 'La computación cuántica no nació de una tecnología, sino de una pregunta: ¿puede una computadora simular la naturaleza? Esta lección recorre medio siglo de ideas, de la paradoja EPR a la corrección de errores, leyendo cada hito en su fuente original y separando lo demostrado de lo prometido.',
   updated: '2026-10-14',
+  essentials: [
+    'Feynman (1982) propuso simular la naturaleza con sistemas cuánticos; Deutsch (1985) definió la computadora cuántica universal.',
+    'Shor (1994) factoriza números grandes de forma eficiente y amenaza RSA; Grover (1996) acelera la búsqueda, pero solo de forma cuadrática.',
+    'La corrección de errores (1995) hizo plausible construirlas; el hardware sigue en desarrollo.',
+  ],
 
   context: {
     learn: 'De dónde viene la computación cuántica: la motivación de Feynman, la máquina universal de Deutsch, los primeros algoritmos (Deutsch–Jozsa, Simon, Shor, Grover), la corrección de errores y el camino hacia el hardware actual.',
@@ -223,7 +228,7 @@ consultas deterministas en el peor caso: 513` },
   misconceptions: [
     { myth: '«Feynman inventó la computadora cuántica».', reality: 'Feynman planteó la motivación (simular la naturaleza) en 1982. Benioff había descrito antes un modelo cuántico de máquina de Turing, y Deutsch definió en 1985 la computadora cuántica universal. Es una historia con muchos protagonistas.' },
     { myth: '«El algoritmo de Deutsch calcula f(0) y f(1) a la vez».', reality: 'Solo obtiene $f(0) \\oplus f(1)$, una propiedad global. Si se intentara leer ambos valores, la medición daría solo uno.' },
-    { myth: '«Desde 1994 RSA está roto».', reality: 'Shor demostró que una computadora cuántica suficientemente grande y fiable rompería RSA. Las demostraciones experimentales han factorizado números muy pequeños; las claves reales siguen fuera del alcance del hardware actual, lo que no elimina el riesgo futuro (Módulo 9).' },
+    { myth: '«Desde 1994 RSA está roto».', reality: 'Shor demostró que una computadora cuántica suficientemente grande y fiable rompería RSA. Las demostraciones experimentales han factorizado números muy pequeños; las claves reales siguen fuera del alcance del hardware actual, lo que no elimina el riesgo futuro (lección 7.11).' },
     { myth: '«Las demostraciones de supremacía cuántica prueban que las computadoras cuánticas ya son útiles».', reality: 'Se refieren a tareas de muestreo diseñadas para la demostración, sin aplicación práctica, y su ventaja se ha discutido con nuevos algoritmos clásicos.' },
   ],
 

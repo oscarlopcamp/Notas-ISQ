@@ -10,6 +10,11 @@ export default {
   title: 'Compuertas X, H y Z',
   lede: 'Ya conoces tres operaciones: intercambiar 0 y 1, mezclar y cambiar el signo. Son las compuertas X, H y Z, las más usadas de la computación cuántica. Esta lección les pone nombre, las dibuja como giros de la esfera de Bloch y muestra cómo se combinan.',
   updated: '2026-12-20',
+  essentials: [
+    'X invierte 0 y 1 (el NOT cuántico), H mezcla y Z cambia el signo del 1.',
+    'En la esfera de Bloch, cada una es media vuelta alrededor de un eje; aplicar dos veces la misma deshace el cambio.',
+    'El orden importa, y H traduce entre X y Z: H, Z, H hace lo mismo que X.',
+  ],
 
   context: {
     learn: 'Qué hacen las compuertas X, H y Z sobre los cuatro estados conocidos, por qué cada una es media vuelta de la esfera de Bloch, por qué aplicar dos veces la misma deshace el cambio y cómo H convierte X en Z.',

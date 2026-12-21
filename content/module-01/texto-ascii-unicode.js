@@ -7,12 +7,17 @@ export default {
   title: 'Caracteres y texto: ASCII, Unicode y UTF-8',
   lede: '¿Cuántos caracteres tiene «👍🏽»? Según a quién preguntes, 1, 2, 4 u 8. Esta lección explica por qué y qué consecuencias tiene para quien programa: longitudes, comparaciones, archivos corruptos y hasta ataques de suplantación.',
   updated: '2026-10-14',
+  essentials: [
+    'Un texto se puede contar en caracteres visibles, puntos de código o bytes, y cada lenguaje cuenta una cosa distinta.',
+    'UTF-8 es la codificación dominante: de 1 a 4 bytes por carácter, compatible con ASCII.',
+    'Leer bytes con la codificación equivocada produce mojibake; los caracteres que se parecen son un riesgo de seguridad.',
+  ],
 
   context: {
     learn: 'La diferencia entre grafema, punto de código, unidad de código y byte; cómo funcionan UTF-8 y UTF-16; la normalización; por qué aparece el mojibake y qué riesgos de seguridad tiene Unicode.',
     why: 'Casi todo el software procesa texto, y los errores de codificación están entre los más frecuentes. Además, distinguir entre lo que vemos y cómo se representa por dentro es la misma disciplina mental que exige la computación cuántica.',
     previous: 'En [[>representacion-informacion|la lección 1.1]] vimos que el texto se convierte en puntos de código y bytes, y cómo UTF-8 codifica «ñ». Aquí profundizamos.',
-    next: 'La lección 1.4 aplica las mismas ideas a imágenes y sonido. La seguridad de Unicode reaparece en el Módulo 9, al analizar la superficie de ataque de las aplicaciones.',
+    next: 'La lección 1.4 aplica las mismas ideas a imágenes y sonido.',
   },
 
   objectives: [
@@ -94,7 +99,7 @@ export default {
           blocks: [
             { type: 'p', text: 'La «а» cirílica (U+0430) y la «a» latina (U+0061) se dibujan igual en la mayoría de las fuentes. Un dominio, un nombre de usuario o un identificador pueden parecer legítimos y estar escritos con caracteres de otra escritura. El estándar de seguridad de Unicode, UTS #39, describe estos caracteres <em>confundibles</em> y mecanismos para detectarlos [@uts39].' },
             { type: 'p', text: 'Prueba el ejemplo «pаypal» en el inspector: el aviso detecta que mezcla las escrituras latina y cirílica.' },
-            { type: 'callout', kind: 'preview', title: 'Avance: Módulo 9', text: 'Este es el primer ejemplo de un tema que retomaremos en ciberseguridad: la representación de los datos forma parte de la superficie de ataque. La misma idea aparece en cualquier sistema, también en las plataformas de computación cuántica, que reciben texto (nombres de trabajos, parámetros, credenciales) desde fuera.' },
+            { type: 'callout', kind: 'note', title: 'También es un tema de seguridad', text: 'La representación de los datos forma parte de la superficie de ataque de cualquier aplicación. La misma idea aparece en cualquier sistema, también en las plataformas de computación cuántica, que reciben texto (nombres de trabajos, parámetros, credenciales) desde fuera.' },
           ],
         },
       ],
@@ -260,6 +265,6 @@ y U+0079 LATIN SMALL LETTER Y` },
     { key: 'uts39', use: 'Caracteres confundibles y suplantación de identificadores.' },
   ],
 
-  related: ['representacion-informacion', 'imagenes-y-datos', 'superficie-ataque'],
+  related: ['representacion-informacion', 'imagenes-y-datos'],
   next: 'imagenes-y-datos',
 };

@@ -1,9 +1,9 @@
-# Ingeniería de Software Cuántico — libro interactivo
+# Del bit al qubit: ingeniería de software cuántico — libro interactivo
 
 > 📖 **Si quieres la visualización de lector, [da clic aquí](https://oscarlopcamp.github.io/Notas-ISQ/).**
 > La plataforma está publicada en GitHub Pages: puedes leer las lecciones y usar los simuladores directamente en el navegador, sin instalar nada.
 
-Plataforma web para aprender de forma progresiva, desde cómo una computadora clásica representa información hasta la ingeniería de software cuántico y la ciberseguridad cuántica. Está pensada para ingenieras e ingenieros de software sin conocimientos previos de mecánica cuántica.
+Plataforma web para aprender de forma progresiva, desde cómo una computadora clásica representa información hasta la ingeniería de software cuántico. Está pensada para ingenieras e ingenieros de software sin conocimientos previos de mecánica cuántica.
 
 Combina libro de texto, curso autodidacta, laboratorio de simulaciones, glosario y biblioteca de referencias verificadas. Cada lección se organiza en tres niveles de profundidad: **Comprender**, **Entender matemáticamente** e **Implementar**.
 
@@ -17,11 +17,10 @@ Combina libro de texto, curso autodidacta, laboratorio de simulaciones, glosario
 | 4 | Módulo 4 (Python y Qiskit) y tutoriales | Pendiente |
 | 5 | Módulo 5 (matemáticas) | Pendiente |
 | 6 | Módulos 6 y 7 (protocolos de comunicación; Grover, Shor y algoritmos variacionales) | Pendiente |
-| 7 | Módulo 8 (ingeniería de software cuántico) | Pendiente |
-| 8 | Módulo 9 (ciberseguridad cuántica, incluida la distribución cuántica de claves) | Pendiente |
-| 9 | Revisión integral | Pendiente |
+| 7 | Módulo 8 (ingeniería de software cuántico: ciclo de vida, diseño, arquitectura, pruebas, depuración, despliegue y mantenimiento) | Pendiente |
+| 8 | Revisión integral | Pendiente |
 
-El índice muestra el programa completo (9 módulos, 102 lecciones). Están publicados completos el Módulo 1 (11 lecciones), el Módulo 2 (6 lecciones) y el Módulo 3 (19 lecciones, de «El qubit» a «Refrigeración, control, conectividad y simuladores»). Las demás lecciones aparecen como «pendiente» con los temas que cubrirán, sin contenido provisional.
+El índice muestra el programa completo (8 módulos, 91 lecciones). Están publicados completos el Módulo 1 (11 lecciones), el Módulo 2 (6 lecciones) y el Módulo 3 (19 lecciones, de «El qubit» a «Refrigeración, control, conectividad y simuladores»). Las demás lecciones aparecen como «pendiente» con los temas que cubrirán, sin contenido provisional.
 
 ## Código editable y ejecutable
 

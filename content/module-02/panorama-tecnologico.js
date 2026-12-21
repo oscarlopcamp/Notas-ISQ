@@ -9,6 +9,11 @@ export default {
   title: 'Panorama tecnológico',
   lede: 'Hay varias formas de construir un qubit, y ninguna ha ganado todavía. Esta lección presenta las principales tecnologías, explica por qué el número de qubits dice poco por sí solo y da criterios para leer anuncios y hojas de ruta sin dejarse llevar.',
   updated: '2026-10-14',
+  essentials: [
+    'Hay varias formas de construir qubits (superconductores, iones, átomos, fotones, espines) y ninguna gana en todo.',
+    'El número de qubits dice poco sin la tasa de error: un circuito aguanta del orden de 1/error operaciones.',
+    'Ante un anuncio, pregunta: ¿resultado o meta?, ¿qué calidad?, ¿frente a qué?, ¿para qué sirve?',
+  ],
 
   context: {
     learn: 'Qué necesita una tecnología para servir como computadora cuántica, las principales familias de qubits con sus puntos fuertes y sus retos, las métricas que importan además del número de qubits y cómo leer anuncios con criterio.',

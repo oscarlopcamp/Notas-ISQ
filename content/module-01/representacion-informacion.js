@@ -9,6 +9,11 @@ export default {
   title: '¿Cómo representa información una computadora clásica?',
   lede: 'Antes de hablar de qubits necesitamos entender con precisión qué es un bit, de dónde sale y por qué los mismos bits pueden significar una letra, un número o un color. Esta lección construye esa base.',
   updated: '2026-10-14',
+  essentials: [
+    'Información es poder distinguir entre alternativas: con más bits se distinguen más (cada bit duplica las opciones).',
+    'Números, texto e imágenes se guardan como patrones de bits gracias a convenciones: binario, ASCII y Unicode, píxeles.',
+    'Un bit clásico tiene siempre un valor, se lee sin alterarlo y se copia libremente. El qubit romperá estas tres reglas.',
+  ],
 
   context: {
     learn: 'Qué es la información, cómo se materializa físicamente en bits, cómo los bits se agrupan en bytes y cómo las codificaciones (binario, ASCII, Unicode/UTF-8, píxeles) les dan significado.',

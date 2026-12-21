@@ -8,6 +8,11 @@ export default {
   title: 'Instrucciones y arquitectura de von Neumann',
   lede: 'Un programa es una lista de instrucciones guardadas como bits en la misma memoria que los datos. Esta idea, el programa almacenado, es el corazón de casi todas las computadoras. Aquí la verás funcionar dentro de un procesador simulado, instrucción a instrucción.',
   updated: '2026-10-14',
+  essentials: [
+    'En la arquitectura de von Neumann, programa y datos comparten la misma memoria.',
+    'La CPU repite un ciclo: buscar la instrucción, decodificarla y ejecutarla; los saltos crean bucles y condiciones.',
+    'Una QPU no funciona así: no guarda el programa en los qubits (Módulo 2).',
+  ],
 
   context: {
     learn: 'Qué es una instrucción de máquina y un juego de instrucciones (ISA), cómo se codifica una instrucción en bits, el ciclo búsqueda-decodificación-ejecución, el concepto de programa almacenado y sus consecuencias, incluido el «cuello de botella de von Neumann».',

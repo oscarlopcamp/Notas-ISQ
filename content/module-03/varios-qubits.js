@@ -9,6 +9,11 @@ export default {
   title: 'Sistemas de uno, dos, tres y n qubits',
   lede: 'Con cada qubit que se añade, el número de estados base se duplica. Esta lección explica cómo se describen los sistemas de varios qubits, cómo se numeran (y la trampa del orden que confunde a casi todos los programadores) y qué significa de verdad ese crecimiento exponencial.',
   updated: '2026-10-18',
+  essentials: [
+    'Con cada qubit que se añade, el número de estados base se duplica: n qubits tienen 2ⁿ.',
+    'En Qiskit, el qubit 0 es el bit de la derecha de la cadena: una trampa habitual.',
+    'La descripción crece exponencialmente, pero al medir solo se leen n bits.',
+  ],
 
   context: {
     learn: 'Cuántos estados base tienen n qubits, cómo se escribe su estado, el convenio de orden de Qiskit, cómo se combinan qubits independientes, la superposición de n qubits y qué crece exponencialmente (y qué no).',

@@ -10,6 +10,11 @@ export default {
   title: 'Cómo leer un circuito cuántico',
   lede: 'Los programas cuánticos se dibujan como circuitos: líneas para los qubits, cajas para las operaciones y medidores al final. Esta lección enseña a leer esos diagramas, con un cuestionario y un editor en el que puedes construir y ejecutar tus propios circuitos.',
   updated: '2026-10-20',
+  essentials: [
+    'Un circuito cuántico es un programa sin bucles: operaciones sobre qubits, de izquierda a derecha, y mediciones al final.',
+    'Cada línea es un qubit que empieza en |0⟩; las cajas son compuertas y los medidores escriben bits en un registro clásico.',
+    'En los diagramas de Qiskit, q0 es la línea de arriba, pero en la cadena de resultados es el bit de la derecha.',
+  ],
 
   context: {
     learn: 'Qué es un circuito cuántico y cómo se leen sus elementos: líneas de qubits, estado inicial, compuertas, CNOT, mediciones y registros clásicos. También, la trampa del orden entre el diagrama y las cadenas de resultados.',

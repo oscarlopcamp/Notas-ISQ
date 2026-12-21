@@ -10,6 +10,11 @@ export default {
   title: 'Ruido, decoherencia, T1 y T2',
   lede: 'Todo lo visto hasta ahora describe qubits ideales. Los qubits reales interactúan con su entorno, pierden energía y desordenan su fase. Esta lección presenta los tipos de error, los dos tiempos que caracterizan a cada qubit, T1 y T2, y cómo se miden.',
   updated: '2026-12-20',
+  essentials: [
+    'Los qubits reales se degradan con el tiempo y fallan al operar y al medir.',
+    'T1 mide cuánto tarda un |1⟩ en caer a |0⟩; T2, cuánto tarda en desordenarse la fase.',
+    'La fidelidad dice cuánto se parece lo obtenido a lo ideal; las compuertas de dos qubits son las que más fallan.',
+  ],
 
   context: {
     learn: 'En qué se diferencia un qubit físico del ideal; qué son la decoherencia, la relajación (T1) y el desfase (T2); qué son los errores de compuertas y de medición; y qué mide la fidelidad.',
@@ -58,6 +63,7 @@ export default {
               '<b>[[t2|Desfase (T2)]].</b> La fase relativa se desordena por pequeñas fluctuaciones del entorno. Las probabilidades en la base 0/1 no cambian, así que no se ve midiendo directamente; pero, tras una H, $|+\\rangle$ ya no da 0 con certeza (lección 3.6). Con el tiempo, el qubit se comporta como la moneda de la lección 3.5: un 0 o un 1 al azar, sin fase que interfiera.',
             ] },
             { type: 'p', text: 'Los dos tiempos no son independientes: T2 nunca supera el doble de T1, porque perder energía también desordena la fase [@krantz2019]. Experimenta con los dos experimentos que se usan para medirlos:' },
+            { type: 'callout', kind: 'math', title: 'Qué es un decaimiento exponencial', text: 'Algo decae de forma exponencial cuando, en cada intervalo de tiempo igual, se multiplica por el mismo factor. Con T1 el factor es 0,37: tras esperar T1 queda el 37 %; tras 2·T1, el 37 % del 37 %, unos 14 %; tras 3·T1, un 5 %. Nunca llega exactamente a cero, pero baja muy deprisa. Es la misma idea que la vida media de un material radiactivo.' },
             { type: 'widget', id: 'decoherence-lab', caption: 'Modelo simplificado: decaimientos exponenciales con T1 y T2 fijos. En un equipo real, T1 y T2 cambian de un qubit a otro y con el tiempo, y los decaimientos no siempre son exponenciales. Los valores son ilustrativos.' },
             { type: 'callout', kind: 'analogy', title: 'Una analogía y su límite', text: 'Imagina relojes que empiezan sincronizados. La relajación es que se les acabe la cuerda y se paren: se ve mirando cualquiera de ellos. El desfase es que cada uno adelante o atrase un poco: un solo reloj parece funcionar, pero la diferencia entre ellos, que es lo que importa (lección 3.6), se vuelve aleatoria. El límite: un qubit no es un conjunto de relojes; el desfase afecta a la fase de cada qubit, y solo se ve al repetir el experimento muchas veces.' },
           ],

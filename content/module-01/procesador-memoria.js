@@ -7,6 +7,11 @@ export default {
   title: '¿Qué hace un procesador? CPU y memoria',
   lede: 'Con sumadores, multiplexores y circuitos que guardan bits ya podemos ensamblar las dos piezas centrales de una computadora: el procesador, que transforma datos, y la memoria, que los guarda. Esta lección explica cómo se organizan y por qué la memoria, más que el procesador, suele marcar la velocidad de un programa.',
   updated: '2026-10-14',
+  essentials: [
+    'La CPU combina una unidad aritmética, registros, una unidad de control y un reloj; la memoria es una fila de bytes con direcciones.',
+    'El orden de los bytes de un número (endianness) depende de la máquina: una fuente clásica de errores.',
+    'Las cachés acercan los datos a la CPU; los fallos de caché pueden dominar el rendimiento.',
+  ],
 
   context: {
     learn: 'Las partes de una CPU (ALU, registros, unidad de control, reloj), la memoria direccionable por bytes, el orden de los bytes (endianness), la jerarquía de memoria y el funcionamiento de las cachés y la localidad.',

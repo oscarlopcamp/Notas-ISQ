@@ -9,6 +9,11 @@ export default {
   title: 'La esfera de Bloch',
   lede: 'Cualquier estado de un qubit se puede dibujar como un punto en una esfera. Esta lección presenta esa imagen, la esfera de Bloch: la altura del punto da las probabilidades y su giro alrededor del eje representa la fase.',
   updated: '2026-10-15',
+  essentials: [
+    'Cada estado de un qubit se puede dibujar como un punto en una esfera: |0⟩ arriba y |1⟩ abajo.',
+    'La altura del punto decide las probabilidades: cuanto más arriba, más probable el 0.',
+    'El giro alrededor del eje vertical es la fase: no cambia las probabilidades, pero sí cómo se combinan los estados.',
+  ],
 
   context: {
     learn: 'Qué es la esfera de Bloch, dónde están |0⟩, |1⟩, |+⟩ y |−⟩, cómo se leen las probabilidades a partir de la altura y qué representa el giro alrededor del eje.',
@@ -45,6 +50,7 @@ export default {
               '<b>Ecuador:</b> todos los estados «mitad y mitad». Entre ellos están $|+\\rangle$ y $|-\\rangle$, en puntos opuestos del ecuador.',
               '<b>Hemisferio norte:</b> estados en los que es más probable obtener 0. <b>Hemisferio sur:</b> más probable obtener 1.',
             ] },
+            { type: 'callout', kind: 'math', title: 'Ángulos en un globo', text: 'Para situar un punto en la esfera se usan dos ángulos, en grados, como la latitud y la longitud de un mapa. θ (theta) mide cuánto has bajado desde el polo norte: 0° es el polo norte, 90° el ecuador y 180° el polo sur. φ (fi) mide cuánto has girado alrededor del eje vertical, de 0° a 360°: una vuelta completa te devuelve al mismo sitio.' },
             { type: 'p', text: 'Un estado se sitúa con dos ángulos, como la latitud y la longitud: $\\theta$ (theta) mide cuánto se baja desde el polo norte, de 0° a 180°, y $\\varphi$ (fi) mide cuánto se gira alrededor del eje vertical, de 0° a 360°.' },
           ],
         },
@@ -134,7 +140,7 @@ for grados in [0, 60, 90, 120, 180]:
 
   summary: [
     'Cada estado de un qubit es un punto de la esfera de Bloch: $|0\\rangle$ arriba, $|1\\rangle$ abajo y $|+\\rangle$, $|-\\rangle$ en el ecuador.',
-    'La altura (θ) da las probabilidades: $P(0) = \\cos^2(\\theta/2) = (1 + \\text{altura})/2$.',
+    'La altura (θ) da las probabilidades: cuanto más arriba, más probable el 0 (100 % en el polo norte, 50 % en el ecuador, 0 % en el polo sur).',
     'El giro (φ) es la fase: no cambia las probabilidades, pero sí la interferencia.',
     'La imagen vale para un solo qubit; el nombre viene de Felix Bloch [@bloch1946].',
   ],

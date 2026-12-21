@@ -182,3 +182,10 @@ a.term { color: inherit; text-decoration: underline dotted var(--accent); text-u
 .deepdive[open] > summary::before { content: "▾ "; }
 .deepdive > summary small { font-weight: 400; color: var(--muted); }
 .deepdive-body { padding: 0 var(--space-4) var(--space-2); }
+
+/* Recordatorio de matemáticas y tarjeta «En 1 minuto» */
+.callout.math { border-color: var(--ok); background: var(--ok-soft); }
+.callout.math .callout-title { color: var(--ok); }
+.essentials { margin: var(--space-4) 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent-soft); }
+.essentials .callout-title { color: var(--accent); }
+.essentials ul { margin: var(--space-2) 0 0; padding-left: 1.2rem; display: grid; gap: var(--space-1); }

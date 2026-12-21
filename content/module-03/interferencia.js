@@ -9,6 +9,11 @@ export default {
   title: 'Interferencia constructiva y destructiva',
   lede: 'La interferencia es el mecanismo que hace útil a la computación cuántica: las amplitudes que llegan a un mismo resultado se suman, y pueden reforzarse o anularse. Esta lección la muestra paso a paso, con un constructor en el que tú decides las operaciones.',
   updated: '2026-10-16',
+  essentials: [
+    'Cuando varias contribuciones de amplitud llegan al mismo resultado, se suman: pueden reforzarse o cancelarse.',
+    'La fase decide qué resultado se refuerza y cuál se anula.',
+    'Los algoritmos cuánticos son coreografías de interferencia: la respuesta correcta se refuerza y las incorrectas se cancelan.',
+  ],
 
   context: {
     learn: 'Qué son la interferencia constructiva y la destructiva, cómo la fase decide cuál se produce y por qué los algoritmos cuánticos se diseñan como coreografías de interferencia.',
@@ -53,7 +58,7 @@ export default {
           title: 'La fase decide qué se cancela',
           blocks: [
             { type: 'p', text: 'Ahora prueba la secuencia mezclar, cambiar signo, mezclar. El cambio de signo invierte la fase relativa entre las dos contribuciones (lección 3.6), y la cancelación pasa del 1 al 0: el resultado es 1 con certeza.' },
-            { type: 'p', text: 'Esta secuencia es el interferómetro de la lección 2.1 escrito con operaciones: un divisor de haz (mezclar), un desfase de 180° en un camino (cambiar signo) y otro divisor (mezclar). Con fases intermedias, la cancelación es parcial, y obtenemos la curva $\\cos^2(\\varphi/2)$ de la lección 3.6.' },
+            { type: 'p', text: 'Esta secuencia es el interferómetro de la lección 2.1 escrito con operaciones: un divisor de haz (mezclar), un desfase de 180° en un camino (cambiar signo) y otro divisor (mezclar). Con fases intermedias, la cancelación es parcial, y obtenemos la curva del dial de fase de la lección 3.6.' },
             { type: 'table', head: ['Secuencia desde |0⟩', 'Resultado', 'Por qué'], rows: [
               ['M', 'Mitad y mitad', 'Una sola mezcla: aún no hay dos contribuciones que combinar'],
               ['M, M', 'Siempre 0', 'Al 1 llegan contribuciones opuestas: se cancelan'],

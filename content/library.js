@@ -104,16 +104,15 @@ export const concepts = [
   { q: '¿Qué es el producto tensorial?', lesson: 'producto-tensorial', tags: ['matemáticas'] },
   { q: '¿Qué es la regla de Born?', lesson: 'regla-de-born', tags: ['matemáticas', 'medición'] },
   { q: '¿Qué es una matriz de densidad?', lesson: 'matrices-de-densidad', tags: ['matemáticas', 'ruido'] },
-  // Módulos 6, 7 y 9
+  // Módulos 6 y 7
   { q: '¿Qué es la teleportación cuántica?', lesson: 'teleportacion', tags: ['protocolos'] },
-  { q: '¿Qué es BB84?', lesson: 'bb84', tags: ['criptografía cuántica', 'qkd'] },
   { q: '¿Cómo funciona Grover?', lesson: 'grover-oraculo-difusion', tags: ['algoritmos', 'grover'] },
   { q: '¿Cómo funciona Shor?', lesson: 'shor-periodo', tags: ['algoritmos', 'shor'] },
-  // Módulo 8–9
+  // Módulo 8
   { q: '¿Qué es la ingeniería de software cuántico?', lesson: 'que-es-isq', tags: ['isq'] },
   { q: '¿Cómo se prueba un programa cuántico?', lesson: 'pruebas-cuanticas', tags: ['pruebas'] },
   { q: '¿Qué es un quantum code smell?', lesson: 'mantenimiento-code-smells', tags: ['code smells', 'calidad'] },
-  { q: '¿Qué es la criptografía poscuántica?', lesson: 'pqc-vs-qkd', tags: ['pqc'] },
-  { q: '¿Qué es ML-KEM?', lesson: 'estandares-nist', tags: ['pqc', 'nist'] },
-  { q: '¿Qué problemas de seguridad existen en sistemas híbridos?', lesson: 'superficie-ataque', tags: ['seguridad', 'híbridos'] },
+  { q: '¿Cómo se depura un programa cuántico?', lesson: 'depuracion', tags: ['depuración', 'bugs'] },
+  { q: '¿Cómo se despliega un programa cuántico?', lesson: 'reproducibilidad-devops', tags: ['despliegue', 'ci/cd'] },
+  { q: '¿Cuál es el ciclo de vida del software cuántico?', lesson: 'ciclo-de-vida', tags: ['ciclo de vida', 'proceso'] },
 ];

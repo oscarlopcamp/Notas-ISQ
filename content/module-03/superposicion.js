@@ -9,6 +9,11 @@ export default {
   title: 'Superposición',
   lede: 'Superposición es la palabra más repetida, y peor explicada, de la computación cuántica. Esta lección precisa qué significa, la distingue de la simple incertidumbre de una moneda y presenta la operación con la que se ve la diferencia: la mezcla.',
   updated: '2026-10-16',
+  essentials: [
+    'Un qubit está en superposición cuando sus dos amplitudes son distintas de cero.',
+    'Superposición no es «no saber el valor»: la operación de mezcla distingue un qubit en superposición de una moneda lanzada.',
+    'No significa que el qubit «sea 0 y 1 a la vez», y es frágil: el ruido la degrada.',
+  ],
 
   context: {
     learn: 'Qué es un estado en superposición, por qué no es lo mismo que un qubit que vale 0 o 1 sin que lo sepamos, y cómo la operación de mezcla permite distinguirlos.',

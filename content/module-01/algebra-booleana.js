@@ -7,6 +7,11 @@ export default {
   title: 'Álgebra booleana',
   lede: 'Con solo dos valores y tres operaciones se puede describir cualquier decisión lógica, desde una condición «if» hasta el circuito que suma dentro de un procesador. Esta lección presenta esa álgebra, sus leyes y cómo demostrarlas.',
   updated: '2026-10-14',
+  essentials: [
+    'El álgebra booleana opera con 0 y 1 mediante NOT, AND, OR y XOR, como las condiciones de un <code>if</code>.',
+    'Una tabla de verdad describe por completo una función lógica; una equivalencia se refuta con un solo contraejemplo.',
+    'XOR es un «NOT controlado»: aplicarlo dos veces deshace el cambio. Reaparecerá como la compuerta cuántica CNOT.',
+  ],
 
   context: {
     learn: 'Las operaciones AND, OR, NOT y XOR, las tablas de verdad, las leyes del álgebra booleana (incluidas las de De Morgan) y cómo demostrar o refutar una equivalencia.',

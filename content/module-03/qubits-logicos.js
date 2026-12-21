@@ -9,6 +9,11 @@ export default {
   title: 'Qubits físicos, qubits lógicos y corrección de errores',
   lede: 'Los bits clásicos se protegen copiándolos. Los qubits no se pueden copiar, y mirarlos los cambia. Aun así, la información cuántica se puede proteger: esta lección explica cómo, con un código de repetición que puedes romper tú mismo, y qué hacer mientras no haya suficientes qubits para ello.',
   updated: '2026-12-20',
+  essentials: [
+    'Los qubits no se pueden copiar, así que no se protegen con copias de seguridad.',
+    'Los códigos de corrección reparten la información entre varios qubits y detectan errores sin mirar los datos.',
+    'Un qubit lógico protegido necesita muchos qubits físicos; mientras tanto, se usa la mitigación de errores.',
+  ],
 
   context: {
     learn: 'Por qué la redundancia clásica no funciona tal cual con qubits (no clonación y medición), cómo detecta errores un código de repetición sin mirar los datos, qué es un qubit lógico, qué es el umbral y en qué se diferencian la corrección y la mitigación de errores.',

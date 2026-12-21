@@ -35,7 +35,7 @@ export function render(main) {
     h('h3', {}, 'Dos formas de usarlo'),
     h('div', { class: 'two-col' },
       h('div', { class: 'panel' }, h('h3', {}, 'Ruta guiada'), h('p', {}, 'Avanza módulo a módulo. Cada lección indica qué necesitas saber antes, qué aprenderás y para qué te servirá después. Tu progreso se guarda en este navegador.'), h('a', { href: '#/progreso' }, 'Ver mi progreso →')),
-      h('div', { class: 'panel' }, h('h3', {}, 'Biblioteca de consulta'), h('p', {}, 'Busca directamente un concepto («¿qué es un qubit?», «¿qué es BB84?») desde el buscador superior —atajo: tecla /— o en la biblioteca, el glosario y las referencias.'), h('a', { href: '#/biblioteca' }, 'Ir a la biblioteca →'))),
+      h('div', { class: 'panel' }, h('h3', {}, 'Biblioteca de consulta'), h('p', {}, 'Busca directamente un concepto («¿qué es un qubit?», «¿qué es el entrelazamiento?») desde el buscador superior —atajo: tecla /— o en la biblioteca, el glosario y las referencias.'), h('a', { href: '#/biblioteca' }, 'Ir a la biblioteca →'))),
 
     h('h2', {}, 'La ruta'),
     h('ol', { class: 'learning-path' }, modules.map((m) => {

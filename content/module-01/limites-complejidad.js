@@ -7,6 +7,11 @@ export default {
   title: 'Limitaciones de la computación clásica e introducción a la complejidad',
   lede: 'Hay problemas que ninguna computadora puede resolver, y otros que en teoría sí, pero tardaría más que la edad del universo. Esta lección distingue ambos tipos de límite, presenta las herramientas para medir la dificultad de un problema y explica, con precisión, qué podría aportar y qué no la computación cuántica.',
   updated: '2026-10-14',
+  essentials: [
+    'La notación O grande compara cómo crece el coste de un algoritmo; lo exponencial acaba superando a cualquier polinomio.',
+    'P frente a NP sigue sin resolverse, y algunos problemas, como el de la parada, son imposibles para cualquier computadora.',
+    'La computación cuántica no cambia lo que se puede calcular, solo lo que se puede calcular eficientemente en ciertos problemas.',
+  ],
 
   context: {
     learn: 'La notación O grande, el crecimiento polinómico frente al exponencial, las clases P y NP, los problemas indecidibles (el problema de la parada), los límites físicos del hardware y una primera visión, cuidadosa, de la complejidad cuántica.',
@@ -224,7 +229,7 @@ def D(programa):
     { level: 'comprender', question: 'Un algoritmo $O(2^n)$ resuelve en un segundo instancias de tamaño 40. Si la máquina fuera 1000 veces más rápida, ¿qué tamaño resolvería en un segundo?', answer: 'Unos 50: como $2^{10} \\approx 1000$, la mejora solo permite añadir unas 10 unidades a $n$.' },
     { level: 'comprender', question: '¿Por qué un compilador no puede avisar de todos los bucles infinitos de un programa?', answer: 'Porque eso resolvería el problema de la parada, que es indecidible. Los compiladores y analizadores detectan casos concretos, pero no todos.' },
     { level: 'matematico', question: 'Demuestra que $3n^2 + 10n + 5 = O(n^2)$.', answer: 'Para $n \\ge 1$: $3n^2 + 10n + 5 \\le 3n^2 + 10n^2 + 5n^2 = 18n^2$. Con $c = 18$ y $n_0 = 1$ se cumple la definición.' },
-    { level: 'matematico', question: 'Grover necesita del orden de $\\sqrt{N}$ consultas. Para buscar una clave entre $N = 2^{128}$, ¿cuántas consultas son eso? ¿Qué relación tiene con la seguridad de las claves de 128 bits?', answer: '$\\sqrt{2^{128}} = 2^{64}$ consultas. Por eso se dice que Grover «reduce a la mitad» los bits de seguridad efectivos de una clave simétrica; lo analizaremos con cuidado en el Módulo 9.' },
+    { level: 'matematico', question: 'Grover necesita del orden de $\\sqrt{N}$ consultas. Para buscar una clave entre $N = 2^{128}$, ¿cuántas consultas son eso? ¿Qué relación tiene con la seguridad de las claves de 128 bits?', answer: '$\\sqrt{2^{128}} = 2^{64}$ consultas. Por eso se dice que Grover «reduce a la mitad» los bits de seguridad efectivos de una clave simétrica. Como cada consulta cuántica es muy costosa, en la práctica la amenaza es menor de lo que sugiere esa cuenta.' },
     { level: 'implementar', question: 'Modifica <code>tiempos.py</code> para calcular el mayor $n$ tal que $2^n$ operaciones caben en un año a $10^9$ operaciones por segundo.', answer: '<pre><code>import math\nprint(math.floor(math.log2(1e9 * 3600 * 24 * 365.25)))</code></pre>Da 54: $2^{54} \\approx 1{,}8 \\times 10^{16}$ operaciones, unos 0,57 años; $2^{55}$ ya supera un año.' },
   ],
 
@@ -246,6 +251,6 @@ def D(programa):
     { key: 'feynman1982', use: 'Simulación de sistemas cuánticos como motivación.' },
   ],
 
-  related: ['ejecucion-programas', 'que-es-computacion-cuantica', 'motivaciones-simulacion', 'ventajas-y-limitaciones', 'grover-problema', 'impacto-shor-grover'],
+  related: ['ejecucion-programas', 'que-es-computacion-cuantica', 'motivaciones-simulacion', 'ventajas-y-limitaciones', 'grover-problema'],
   next: 'que-es-computacion-cuantica',
 };

@@ -75,6 +75,13 @@ export async function render(main, [id], ctx) {
       h('div', { class: 'btn-row' }, completeButtons[0], favBtn)),
   );
 
+  // ---------- En 1 minuto: las ideas clave, antes de empezar ----------
+  if (lesson.essentials?.length) {
+    body.append(h('aside', { class: 'essentials', 'aria-label': 'En 1 minuto' },
+      h('div', { class: 'callout-title' }, 'En 1 minuto'),
+      h('ul', {}, lesson.essentials.map((e) => h('li', { html: inline(e) })))));
+  }
+
   // ---------- Contexto pedagógico (Regla 4) ----------
   if (lesson.context) {
     const c = lesson.context;

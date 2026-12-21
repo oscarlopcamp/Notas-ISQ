@@ -8,6 +8,11 @@ export default {
   title: 'Estado general y amplitudes de probabilidad',
   lede: 'Cualquier estado de un qubit se escribe a|0⟩ + b|1⟩. Esta lección explica la regla que conecta las amplitudes con las probabilidades, la condición que deben cumplir y por qué el signo de una amplitud importa aunque no cambie las probabilidades.',
   updated: '2026-10-15',
+  essentials: [
+    'Cada estado de un qubit tiene dos amplitudes, una para el 0 y otra para el 1.',
+    'La probabilidad de cada resultado es su amplitud al cuadrado, y las dos probabilidades deben sumar 1.',
+    'El signo de una amplitud no cambia las probabilidades, pero importará al combinar estados (interferencia).',
+  ],
 
   context: {
     learn: 'El estado general de un qubit, la regla «probabilidad = amplitud al cuadrado», la normalización (las probabilidades suman 1) y el papel del signo.',
@@ -58,6 +63,7 @@ export default {
             { type: 'p', text: 'Al medir siempre sale 0 o 1, así que sus probabilidades deben sumar 1. Eso impone una condición a las amplitudes, la <b>[[normalizacion-estado|normalización]]</b>:' },
             { type: 'math', tex: 'a^2 + b^2 = 1' },
             { type: 'p', text: 'No cualquier par de números es un estado. $[1, 1]$, por ejemplo, daría probabilidades que suman 2. Para arreglarlo se divide cada amplitud por la misma cantidad hasta que los cuadrados sumen 1; eso se llama <b>normalizar</b>. Normalizar $[1, 1]$ da $[\\tfrac{1}{\\sqrt2}, \\tfrac{1}{\\sqrt2}] \\approx [0{,}707,\\ 0{,}707]$: ese es el origen del $\\tfrac{1}{\\sqrt2}$ de $|+\\rangle$ y $|-\\rangle$.' },
+            { type: 'callout', kind: 'math', title: 'Cuadrados y raíces', text: 'Elevar al cuadrado es multiplicar un número por sí mismo: $0{,}6^2 = 0{,}6 \\times 0{,}6 = 0{,}36$. La raíz cuadrada ($\\sqrt{\\;}$) es la operación contraria: $\\sqrt{0{,}36} = 0{,}6$. Por eso aparece tanto $\\tfrac{1}{\\sqrt2} \\approx 0{,}707$: es el número cuyo cuadrado vale $0{,}5$. Dos amplitudes de $0{,}707$ dan 50 % y 50 %.' },
             { type: 'widget', id: 'amplitude-builder', caption: 'Mueve las dos amplitudes. Observa cuándo el estado es válido, pulsa «Normalizar» y comprueba que cambiar el signo de b no cambia las probabilidades. Después, supera los tres retos.' },
           ],
         },

@@ -21,7 +21,7 @@ const TASKS = [
   { task: 'Servir las páginas de una tienda en línea', cat: 'none', why: 'El cuello de botella es la entrada/salida (red, discos, bases de datos), no un cálculo con estructura aprovechable. Las aplicaciones prometedoras manejan pocos datos [@hoefler2023].' },
   { task: 'Entrenar un modelo con terabytes de datos', cat: 'none', why: 'Cargar N datos clásicos en un dispositivo cuántico ya cuesta del orden de N operaciones, y las operaciones cuánticas son lentas: los problemas con grandes volúmenes de datos son malos candidatos [@hoefler2023; @aaronson2015].' },
   { task: 'Optimizar las rutas de reparto de una flota de camiones', cat: 'research', why: 'Hay heurísticas cuánticas [@farhi2014], pero no se conoce ventaja demostrada frente a las buenas heurísticas clásicas. Los problemas NP-difíciles no se esperan resolver eficientemente (lección 1.11).' },
-  { task: 'Probar por fuerza bruta todas las claves secretas de 128 bits', cat: 'poly', why: 'Grover reduce 2¹²⁸ intentos a unos 2⁶⁴, que siguen siendo inviables en la práctica; por eso se recomiendan claves de 256 bits como margen (Módulo 9).' },
+  { task: 'Probar por fuerza bruta todas las claves secretas de 128 bits', cat: 'poly', why: 'Grover reduce 2¹²⁸ intentos a unos 2⁶⁴, que siguen siendo inviables en la práctica; por eso se recomiendan claves de 256 bits como margen.' },
 ];
 
 export function mount(root) {

@@ -10,6 +10,11 @@ export default {
   title: 'CNOT, CZ, SWAP y Toffoli',
   lede: 'Las compuertas de un qubit no bastan: para que los qubits se influyan entre sí, y para crear entrelazamiento, hacen falta compuertas de varios qubits. Esta lección presenta las cuatro más usadas y te deja combinarlas en el editor de circuitos.',
   updated: '2026-12-20',
+  essentials: [
+    'CNOT, CZ, SWAP y Toffoli actúan sobre varios qubits a la vez; son las únicas que pueden crear entrelazamiento.',
+    'Se construyen unas con otras: una CZ con H antes y después del objetivo es una CNOT, y un SWAP son tres CNOT.',
+    'En el hardware son las operaciones más lentas y que más fallan, así que conviene contar cuántas usa un circuito.',
+  ],
 
   context: {
     learn: 'Qué hacen CNOT, CZ, SWAP y Toffoli, cómo se dibujan, cómo se construyen unas a partir de otras y por qué las compuertas de varios qubits son las únicas que crean entrelazamiento.',

@@ -7,6 +7,11 @@ export default {
   title: 'Compuertas lógicas: AND, OR, NOT, XOR, NAND y NOR',
   lede: 'Las operaciones del álgebra booleana se pueden construir con transistores. Esas construcciones, las compuertas lógicas, son los ladrillos de todo procesador. Veremos que una sola de ellas basta para construirlo todo, y que algunas pierden información mientras que otras no, una distinción clave para la computación cuántica.',
   updated: '2026-10-14',
+  essentials: [
+    'Una compuerta lógica es una función booleana hecha con transistores; con NAND se puede construir cualquier otra.',
+    'AND y OR pierden información (no se pueden deshacer); NOT, CNOT y Toffoli son reversibles.',
+    'Las compuertas cuánticas son todas reversibles y generalizan precisamente NOT, CNOT y Toffoli.',
+  ],
 
   context: {
     learn: 'Qué es una compuerta lógica, sus símbolos y tablas, cómo se construye con transistores, por qué NAND es universal y qué distingue a las compuertas reversibles (CNOT, Toffoli) de las irreversibles (AND, OR).',

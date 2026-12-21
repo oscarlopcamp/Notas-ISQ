@@ -10,6 +10,7 @@ export default {
   title: '…',
   lede: '…',                             // entradilla bajo el título
   updated: 'AAAA-MM-DD',                 // fecha de la última revisión
+  essentials: ['…', '…', '…'],         // «En 1 minuto»: 3 ideas clave, sin fórmulas
 
   context: {                             // Regla 4: conectar los conceptos
     learn: 'Qué aprenderemos',
@@ -38,6 +39,10 @@ export default {
 ```
 
 Los identificadores de sección (`id`) deben ser únicos dentro de la lección: se usan en el índice lateral.
+
+### «En 1 minuto» y nivel 1 sin fórmulas
+
+El público son ingenieros de software sin conocimientos de cuántica. Cada lección empieza con `essentials`: tres ideas clave en lenguaje llano, sin fórmulas, que se muestran como tarjeta bajo el título. En el nivel «Comprender» se usa la notación ya presentada (|0⟩, amplitudes, 2ⁿ), pero no trigonometría ni otras fórmulas: se sustituyen por palabras, tablas y simuladores, y la fórmula va al nivel 2.
 
 ### Nivel matemático: ligero por defecto
 
@@ -71,7 +76,7 @@ El público son ingenieros de software, que a menudo no tienen las matemáticas 
 | `code` | `lang`, `code`, `file?`, `output?`, `note?` | Código con botones de copiar y descargar (si hay `file`) |
 | `quote` | `text`, `source?` | Cita textual |
 
-**Tipos de recuadro (`kind`):** `note` (nota), `analogy` (analogía, que debe indicar sus límites), `warning` (atención), `misconception` (error frecuente), `preview` (avance de un tema posterior), `model` (modelo simplificado).
+**Tipos de recuadro (`kind`):** `note` (nota), `analogy` (analogía, que debe indicar sus límites), `warning` (atención), `misconception` (error frecuente), `preview` (avance de un tema posterior), `model` (modelo simplificado), `math` (recordatorio de matemáticas: una idea de secundaria que el lector puede tener olvidada, explicada justo donde se necesita).
 
 **Estatus epistémico (`status`, Regla 9):** `establecido`, `simplificacion`, `experimental`, `propuesta`, `emergente`, `abierto`. Se muestra como etiqueta en el recuadro.
 

@@ -10,6 +10,11 @@ export default {
   title: '¿Qué significa medir un qubit?',
   lede: 'Medir es la única forma de sacar información de una computadora cuántica, y también la única operación que no se puede deshacer. Esta lección reúne todo lo que hemos visto sobre la medición, añade la medición de varios qubits y presenta una idea nueva: medir «en otra base».',
   updated: '2026-12-20',
+  essentials: [
+    'Medir da un estado base al azar, con probabilidad igual al cuadrado de su amplitud, y deja el qubit en ese estado.',
+    'Se puede medir «en otra base» aplicando una H antes de medir; ningún estado da un resultado seguro en las dos bases.',
+    'Medir es irreversible: en el hardware no se puede depurar «imprimiendo» el estado a mitad del programa.',
+  ],
 
   context: {
     learn: 'Las tres reglas de una medición ideal (resultado, probabilidad y estado posterior), qué ocurre al medir solo algunos qubits de un registro, qué significa medir en la base +/− y por qué ningún estado da un resultado seguro en las dos bases.',
@@ -55,7 +60,7 @@ export default {
             { type: 'p', text: 'Medir en la base 0/1 (la <b>base computacional</b>) pregunta: «¿0 o 1?». Pero se puede hacer otra pregunta: «¿$|+\\rangle$ o $|-\\rangle$?». Eso se llama medir en la <b>[[base-de-medicion|base]] +/−</b>, y se hace con lo que ya sabes: aplicar H, medir en la base 0/1 y, si se quiere conservar el estado, volver a aplicar H. H lleva $|+\\rangle$ a $|0\\rangle$ y $|-\\rangle$ a $|1\\rangle$, así que un 0 significa «+» y un 1, «−».' },
             { type: 'p', text: 'Las dos preguntas son incompatibles. $|0\\rangle$ da 0 con certeza en la base 0/1, pero mitad y mitad en la base +/−. Con $|+\\rangle$ ocurre lo contrario. Ningún estado de un qubit da un resultado seguro en las dos bases, y medir en una borra lo que se sabía de la otra. Compruébalo:' },
             { type: 'widget', id: 'measurement-lab', caption: 'Medición ideal. Cada medición deja el qubit en el estado que salió: compara las barras antes y después. El tercer reto muestra que, para |+⟩, la base +/− sí da un resultado seguro.' },
-            { type: 'callout', kind: 'preview', title: 'Para qué sirve', text: 'Que medir en una base destruya la información de la otra es la base del protocolo BB84 de distribución de claves (Módulo 9): un espía que mide en la base equivocada deja rastro.' },
+            { type: 'callout', kind: 'preview', title: 'Para qué sirve', text: 'Que medir en una base destruya la información de la otra es la base del protocolo BB84 de distribución cuántica de claves: un espía que mide en la base equivocada deja rastro.' },
           ],
         },
         {

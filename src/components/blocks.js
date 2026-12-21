@@ -24,6 +24,7 @@ const CALLOUT_TITLES = {
   misconception: 'Error frecuente',
   preview: 'Avance',
   model: 'Modelo simplificado',
+  math: 'Recordatorio de matemáticas',
 };
 
 const renderers = {

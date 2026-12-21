@@ -7,6 +7,11 @@ export default {
   title: '¿Qué es la computación cuántica?',
   lede: 'Antes de hablar de qubits y compuertas conviene responder a la pregunta de fondo: ¿qué tiene de distinto la computación cuántica? Esta lección lo explica con un experimento real, enviar fotones de uno en uno por un interferómetro, y separa con cuidado lo que la computación cuántica es de lo que se suele decir de ella.',
   updated: '2026-10-14',
+  essentials: [
+    'Una computadora cuántica usa tres ingredientes: amplitudes que interfieren, entrelazamiento y medición probabilística.',
+    'No es una computadora clásica más rápida ni «prueba todas las soluciones a la vez».',
+    'Los equipos actuales son pequeños y ruidosos (NISQ); toda ventaja se mide frente al mejor método clásico conocido.',
+  ],
 
   context: {
     learn: 'Una definición precisa de la computación cuántica, la comparación punto por punto con la computación clásica, el fenómeno de la interferencia observado con fotones individuales y el estado actual de la tecnología.',

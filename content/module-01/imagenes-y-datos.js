@@ -7,6 +7,11 @@ export default {
   title: 'Representación de imágenes, sonido y otros datos',
   lede: 'Una fotografía, una canción o un vídeo son, para la computadora, listas de números. Esta lección explica cómo se obtienen esos números a partir del mundo continuo, cuánto ocupan y por qué se pueden comprimir… casi siempre.',
   updated: '2026-10-14',
+  essentials: [
+    'Digitalizar es medir de vez en cuando (muestrear) y con un número limitado de niveles (cuantizar).',
+    'Si se muestrea demasiado despacio aparece aliasing: hace falta más del doble de la frecuencia máxima.',
+    'Comprimir aprovecha la redundancia; ningún compresor sin pérdida puede reducir todos los archivos.',
+  ],
 
   context: {
     learn: 'Cómo se representan el color (RGB) y las imágenes, cómo se digitaliza el sonido mediante muestreo y cuantización, qué es el aliasing y cómo funciona la compresión con y sin pérdida, incluidos sus límites.',

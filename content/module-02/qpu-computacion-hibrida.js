@@ -7,6 +7,11 @@ export default {
   title: 'La QPU y la computación híbrida',
   lede: 'Una computadora cuántica no funciona sola: es un coprocesador, la QPU, rodeado de computadoras clásicas que preparan, envían, controlan y procesan. Esta lección sigue el viaje de un programa cuántico de principio a fin.',
   updated: '2026-10-14',
+  essentials: [
+    'La QPU es un coprocesador, como una GPU: el resto del sistema es clásico.',
+    'A la QPU llegan instrucciones, no datos; de ella salen bits, y cada circuito se repite muchas veces.',
+    'Se usa sobre todo en la nube, con colas, y a veces en un bucle con una computadora clásica que ajusta parámetros.',
+  ],
 
   context: {
     learn: 'Qué es una QPU, qué componentes forman una computadora cuántica, cómo viaja un programa desde tu computadora hasta los qubits y de vuelta, y cómo colaboran la parte clásica y la cuántica.',

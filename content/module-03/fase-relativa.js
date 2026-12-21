@@ -8,6 +8,11 @@ export default {
   title: 'Fase relativa',
   lede: 'Dos estados pueden dar exactamente las mismas probabilidades al medirlos y, aun así, ser distintos. Lo que los diferencia es la fase relativa: invisible al medir directamente y decisiva en cuanto el estado se transforma.',
   updated: '2026-10-16',
+  essentials: [
+    'Dos estados con las mismas probabilidades pueden ser distintos: los diferencia su fase relativa.',
+    'Medir directamente no ve la fase; mezclar antes de medir sí la hace visible.',
+    'Multiplicar todo el estado por un mismo signo (fase global) no cambia nada.',
+  ],
 
   context: {
     learn: 'Qué es la fase relativa, cómo se ve en la esfera de Bloch, cómo se hace visible con la mezcla y por qué la fase global no tiene ningún efecto.',
@@ -124,7 +129,7 @@ fase 180°: P(0) directa = 0.50, P(0) tras mezclar = 0.00` },
   summary: [
     'La fase relativa es la relación entre las amplitudes; con amplitudes reales, su signo relativo.',
     'En la esfera de Bloch es el giro φ; los estados del ecuador solo difieren en su fase.',
-    'Una medición directa no la ve; tras la mezcla, P(0) = cos²(φ/2).',
+    'Una medición directa no la ve; tras la mezcla, la probabilidad de 0 pasa del 100 % (fase 0°) al 0 % (fase 180°).',
     'La fase global (todo el estado multiplicado por un mismo factor) no tiene efecto [@nielsen2010].',
   ],
 

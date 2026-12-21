@@ -8,6 +8,11 @@ export default {
   title: '¿Qué es un qubit? Bit frente a qubit',
   lede: 'El qubit es la unidad de información de la computación cuántica. Esta lección explica qué es, en qué se parece a un bit y en qué se diferencia, con un laboratorio en el que puedes leer bits y medir qubits tú mismo.',
   updated: '2026-10-15',
+  essentials: [
+    'Un qubit es la unidad de información cuántica: tiene dos estados base, 0 y 1, y también combinaciones de ambos.',
+    'Medirlo da 0 o 1 al azar y lo deja en el estado que salió: medir no es leer.',
+    'No se puede copiar ni da más de un bit al medirlo; para saber cómo se preparó hay que repetir el experimento.',
+  ],
 
   context: {
     learn: 'Qué es un qubit, qué son sus dos estados base, qué ocurre al medirlo y por qué hay que repetir un experimento muchas veces para conocer cómo se preparó.',

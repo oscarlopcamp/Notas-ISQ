@@ -9,6 +9,11 @@ export default {
   title: 'Shots, histogramas y distribuciones',
   lede: 'Una ejecución de un circuito da una sola cadena de bits. Para saber qué hace el circuito hay que repetirlo cientos o miles de veces y leer el recuento como un histograma. Esta lección enseña a leerlo bien: qué dice, qué no dice y cuántas repeticiones hacen falta.',
   updated: '2026-12-20',
+  essentials: [
+    'Cada ejecución (shot) da una sola cadena de bits; repitiendo muchas veces se obtiene un recuento, o histograma.',
+    'Con más shots, las frecuencias se acercan a las probabilidades, pero despacio: diez veces más precisión cuesta cien veces más shots.',
+    'Un histograma no muestra las fases: estados distintos pueden dar el mismo histograma.',
+  ],
 
   context: {
     learn: 'Qué es un shot, cómo se presentan los resultados (recuentos e histogramas), qué es la distribución de resultados, cuánto se desvía un histograma de las probabilidades y qué información no puede dar nunca un histograma.',

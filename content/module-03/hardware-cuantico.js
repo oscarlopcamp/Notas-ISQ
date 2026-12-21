@@ -10,6 +10,11 @@ export default {
   title: 'Tecnologías de qubits',
   lede: 'En la lección 2.6 conocimos las familias de qubits desde fuera. Ahora que sabemos qué es una compuerta, una medición o un T1, podemos abrir cada tecnología y ver cómo resuelve cada ingrediente: qué son |0⟩ y |1⟩, cómo se gira la esfera, cómo se mide y de dónde vienen sus errores.',
   updated: '2026-12-20',
+  essentials: [
+    'Todas las tecnologías resuelven lo mismo: estados |0⟩ y |1⟩, preparar, aplicar compuertas y medir.',
+    'Unas son rápidas pero duran poco (superconductores); otras duran mucho pero son lentas (iones).',
+    'Lo que importa no es una cifra suelta, sino cuántas compuertas caben antes de perder el estado, y con qué error.',
+  ],
 
   context: {
     learn: 'Cómo implementa cada tecnología (superconductores, iones atrapados, átomos neutros, fotones, espines en silicio) los ingredientes del Módulo 3, y qué compromisos implica: velocidad frente a coherencia, conectividad y fabricación.',

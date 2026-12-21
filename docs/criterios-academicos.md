@@ -168,3 +168,20 @@ Con criterio pedagógico de lo concreto a lo abstracto (concepto → código →
 - **La distribución cuántica de claves (BB84, E91 y su seguridad) pasa del Módulo 6 al 9**, como unidad 9.3, justo antes de la comparación entre PQC y QKD. El Módulo 6 se queda con los protocolos de comunicación (teleportación y codificación superdensa) e incorpora las desigualdades de Bell como tema.
 - **Los algoritmos variacionales (circuitos variacionales y programas híbridos) pasan de Programación a Algoritmos**, como unidad 7.3, porque necesitan las matemáticas del Módulo 5.
 - No cambia ningún identificador de lección (las URL y el progreso guardado siguen siendo válidos), ni el total de 102 lecciones. Se actualizaron las referencias «Módulo N» del contenido ya publicado. Los registros fechados anteriores de este documento conservan la numeración que tenían al escribirse.
+
+## Ajuste de nivel para ingenieros de software sin conocimientos de cuántica (2026-12-20)
+
+- **«En 1 minuto» en las 36 lecciones publicadas:** tres ideas clave sin fórmulas, bajo el título. Las pruebas exigen de 2 a 4 ideas y ninguna fórmula.
+- **Nivel 1 sin trigonometría:** las menciones a cos²(θ/2) y cos²(φ/2) en «Comprender», en el contexto o en el resumen (lecciones 3.4, 3.6, 3.8 y 3.12) se sustituyeron por su efecto en palabras (100 % → 50 % → 0 %). Las fórmulas siguen en el nivel 2.
+- **Recordatorios de matemáticas** (recuadro `math`), justo donde se necesitan:
+  - Cuadrados y raíces, y por qué 1/√2 ≈ 0,707 (lección 3.3).
+  - Ángulos θ y φ como latitud y longitud (lección 3.4).
+  - Decaimiento exponencial (lección 3.16).
+- **Sin cambios:** la notación ya presentada (|0⟩, amplitudes, 2ⁿ) se mantiene en el nivel 1, porque es imprescindible y se enseña en las lecciones 3.2 y 3.3. El Módulo 1 tampoco cambia.
+
+## Alcance del libro: ocho módulos (2026-12-20)
+
+- El libro se titula «Del bit al qubit: ingeniería de software cuántico» y se concibe como obra de referencia.
+- Se elimina el módulo de ciberseguridad cuántica, incluida la unidad de distribución cuántica de claves. No tenía lecciones escritas. Las menciones que lo anunciaban en el contenido publicado se reformularon para no depender de él (lecciones 1.3, 1.11, 2.2, 3.7 y 3.14, la línea de tiempo y el clasificador de ventajas). Los hechos históricos de la línea de tiempo (BB84, E91 y los estándares de criptografía poscuántica) se conservan.
+- El Módulo 8 pasa de 12 a 18 lecciones, organizadas según el ciclo de vida del software: fundamentos, requisitos y diseño, arquitectura, pruebas y depuración, construcción, despliegue y operación, y mantenimiento y calidad.
+- Programa resultante: 8 módulos y 91 lecciones.
