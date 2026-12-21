@@ -78,7 +78,7 @@ export default {
             ] },
             { type: 'p', text: 'La segunda fila es la más importante para un ingeniero. Medir no es una operación de solo lectura: destruye la combinación y deja un estado base. Por eso los programas cuánticos miden al final, y por eso un trabajo se repite cientos o miles de veces (lección 2.5): cada repetición prepara el qubit desde cero.' },
             { type: 'callout', kind: 'warning', title: 'Infinitas combinaciones, un solo bit', text: 'Las amplitudes son números que pueden tomar infinitos valores, así que un qubit puede estar en infinitos estados distintos. Sería tentador pensar que guarda «infinita información». No es así: medirlo da un solo bit, y está demostrado que de $n$ qubits no se pueden extraer más de $n$ bits de información (lección 2.1) [@nielsen2010]. La utilidad de las amplitudes está en cómo se combinan e interfieren durante el cálculo, no en almacenar datos.' },
-            { type: 'p', text: 'Una diferencia más, que estudiaremos en la unidad 3.7: un bit se puede copiar libremente, pero no existe ningún procedimiento que copie un qubit cuyo estado desconocemos [@wootters1982]. Por eso no se puede «hacer una copia de seguridad» de un qubit ni leer su contenido midiendo muchas copias del mismo.' },
+            { type: 'p', text: 'Una diferencia más, que estudiaremos en la lección 3.17: un bit se puede copiar libremente, pero no existe ningún procedimiento que copie un qubit cuyo estado desconocemos [@wootters1982]. Por eso no se puede «hacer una copia de seguridad» de un qubit ni leer su contenido midiendo muchas copias del mismo.' },
           ],
         },
         {

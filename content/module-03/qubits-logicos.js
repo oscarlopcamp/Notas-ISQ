@@ -19,7 +19,7 @@ export default {
     learn: 'Por qué la redundancia clásica no funciona tal cual con qubits (no clonación y medición), cómo detecta errores un código de repetición sin mirar los datos, qué es un qubit lógico, qué es el umbral y en qué se diferencian la corrección y la mitigación de errores.',
     why: 'La corrección de errores es la diferencia entre los equipos actuales y una computadora cuántica capaz de ejecutar algoritmos como el de Shor. Sus costes (cuántos qubits físicos por cada lógico) determinan cuándo llegarán las aplicaciones, y la mitigación es lo que se usa hoy en la práctica.',
     previous: 'En [[>el-qubit|la lección 3.1]] adelantamos que un qubit no se puede copiar; en [[>compuertas-multiqubit|la 3.13]], la CNOT; en [[>medicion-cuantica|la 3.14]], la medición de parte de un registro; y en [[>ruido-decoherencia|la 3.16]], los errores X y Z.',
-    next: 'La unidad 3.8 describe el hardware que hay detrás: las tecnologías de qubits (lección 3.18) y los sistemas de control y conectividad (3.19).',
+    next: 'Las dos últimas lecciones del módulo describen el hardware que hay detrás: las tecnologías de qubits (lección 3.18) y los sistemas de control y conectividad (3.19).',
   },
 
   objectives: [

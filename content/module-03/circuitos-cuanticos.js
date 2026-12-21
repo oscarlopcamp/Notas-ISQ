@@ -20,7 +20,7 @@ export default {
     learn: 'Qué es un circuito cuántico y cómo se leen sus elementos: líneas de qubits, estado inicial, compuertas, CNOT, mediciones y registros clásicos. También, la trampa del orden entre el diagrama y las cadenas de resultados.',
     why: 'Los circuitos son el «código fuente» visual de la computación cuántica: aparecen en la documentación de Qiskit, en los artículos y en las herramientas de depuración. Saber leerlos es imprescindible antes de escribirlos en el Módulo 4.',
     previous: 'En [[>interferencia|la lección 3.8]] encadenamos operaciones sobre un qubit; en [[>varios-qubits|la 3.9]], registros de varios qubits y el orden de Qiskit; en [[>compuertas-logicas|la 1.6]], la compuerta CNOT; y en [[>circuitos-logicos|la 1.7]], los circuitos lógicos clásicos.',
-    next: 'La unidad 3.5 presenta con su nombre cada compuerta: X, H y Z (lección 3.11), Y, S y T (3.12) y las de varios qubits (3.13).',
+    next: 'Las lecciones siguientes presentan con su nombre cada compuerta: X, H y Z (lección 3.11), Y, S y T (3.12) y las de varios qubits (3.13).',
   },
 
   objectives: [

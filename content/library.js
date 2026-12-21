@@ -100,6 +100,11 @@ export const concepts = [
   // Módulo 4
   { q: '¿Cómo se utiliza Qiskit?', lesson: 'primer-circuito', tags: ['qiskit', 'python'] },
   { q: '¿Qué es la transpilación?', lesson: 'transpilacion-hardware', tags: ['qiskit', 'transpilación'] },
+  { q: '¿Cómo instalo Qiskit?', lesson: 'entorno-desarrollo', term: 'entorno-virtual', tags: ['qiskit', 'instalación', 'pip'] },
+  { q: '¿Qué son los estados de Bell?', lesson: 'multiqubit-qiskit', term: 'estados-de-bell', tags: ['bell', 'entrelazamiento'] },
+  { q: '¿Cómo leo los resultados de un Sampler?', lesson: 'medicion-simulacion-qiskit', term: 'primitiva', tags: ['qiskit', 'sampler', 'recuentos'] },
+  { q: '¿Cómo compruebo que dos circuitos hacen lo mismo?', lesson: 'statevector-operadores', term: 'operador', tags: ['qiskit', 'operator', 'pruebas'] },
+  { q: '¿Cómo simulo el ruido de una QPU?', lesson: 'ruido-qiskit', term: 'modelo-de-ruido', tags: ['qiskit', 'aer', 'ruido'] },
   // Módulo 5
   { q: '¿Qué es el producto tensorial?', lesson: 'producto-tensorial', tags: ['matemáticas'] },
   { q: '¿Qué es la regla de Born?', lesson: 'regla-de-born', tags: ['matemáticas', 'medición'] },

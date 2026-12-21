@@ -103,3 +103,10 @@ Requisitos:
 - Debe usarse con teclado y tener etiquetas accesibles.
 - Los cálculos deben ser reales: la codificación UTF-8, por ejemplo, la hace `TextEncoder`, no una tabla escrita a mano.
 - La lógica pura va en `src/utils/` y tiene pruebas en `tests/`.
+
+## Código de Qiskit (Módulo 4 en adelante)
+
+Qiskit no funciona en el navegador (no existe para Pyodide). Cada lección sigue el patrón de los módulos anteriores:
+
+- **Un bloque `code` en Python puro**, ejecutable en el navegador, que imita lo que hace Qiskit con las mismas ideas y, cuando se puede, los mismos nombres. Su salida se comprueba como la de cualquier otro bloque.
+- **El programa equivalente con Qiskit** dentro de un recuadro `note` titulado «Lo mismo con Qiskit (en tu equipo)». El código va en `<pre><code class="language-python">` y la salida en `<pre><samp>`, como texto estático. Antes de publicarlo se ejecuta con la versión vigente de Qiskit y Qiskit Aer, y se copia su salida literalmente. Si no tiene salida reproducible (por ejemplo, en hardware real), se dice explícitamente.

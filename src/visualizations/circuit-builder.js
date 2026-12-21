@@ -3,7 +3,7 @@
 // Con { tools: 'multi' } (lección 3.13) añade SWAP, CZ (● ●) y Toffoli (● ● ⊕), y retos.
 
 import { h, clear, append } from '../utils/dom.js';
-import { CTRL, TARG, SWAP, simulate, columnError, probabilitiesOf } from '../utils/circuit.js';
+import { CTRL, TARG, SWAP, simulate, columnError, probabilitiesOf, toQiskit } from '../utils/circuit.js';
 import { basisLabel, sampleIndex } from '../utils/qubit.js';
 import { drawCircuit } from './circuit-svg.js';
 
@@ -38,7 +38,7 @@ const CHALLENGES = {
 };
 const pct = (p) => `${(p * 100).toLocaleString('es', { maximumFractionDigits: 1 })} %`;
 
-export function mount(root, { preset = 'Par de Bell', tools = 'basic', challenges = null } = {}) {
+export function mount(root, { preset = 'Par de Bell', tools = 'basic', challenges = null, code = false } = {}) {
   const multi = tools === 'multi';
   const TOOLS = multi ? TOOLS_MULTI : TOOLS_BASIC;
   const PRESETS = multi ? PRESETS_MULTI : PRESETS_BASIC;
@@ -47,6 +47,7 @@ export function mount(root, { preset = 'Par de Bell', tools = 'basic', challenge
   const goals = CHALLENGES[challenges] || [];
   const solved = new Set();
   const chal = h('ul', { class: 'ab-challenges' });
+  const codeOut = code ? h('pre', { class: 'cb-code', 'aria-label': 'Código de Qiskit equivalente' }, h('code', { class: 'language-python' })) : null;
   let n = 2, grid = empty(2), tool = 'H', view = COLS, counts = null;
   const toolBtns = TOOLS.map(([t, label]) => h('button', { type: 'button', class: 'chip mono', onclick: () => { tool = t; render(); } }, label));
   const nBtns = [1, 2, 3].map((k) => h('button', { type: 'button', class: 'chip', onclick: () => { n = k; grid = empty(k); view = COLS; counts = null; render(); } }, `${k} qubit${k > 1 ? 's' : ''}`));
@@ -65,6 +66,7 @@ export function mount(root, { preset = 'Par de Bell', tools = 'basic', challenge
       ? 'Elige una herramienta y pulsa una casilla. En una misma columna: ● y ⊕ es una CNOT; ● ● y ⊕, una Toffoli; ● ● solos, una CZ; × ×, un SWAP.'
       : 'Elige una herramienta y pulsa una casilla del circuito. Una CNOT necesita un ● y un ⊕ en la misma columna.'),
     pic, err,
+    code ? h('p', { class: 'widget-label' }, 'El mismo circuito en Qiskit') : null, codeOut,
     h('div', { class: 'widget-controls' }, h('label', { class: 'widget-label' }, 'Estado tras la columna', stepIn), stepOut),
     table,
     h('div', { class: 'btn-row' },
@@ -118,6 +120,7 @@ export function mount(root, { preset = 'Par de Bell', tools = 'basic', challenge
         h('span', { class: 'mono' }, pct(p)),
         h('span', { class: 'mono' }, counts && view === last ? String(counts[x]) : '')));
     });
+    if (codeOut) codeOut.firstChild.textContent = toQiskit(n, grid, { multi });
     if (goals.length) {
       clear(chal);
       goals.forEach((g, k) => {

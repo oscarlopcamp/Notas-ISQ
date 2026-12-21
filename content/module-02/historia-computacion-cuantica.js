@@ -84,7 +84,7 @@ export default {
           title: '¿Y el ruido? La corrección de errores (1995–1997)',
           blocks: [
             { type: 'p', text: 'Tras el algoritmo de Shor llegó una objeción seria: los sistemas cuánticos son extremadamente frágiles, el ruido destruye la interferencia y, como los qubits no se pueden copiar (lección 2.1), no se puede proteger la información guardando copias, como se hace con los bits. Parecía que una computadora cuántica grande sería imposible.' },
-            { type: 'p', text: 'En 1995, el propio Shor mostró cómo repartir la información de un qubit entre nueve, de modo que ciertos errores puedan detectarse y corregirse <em>sin leer</em> (y, por tanto, sin destruir) la información protegida [@shor1995]. Poco después, varios grupos demostraron el <b>teorema del umbral</b>: si el error físico por operación está por debajo de cierto valor, se puede computar con una fiabilidad arbitraria a un coste razonable [@aharonov1997]. La computación cuántica a gran escala pasó de «imposible» a «extremadamente difícil de ingeniería». Lo estudiaremos en la unidad 3.7.' },
+            { type: 'p', text: 'En 1995, el propio Shor mostró cómo repartir la información de un qubit entre nueve, de modo que ciertos errores puedan detectarse y corregirse <em>sin leer</em> (y, por tanto, sin destruir) la información protegida [@shor1995]. Poco después, varios grupos demostraron el <b>teorema del umbral</b>: si el error físico por operación está por debajo de cierto valor, se puede computar con una fiabilidad arbitraria a un coste razonable [@aharonov1997]. La computación cuántica a gran escala pasó de «imposible» a «extremadamente difícil de ingeniería». Lo estudiaremos en la lección 3.17.' },
           ],
         },
         {

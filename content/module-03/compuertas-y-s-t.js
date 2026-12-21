@@ -18,7 +18,7 @@ export default {
 
   context: {
     learn: 'Qué hacen las compuertas S, T y Y, cómo se relacionan entre sí y con Z, cómo se deshacen (S† y T†) y por qué H, T y CNOT bastan para construir cualquier programa cuántico.',
-    why: 'S y T son las compuertas de fase más usadas: aparecen en los algoritmos que manipulan fases (Módulo 7) y en las listas de compuertas que acepta el hardware. Y completa el trío de Pauli que se usa para describir errores (unidad 3.7).',
+    why: 'S y T son las compuertas de fase más usadas: aparecen en los algoritmos que manipulan fases (Módulo 7) y en las listas de compuertas que acepta el hardware. Y completa el trío de Pauli que se usa para describir errores (lección 3.16).',
     previous: 'En [[>fase-relativa|la lección 3.6]] vimos que la fase relativa puede ser cualquier ángulo y que, tras mezclar, la probabilidad de 0 baja del 100 % al 0 % a medida que la fase pasa de 0° a 180°. En [[>compuertas-x-h-z|la 3.11]], que Z es media vuelta alrededor del eje vertical.',
     next: 'La lección 3.13 presenta las compuertas de varios qubits: CNOT, CZ, SWAP y Toffoli.',
   },
@@ -69,7 +69,7 @@ export default {
           blocks: [
             { type: 'p', text: '<b>Y</b> es la tercera compuerta de Pauli. En la esfera es media vuelta alrededor del eje que queda «de frente»: el que pasa por los puntos del ecuador con fase 90° y 270°. Como X, intercambia los polos; como Z, lleva $|+\\rangle$ a $|-\\rangle$.' },
             { type: 'p', text: 'De hecho, Y hace lo mismo que aplicar Z y después X, salvo una fase global. Esa fase global no se puede escribir con un simple signo: necesita números complejos, y por eso Y aparece aquí y no en la lección anterior. Para lo que se puede medir, Y equivale a «Z y después X» [@nielsen2010].' },
-            { type: 'callout', kind: 'preview', title: 'Errores X, Y y Z', text: 'En la unidad 3.7 veremos que el ruido se describe con estas tres compuertas: un error X invierte el bit, un error Z invierte la fase y un error Y hace las dos cosas a la vez.' },
+            { type: 'callout', kind: 'preview', title: 'Errores X, Y y Z', text: 'En la lección 3.16 veremos que el ruido se describe con estas tres compuertas: un error X invierte el bit, un error Z invierte la fase y un error Y hace las dos cosas a la vez.' },
           ],
         },
         {

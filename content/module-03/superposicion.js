@@ -60,7 +60,7 @@ export default {
               ['$|+\\rangle$', '$|0\\rangle$', 'Siempre 0'],
               ['$|-\\rangle$', '$|1\\rangle$', 'Siempre 1'],
             ] },
-            { type: 'callout', kind: 'preview', title: 'Su nombre oficial', text: 'La mezcla es una de las operaciones más usadas de la computación cuántica. En la unidad 3.5 la presentaremos con su nombre oficial, junto con las demás compuertas.' },
+            { type: 'callout', kind: 'preview', title: 'Su nombre oficial', text: 'La mezcla es una de las operaciones más usadas de la computación cuántica. En la lección 3.11 la presentaremos con su nombre oficial, junto con las demás compuertas.' },
           ],
         },
         {
@@ -84,7 +84,7 @@ export default {
               '<b>No es «estar en 0 y en 1 a la vez».</b> Es un estado concreto, distinto de ambos. Medirlo da un solo resultado.',
               '<b>No es no saber si está en 0 o en 1.</b> Eso es la moneda, y se comporta de otra forma.',
               '<b>No es «calcular todas las respuestas en paralelo».</b> Un algoritmo que pusiera muchos valores en superposición y midiera obtendría solo uno al azar. La utilidad está en combinar las amplitudes para que la respuesta buscada sea probable (lecciones 2.1 y 3.8).',
-              '<b>No es duradera por sí sola.</b> El ruido del entorno va convirtiendo la superposición en algo parecido a la moneda. Es la decoherencia, el principal enemigo del hardware (unidad 3.7).',
+              '<b>No es duradera por sí sola.</b> El ruido del entorno va convirtiendo la superposición en algo parecido a la moneda. Es la decoherencia, el principal enemigo del hardware (lección 3.16).',
             ] },
           ],
         },

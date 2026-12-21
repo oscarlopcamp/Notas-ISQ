@@ -131,3 +131,25 @@ export function simulate(n, columns, options = {}) {
 }
 
 export const probabilitiesOf = (s) => Array.from(s.re, (r, x) => r * r + s.im[x] * s.im[x]);
+
+// ---------- Módulo 4: del dibujo al código de Qiskit ----------
+const QISKIT_NAMES = { H: 'h', X: 'x', Z: 'z', Y: 'y', S: 's', T: 't', Sdg: 'sdg', Tdg: 'tdg' };
+
+/**
+ * Código de Qiskit equivalente a un circuito del editor (columnas válidas).
+ * Usa los mismos métodos que Qiskit 2.x: h, x, cx, cz, swap, ccx, measure_all…
+ */
+export function toQiskit(n, columns, { multi = false, measure = true } = {}) {
+  const lines = ['from qiskit import QuantumCircuit', '', `qc = QuantumCircuit(${n})`];
+  for (const col of columns) {
+    if (columnError(col, { multi })) break;
+    const ctrls = positions(col, CTRL), targs = positions(col, TARG), swaps = positions(col, SWAP);
+    if (swaps.length === 2) lines.push(`qc.swap(${swaps[0]}, ${swaps[1]})`);
+    else if (targs.length === 1 && ctrls.length === 2) lines.push(`qc.ccx(${ctrls[0]}, ${ctrls[1]}, ${targs[0]})`);
+    else if (targs.length === 1 && ctrls.length === 1) lines.push(`qc.cx(${ctrls[0]}, ${targs[0]})`);
+    else if (ctrls.length === 2) lines.push(`qc.cz(${ctrls[0]}, ${ctrls[1]})`);
+    else col.forEach((g, q) => { if (g && QISKIT_NAMES[g]) lines.push(`qc.${QISKIT_NAMES[g]}(${q})`); });
+  }
+  if (measure) lines.push('qc.measure_all()');
+  return lines.join('\n');
+}

@@ -14,13 +14,13 @@ Combina libro de texto, curso autodidacta, laboratorio de simulaciones, glosario
 | 1 | Arquitectura, interfaz, navegación, modelo de contenido, referencias y lección 1.1 completa | **Terminada** |
 | 2 | Módulo 1 completo (fundamentos clásicos): 11 lecciones, 32 simuladores | **Terminada** |
 | 3 | Módulos 2 y 3 (introducción y fundamentos conceptuales cuánticos): 6 + 19 lecciones | **Terminada** |
-| 4 | Módulo 4 (Python y Qiskit) y tutoriales | Pendiente |
+| 4 | Módulo 4 (Python y Qiskit): 8 lecciones | **Terminada** |
 | 5 | Módulo 5 (matemáticas) | Pendiente |
 | 6 | Módulos 6 y 7 (protocolos de comunicación; Grover, Shor y algoritmos variacionales) | Pendiente |
 | 7 | Módulo 8 (ingeniería de software cuántico: ciclo de vida, diseño, arquitectura, pruebas, depuración, despliegue y mantenimiento) | Pendiente |
 | 8 | Revisión integral | Pendiente |
 
-El índice muestra el programa completo (8 módulos, 91 lecciones). Están publicados completos el Módulo 1 (11 lecciones), el Módulo 2 (6 lecciones) y el Módulo 3 (19 lecciones, de «El qubit» a «Refrigeración, control, conectividad y simuladores»). Las demás lecciones aparecen como «pendiente» con los temas que cubrirán, sin contenido provisional.
+El índice muestra el programa completo (8 módulos, 91 lecciones). Están publicados completos el Módulo 1 (11 lecciones, de repaso), el Módulo 2 (6 lecciones), el Módulo 3 (19 lecciones, de «El qubit» a «Refrigeración, control, conectividad y simuladores») y el Módulo 4 (8 lecciones de programación con Qiskit). Las demás lecciones aparecen como «pendiente» con los temas que cubrirán, sin contenido provisional.
 
 ## Código editable y ejecutable
 
@@ -106,7 +106,7 @@ Navegación completa con teclado (atajo `/` para buscar, enlace para saltar al c
 
 ## Limitaciones conocidas
 
-- La ejecución en el navegador usa Python 3.12 (Pyodide) y necesita conexión la primera vez. No admite `input()` interactivo ni bibliotecas que no estén en Pyodide; para Qiskit (Módulo 4) se indicará cómo ejecutarlo en local.
+- La ejecución en el navegador usa Python 3.12 (Pyodide) y necesita conexión la primera vez. No admite `input()` interactivo ni bibliotecas que no estén en Pyodide. Qiskit no existe para Pyodide: en el Módulo 4, el código ejecutable es Python puro que imita a Qiskit, y el programa equivalente con Qiskit se muestra para ejecutarlo en local (comprobado con Qiskit 2.6.3 y Qiskit Aer 0.18.4).
 - El progreso no se sincroniza entre dispositivos (se puede exportar como JSON desde «Mi progreso»).
 - La MiniCPU de la lección 1.9 es un procesador educativo propio, no una ISA real; la lección lo indica y la compara con RISC-V.
 - Los simuladores cuánticos del Módulo 3 son propios: calculan exactamente el vector de estado de pocos qubits (hasta 3 en el editor de circuitos). Los modelos de ruido (decoherencia, histogramas con ruido, código de repetición) son simplificados y lo indican en su pie. La página «Simuladores» enumera los previstos para los módulos siguientes.

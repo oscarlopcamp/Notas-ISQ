@@ -19,7 +19,7 @@ export default {
     learn: 'Qué son la interferencia constructiva y la destructiva, cómo la fase decide cuál se produce y por qué los algoritmos cuánticos se diseñan como coreografías de interferencia.',
     why: 'Es la respuesta a la pregunta de toda la unidad: si medir da un solo resultado al azar, ¿de dónde sale la ventaja? Sale de preparar las amplitudes para que, al combinarse, la respuesta buscada se refuerce y las demás se cancelen.',
     previous: 'En [[>superposicion|la lección 3.5]] vimos la mezcla; en [[>fase-relativa|la 3.6]], la fase relativa; en [[>que-es-computacion-cuantica|la 2.1]], la interferencia con fotones.',
-    next: 'La unidad 3.3 pasa a sistemas de varios qubits (lección 3.9), y la 3.4 enseña a leer circuitos cuánticos, que son secuencias de operaciones como las de esta lección.',
+    next: 'La lección 3.9 pasa a sistemas de varios qubits, y la 3.10 enseña a leer circuitos cuánticos, que son secuencias de operaciones como las de esta lección.',
   },
 
   objectives: [
@@ -72,7 +72,7 @@ export default {
           title: 'La interferencia como recurso',
           blocks: [
             { type: 'p', text: 'Un algoritmo cuántico es, en el fondo, una coreografía de interferencia: prepara superposiciones, ajusta las fases según el problema y, al final, las combina de modo que las respuestas incorrectas interfieran destructivamente y la correcta, constructivamente [@nielsen2010]. El algoritmo de Deutsch (lección 2.2) es el ejemplo más pequeño: la función decide una fase, y una mezcla final la convierte en un resultado seguro.' },
-            { type: 'callout', kind: 'warning', title: 'La interferencia es frágil', text: 'En la lección 2.1, registrar por qué camino iba el fotón destruía la interferencia. Con qubits ocurre lo mismo: si el entorno «se entera» del estado del qubit, porque interactúa con él y queda en cierto modo entrelazado con él, las contribuciones dejan de poder cancelarse. Ese proceso, la decoherencia, es la razón principal por la que el hardware cuántico es tan difícil (unidad 3.7).' },
+            { type: 'callout', kind: 'warning', title: 'La interferencia es frágil', text: 'En la lección 2.1, registrar por qué camino iba el fotón destruía la interferencia. Con qubits ocurre lo mismo: si el entorno «se entera» del estado del qubit, porque interactúa con él y queda en cierto modo entrelazado con él, las contribuciones dejan de poder cancelarse. Ese proceso, la decoherencia, es la razón principal por la que el hardware cuántico es tan difícil (lección 3.16).' },
           ],
         },
       ],

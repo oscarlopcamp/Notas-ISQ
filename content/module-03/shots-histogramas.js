@@ -19,7 +19,7 @@ export default {
     learn: 'Qué es un shot, cómo se presentan los resultados (recuentos e histogramas), qué es la distribución de resultados, cuánto se desvía un histograma de las probabilidades y qué información no puede dar nunca un histograma.',
     why: 'Los resultados de cualquier QPU o simulador llegan como recuentos. Interpretarlos mal (confundir una fluctuación con un efecto, o creer que el histograma muestra el estado) es uno de los errores más comunes al empezar a programar en Qiskit.',
     previous: 'En [[>qpu-computacion-hibrida|la lección 2.5]] vimos que un trabajo se repite muchas veces y que el error típico de una frecuencia es $\\sqrt{p(1-p)/n}$. En [[>medicion-cuantica|la 3.14]], qué ocurre en cada medición.',
-    next: 'La unidad 3.7 pasa del qubit ideal al real: el ruido y la decoherencia (lección 3.16) deforman estos histogramas.',
+    next: 'Las lecciones siguientes pasan del qubit ideal al real: el ruido y la decoherencia (lección 3.16) deforman estos histogramas.',
   },
 
   objectives: [

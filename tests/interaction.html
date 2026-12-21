@@ -84,10 +84,10 @@
     search.dispatchEvent(new Event('input'));
     await wait(100);
     check('la búsqueda ignora tildes («codificacion» encuentra resultados)', doc().querySelectorAll('.search-result').length > 1);
-    search.value = 'histograma';
+    search.value = 'tensorial';
     search.dispatchEvent(new Event('input'));
     await wait(100);
-    check('la búsqueda encuentra lecciones pendientes («histograma»)', [...doc().querySelectorAll('.search-result')].some((r) => r.textContent.includes('pendiente')));
+    check('la búsqueda encuentra lecciones pendientes («tensorial»)', [...doc().querySelectorAll('.search-result')].some((r) => r.textContent.includes('pendiente')));
     search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
 
     // Páginas que dependen del progreso
@@ -397,6 +397,22 @@
     shn.querySelector('input[type="checkbox"]').click();
     btn(shn, 'Ejecutar').click();
     check('hardware simulado: con ruido aparecen cadenas imposibles (01 o 10)', /'0[1]'|'10'/.test(shn.querySelector('.sh-dict').textContent), shn.querySelector('.sh-dict').textContent);
+
+    // ---------- Módulo 4 ----------
+    await go('#/leccion/primer-circuito', () => widgetsByTitle('Editor de circuitos')[0]?.querySelector('.cb-code'));
+    const m4b = widgetsByTitle('Editor de circuitos')[0];
+    check('4.2: el editor muestra el código de Qiskit del par de Bell', m4b.querySelector('.cb-code').textContent.includes('qc.h(0)\nqc.cx(0, 1)\nqc.measure_all()'), m4b.querySelector('.cb-code').textContent);
+    await go('#/leccion/statevector-operadores', () => widgetsByTitle('¿Hacen lo mismo')[0]?.querySelector('.gs-state'));
+    const oe = widgetsByTitle('¿Hacen lo mismo')[0];
+    check('4.6: H,Z,H frente a X son idénticas', oe.querySelector('.gs-state').textContent.startsWith('✓'), oe.querySelector('.gs-state').textContent);
+    check('4.6: el código muestra Operator(a) == Operator(b) → True', oe.querySelector('.cb-code').textContent.includes('# True'));
+    await go('#/leccion/transpilacion-hardware', () => widgetsByTitle('Coste en compuertas nativas')[0]?.querySelector('.nc-table'));
+    const nc = widgetsByTitle('Coste en compuertas nativas')[0];
+    check('4.7: h, cx, ccx en un chip con CNOT son 7 compuertas de dos qubits', nc.querySelector('.nc-table').textContent.includes('(7 de dos qubits)'), nc.querySelector('.nc-table').textContent);
+    await go('#/leccion/entorno-desarrollo', () => widgetsByTitle('Preparar el entorno')[0]?.querySelector('pre'));
+    const es = widgetsByTitle('Preparar el entorno')[0];
+    btn(es, 'Windows').click();
+    check('4.1: en Windows se activa con .venv\\Scripts\\activate', es.querySelector('pre').textContent.includes('.venv\\Scripts\\activate'));
 
     try { frame.contentWindow.localStorage.removeItem('isq.v1'); } catch {}
     document.body.dataset.status = failed ? 'fail' : 'pass';

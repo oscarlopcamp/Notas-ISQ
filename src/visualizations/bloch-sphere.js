@@ -1,7 +1,7 @@
 // Esfera de Bloch: θ (latitud, desde el polo norte) decide las probabilidades;
 // φ (longitud) es la fase, que no las cambia. Proyección ortográfica en SVG.
 
-import { h, svg, clear } from '../utils/dom.js';
+import { h, svg, clear, append } from '../utils/dom.js';
 import { blochPoint, blochProbabilities } from '../utils/qubit.js';
 
 const PRESETS = [['|0⟩', 0, 0], ['|1⟩', 180, 0], ['|+⟩', 90, 0], ['|−⟩', 90, 180]];
@@ -32,7 +32,7 @@ export function circlePath(theta, cls) {
   return parts;
 }
 
-export function mount(root, { theta: t0 = 60, phi: f0 = 0 } = {}) {
+export function mount(root, { theta: t0 = 60, phi: f0 = 0, code = false } = {}) {
   let thetaDeg = t0, phiDeg = f0;
   const solved = new Set();
   const pic = svg('svg', { viewBox: `0 0 ${W} ${W}`, class: 'bs-svg', role: 'img' });
@@ -43,8 +43,10 @@ export function mount(root, { theta: t0 = 60, phi: f0 = 0 } = {}) {
   const bars = h('div', { class: 'ab-bars' });
   const note = h('p', { class: 'small', 'aria-live': 'polite' });
   const chal = h('ul', { class: 'ab-challenges' });
+  // Módulo 4: el mismo estado preparado en Qiskit con un giro de altura (ry) y otro de fase (p).
+  const codeOut = code ? h('pre', { class: 'cb-code', 'aria-label': 'Código de Qiskit que prepara este estado' }, h('code', { class: 'language-python' })) : null;
 
-  root.append(
+  append(root, [
     h('div', { class: 'bs-layout' },
       pic,
       h('div', { class: 'bs-side' },
@@ -52,11 +54,13 @@ export function mount(root, { theta: t0 = 60, phi: f0 = 0 } = {}) {
         h('div', { class: 'widget-controls' }, h('label', { class: 'widget-label' }, 'θ (altura)', tIn), tOut),
         h('div', { class: 'widget-controls' }, h('label', { class: 'widget-label' }, 'φ (giro, fase)', fIn), fOut),
         bars, note)),
+    code ? h('p', { class: 'widget-label' }, 'Este estado en Qiskit') : null, code ? codeOut : null,
     h('p', { class: 'te-quiz-title' }, 'Retos:'), chal,
-  );
+  ]);
 
   function render() {
     tIn.value = String(thetaDeg); fIn.value = String(phiDeg);
+    if (codeOut) codeOut.firstChild.textContent = `from math import radians\nfrom qiskit import QuantumCircuit\n\nqc = QuantumCircuit(1)\nqc.ry(radians(${thetaDeg}), 0)   # altura: θ = ${thetaDeg}°\nqc.p(radians(${phiDeg}), 0)    # fase: φ = ${phiDeg}°`;
     tOut.textContent = `${thetaDeg}°`; fOut.textContent = `${phiDeg}°`;
     presets.forEach((b, k) => b.setAttribute('aria-pressed', String(PRESETS[k][1] === thetaDeg && (PRESETS[k][2] === phiDeg || thetaDeg % 180 === 0))));
     const th = rad(thetaDeg), ph = rad(phiDeg);

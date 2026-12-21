@@ -78,7 +78,7 @@ export default {
           title: 'Límites prácticos',
           blocks: [
             { type: 'list', items: [
-              '<b>Ruido.</b> Los dispositivos actuales son ruidosos (NISQ). Proteger la información es posible, pero exige muchos qubits adicionales por cada qubit útil y hace cada operación más lenta (unidad 3.7).',
+              '<b>Ruido.</b> Los dispositivos actuales son ruidosos (NISQ). Proteger la información es posible, pero exige muchos qubits adicionales por cada qubit útil y hace cada operación más lenta (lección 3.17).',
               '<b>Cargar los datos.</b> Introducir $N$ datos clásicos en un dispositivo cuántico cuesta, al menos, del orden de $N$ operaciones. Si el algoritmo cuántico era más rápido que $N$, la carga se come la ventaja [@aaronson2015; @hoefler2023].',
               '<b>Leer el resultado.</b> Medir da pocos bits por ejecución. Si la respuesta es un vector enorme, leerlo entero exige muchísimas repeticiones [@aaronson2015].',
               '<b>Tamaño del hardware.</b> Muchas aplicaciones útiles requieren millones de qubits (lección 2.3).',

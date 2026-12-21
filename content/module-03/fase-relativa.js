@@ -69,7 +69,7 @@ export default {
           blocks: [
             { type: 'list', items: [
               '<b>Los algoritmos trabajan con fases.</b> Preparan fases relativas para que, en la interferencia final, la respuesta correcta se refuerce y las incorrectas se cancelen (Módulo 7).',
-              '<b>Hay errores invisibles.</b> El ruido puede cambiar la fase sin cambiar las probabilidades. Una prueba que solo mida directamente no lo detecta; hace falta transformar el estado antes de medir (unidad 3.7 y Módulo 8).',
+              '<b>Hay errores invisibles.</b> El ruido puede cambiar la fase sin cambiar las probabilidades. Una prueba que solo mida directamente no lo detecta; hace falta transformar el estado antes de medir (lección 3.16 y Módulo 8).',
               '<b>No hay que perseguir la fase global.</b> Dos simuladores pueden dar estados que difieren en un signo global y ser igual de correctos. Al comparar estados en pruebas, hay que ignorarla.',
             ] },
           ],

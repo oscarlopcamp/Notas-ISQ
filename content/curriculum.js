@@ -16,9 +16,9 @@ export const modules = [
   {
     id: 'm01',
     number: '01',
-    title: 'Fundamentos clásicos',
-    fullTitle: 'De la información a la computación clásica',
-    objective: 'Comprender cómo una computadora clásica representa, procesa y transforma información.',
+    title: 'Fundamentos clásicos (repaso)',
+    fullTitle: 'Repaso: de la información a la computación clásica',
+    objective: 'Repasar cómo una computadora clásica representa, procesa y transforma información. Es opcional: si ya dominas el binario, Unicode, la lógica digital y la arquitectura de una CPU, puedes empezar en el Módulo 2. Conviene al menos echar un vistazo a las lecciones 1.6 (compuertas reversibles) y 1.11 (complejidad), que el resto del libro usa a menudo.',
     units: [
       {
         title: 'Información y representación',
@@ -101,7 +101,7 @@ export const modules = [
     objective: 'Comprender los fundamentos de la computación cuántica antes de programarlos y formalizarlos.',
     units: [
       {
-        title: '3.1 El qubit',
+        title: 'El qubit',
         lessons: [
           L('el-qubit', '¿Qué es un qubit? Bit frente a qubit', ['¿Qué es un qubit?', 'Bit frente a qubit', 'Estados base'], { prerequisites: ['qpu-computacion-hibrida'], load: () => import('./module-03/el-qubit.js'), minutes: 35 }),
           L('notacion-dirac', 'Notación de Dirac: |0⟩ y |1⟩', ['Notación de Dirac', 'Ket cero', 'Ket uno', 'Representación vectorial introductoria'], { load: () => import('./module-03/notacion-dirac.js'), minutes: 30 }),
@@ -110,7 +110,7 @@ export const modules = [
         ],
       },
       {
-        title: '3.2 Propiedades cuánticas',
+        title: 'Propiedades cuánticas',
         lessons: [
           L('superposicion', 'Superposición', ['Superposición', 'Amplitudes'], { load: () => import('./module-03/superposicion.js'), minutes: 35 }),
           L('fase-relativa', 'Fase relativa', ['Fase relativa'], { load: () => import('./module-03/fase-relativa.js'), minutes: 30 }),
@@ -119,19 +119,19 @@ export const modules = [
         ],
       },
       {
-        title: '3.3 Sistemas de varios qubits',
+        title: 'Sistemas de varios qubits',
         lessons: [
           L('varios-qubits', 'Sistemas de uno, dos, tres y n qubits', ['Un qubit', 'Dos qubits', 'Tres qubits', 'Estados base', 'Sistemas compuestos', 'Crecimiento exponencial de la dimensión del espacio', 'Superposición de estados de varios qubits'], { load: () => import('./module-03/varios-qubits.js'), minutes: 40 }),
         ],
       },
       {
-        title: '3.4 Circuitos cuánticos',
+        title: 'Circuitos cuánticos',
         lessons: [
           L('circuitos-cuanticos', 'Cómo leer un circuito cuántico', ['¿Qué es un circuito?', 'Cómo leer un circuito', 'Líneas de qubits', 'Estado inicial', 'Operaciones', 'Compuertas', 'Mediciones', 'Registros clásicos', 'Interpretación de símbolos'], { load: () => import('./module-03/circuitos-cuanticos.js'), minutes: 45 }),
         ],
       },
       {
-        title: '3.5 Compuertas cuánticas',
+        title: 'Compuertas cuánticas',
         lessons: [
           L('compuertas-x-h-z', 'Compuertas X, H y Z', ['X', 'H', 'Z'], { load: () => import('./module-03/compuertas-x-h-z.js'), minutes: 35 }),
           L('compuertas-y-s-t', 'Compuertas Y, S y T', ['Y', 'S', 'T'], { load: () => import('./module-03/compuertas-y-s-t.js'), minutes: 35 }),
@@ -139,21 +139,21 @@ export const modules = [
         ],
       },
       {
-        title: '3.6 Medición cuántica',
+        title: 'Medición cuántica',
         lessons: [
           L('medicion-cuantica', '¿Qué significa medir un qubit?', ['¿Qué significa medir?', 'Resultado clásico', 'Medición en base computacional', 'Probabilidades', 'Estado posterior a una medición ideal', 'Introducción a bases de medición'], { load: () => import('./module-03/medicion-cuantica.js'), minutes: 40 }),
           L('shots-histogramas', 'Shots, histogramas y distribuciones', ['Shots', 'Histogramas', 'Distribución de resultados'], { load: () => import('./module-03/shots-histogramas.js'), minutes: 35 }),
         ],
       },
       {
-        title: '3.7 Del qubit ideal al qubit real',
+        title: 'Del qubit ideal al qubit real',
         lessons: [
           L('ruido-decoherencia', 'Ruido, decoherencia, T1 y T2', ['Qubit ideal', 'Qubit físico', 'Ruido', 'Decoherencia', 'Relajación', 'T1', 'T2', 'Errores de compuertas', 'Errores de medición', 'Fidelidad'], { load: () => import('./module-03/ruido-decoherencia.js'), minutes: 45 }),
           L('qubits-logicos', 'Qubits físicos, qubits lógicos y corrección de errores', ['Qubits físicos', 'Qubits lógicos', 'Corrección de errores', 'Mitigación de errores', 'No clonación'], { load: () => import('./module-03/qubits-logicos.js'), minutes: 45 }),
         ],
       },
       {
-        title: '3.8 Hardware cuántico',
+        title: 'Hardware cuántico',
         lessons: [
           L('hardware-cuantico', 'Tecnologías de qubits', ['Qubits superconductores', 'Iones atrapados', 'Fotones', 'Átomos neutros', 'Otras tecnologías'], { load: () => import('./module-03/hardware-cuantico.js'), minutes: 35 }),
           L('sistemas-de-control', 'Refrigeración, control, conectividad y simuladores', ['Refrigeración', 'Sistemas de control', 'Conectividad', 'Limitaciones físicas', 'Simuladores frente a hardware real'], { load: () => import('./module-03/sistemas-de-control.js'), minutes: 40 }),
@@ -171,19 +171,19 @@ export const modules = [
       {
         title: 'Entorno y primeros circuitos',
         lessons: [
-          L('entorno-desarrollo', 'Entorno de desarrollo: Python, entornos virtuales, Qiskit y Jupyter', ['Entorno de desarrollo', 'Instalación de Python', 'Entornos virtuales', 'Instalación de Qiskit', 'Jupyter Notebook']),
-          L('primer-circuito', 'Primer circuito con QuantumCircuit', ['Primer circuito', 'QuantumCircuit', 'Registros cuánticos', 'Registros clásicos', 'Inicialización']),
-          L('compuertas-qiskit', 'Compuertas de un qubit en Qiskit', ['Compuerta X', 'Compuerta Y', 'Compuerta Z', 'Compuerta H', 'Compuertas parametrizadas']),
-          L('multiqubit-qiskit', 'Circuitos de varios qubits, CNOT y estados de Bell', ['Circuitos de múltiples qubits', 'CNOT', 'Estados de Bell']),
+          L('entorno-desarrollo', 'Entorno de desarrollo: Python, entornos virtuales, Qiskit y Jupyter', ['Entorno de desarrollo', 'Instalación de Python', 'Entornos virtuales', 'Instalación de Qiskit', 'Jupyter Notebook'], { load: () => import('./module-04/entorno-desarrollo.js'), minutes: 35 }),
+          L('primer-circuito', 'Primer circuito con QuantumCircuit', ['Primer circuito', 'QuantumCircuit', 'Registros cuánticos', 'Registros clásicos', 'Inicialización'], { load: () => import('./module-04/primer-circuito.js'), minutes: 40 }),
+          L('compuertas-qiskit', 'Compuertas de un qubit en Qiskit', ['Compuerta X', 'Compuerta Y', 'Compuerta Z', 'Compuerta H', 'Compuertas parametrizadas'], { load: () => import('./module-04/compuertas-qiskit.js'), minutes: 40 }),
+          L('multiqubit-qiskit', 'Circuitos de varios qubits, CNOT y estados de Bell', ['Circuitos de múltiples qubits', 'CNOT', 'Estados de Bell'], { load: () => import('./module-04/multiqubit-qiskit.js'), minutes: 40 }),
         ],
       },
       {
         title: 'Ejecutar y analizar',
         lessons: [
-          L('medicion-simulacion-qiskit', 'Mediciones, shots, simulación e histogramas', ['Mediciones', 'Shots', 'Simulación', 'Histogramas']),
-          L('statevector-operadores', 'Statevector y operadores', ['Statevector', 'Operadores']),
-          L('transpilacion-hardware', 'Transpilación y ejecución en hardware real', ['Transpilación', 'Hardware real', 'Interpretación de resultados']),
-          L('ruido-qiskit', 'Modelos de ruido', ['Modelos de ruido']),
+          L('medicion-simulacion-qiskit', 'Mediciones, shots, simulación e histogramas', ['Mediciones', 'Shots', 'Simulación', 'Histogramas'], { load: () => import('./module-04/medicion-simulacion-qiskit.js'), minutes: 40 }),
+          L('statevector-operadores', 'Statevector y operadores', ['Statevector', 'Operadores'], { load: () => import('./module-04/statevector-operadores.js'), minutes: 40 }),
+          L('transpilacion-hardware', 'Transpilación y ejecución en hardware real', ['Transpilación', 'Hardware real', 'Interpretación de resultados'], { load: () => import('./module-04/transpilacion-hardware.js'), minutes: 45 }),
+          L('ruido-qiskit', 'Modelos de ruido', ['Modelos de ruido'], { load: () => import('./module-04/ruido-qiskit.js'), minutes: 40 }),
         ],
       },
     ],
@@ -259,7 +259,7 @@ export const modules = [
         ],
       },
       {
-        title: '7.1 Algoritmo de Grover',
+        title: 'Algoritmo de Grover',
         lessons: [
           L('grover-problema', 'Búsqueda no estructurada y ventaja cuadrática', ['Problema de búsqueda no estructurada', 'Solución clásica', 'Ventaja cuadrática']),
           L('grover-oraculo-difusion', 'Oráculo, difusión e iteraciones', ['Oráculo', 'Marcado de soluciones', 'Operador de difusión', 'Amplificación de amplitudes', 'Número de iteraciones', 'Circuito', 'Ejemplo manual']),
@@ -267,7 +267,7 @@ export const modules = [
         ],
       },
       {
-        title: '7.2 Algoritmo de Shor',
+        title: 'Algoritmo de Shor',
         lessons: [
           L('shor-motivacion', 'Factorización e importancia criptográfica', ['Factorización', 'Importancia criptográfica']),
           L('shor-periodo', 'Búsqueda de período y aritmética modular', ['Búsqueda de período', 'Aritmética modular', 'Reducción del problema']),
@@ -276,7 +276,7 @@ export const modules = [
         ],
       },
       {
-        title: '7.3 Algoritmos variacionales híbridos',
+        title: 'Algoritmos variacionales híbridos',
         lessons: [
           L('circuitos-variacionales', 'Circuitos parametrizados y variacionales', ['Circuitos parametrizados', 'Circuitos variacionales']),
           L('programas-hibridos', 'Programas híbridos clásico-cuánticos', ['Programas híbridos']),
@@ -292,14 +292,14 @@ export const modules = [
     objective: 'Aplicar las prácticas de la ingeniería de software (ciclo de vida, arquitectura, pruebas, depuración, despliegue y mantenimiento) a sistemas que incluyen componentes cuánticos.',
     units: [
       {
-        title: '8.1 Fundamentos',
+        title: 'Fundamentos',
         lessons: [
           L('que-es-isq', '¿Qué es la ingeniería de software cuántico?', ['¿Qué es ingeniería de software cuántico?', 'Programación frente a ingeniería de software', 'Qué cambia respecto al software clásico']),
           L('ciclo-de-vida', 'El ciclo de vida del software cuántico', ['Ciclo de vida', 'Fases', 'Modelos de proceso', 'Metodologías ágiles en proyectos cuánticos']),
         ],
       },
       {
-        title: '8.2 Requisitos y diseño',
+        title: 'Requisitos y diseño',
         lessons: [
           L('requisitos-viabilidad', 'Requisitos y viabilidad: ¿cuándo usar un componente cuántico?', ['Ingeniería de requisitos', 'Viabilidad', 'Estimación de recursos', 'Criterios de decisión']),
           L('diseno-modelado', 'Diseño y modelado de software cuántico', ['Diseño', 'Modelado', 'Abstracciones', 'Notaciones de modelado']),
@@ -307,7 +307,7 @@ export const modules = [
         ],
       },
       {
-        title: '8.3 Arquitectura',
+        title: 'Arquitectura',
         lessons: [
           L('arquitecturas-hibridas', 'Arquitecturas híbridas clásico-cuánticas', ['Sistemas híbridos', 'Arquitecturas clásico-cuánticas', 'Componentes', 'Flujo de datos']),
           L('servicios-cuanticos', 'Servicios cuánticos, APIs y computación en la nube', ['APIs', 'Servicios cuánticos', 'Computación cuántica como servicio', 'Colas y costes']),
@@ -315,7 +315,7 @@ export const modules = [
         ],
       },
       {
-        title: '8.4 Pruebas y depuración',
+        title: 'Pruebas y depuración',
         lessons: [
           L('pruebas-cuanticas', 'Pruebas de programas cuánticos', ['Pruebas', 'El problema del oráculo', 'Testing estadístico', 'Pruebas en simulador y en hardware']),
           L('tecnicas-pruebas', 'Técnicas de prueba: unitarias, por propiedades y de mutación', ['Pruebas unitarias', 'Pruebas basadas en propiedades', 'Pruebas de mutación', 'Cobertura']),
@@ -324,7 +324,7 @@ export const modules = [
         ],
       },
       {
-        title: '8.5 Construcción, despliegue y operación',
+        title: 'Construcción, despliegue y operación',
         lessons: [
           L('optimizacion-recursos', 'Optimización de circuitos, transpilación y gestión de recursos', ['Optimización de circuitos', 'Transpilación', 'Gestión de recursos']),
           L('reproducibilidad-devops', 'Reproducibilidad, integración continua y despliegue', ['Reproducibilidad', 'Control de versiones', 'Integración continua', 'Despliegue']),
@@ -332,7 +332,7 @@ export const modules = [
         ],
       },
       {
-        title: '8.6 Mantenimiento y calidad',
+        title: 'Mantenimiento y calidad',
         lessons: [
           L('mantenimiento-code-smells', 'Mantenimiento, refactorización, code smells y deuda técnica', ['Mantenimiento', 'Refactorización', 'Code smells', 'Deuda técnica']),
           L('calidad-metricas', 'Calidad y métricas del software cuántico', ['Calidad', 'Métricas', 'Estándares']),

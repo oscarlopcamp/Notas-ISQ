@@ -847,3 +847,10 @@
 .cr-letter { font: 700 14px var(--font-mono); fill: var(--ink); pointer-events: none; }
 .sh-noise { display: flex; align-items: flex-start; gap: var(--space-2); margin: var(--space-2) 0; font-size: 0.88rem; cursor: pointer; }
 .sh-noise input { margin-top: 0.2rem; flex: none; }
+
+/* ---------- Módulo 4: programación con Qiskit ---------- */
+.cb-code { margin: var(--space-2) 0 var(--space-3); padding: var(--space-2) var(--space-3); background: var(--code-bg); border-radius: var(--radius); font-size: 0.82rem; overflow-x: auto; }
+.oe-panel { border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--space-2) var(--space-3); background: var(--bg); min-width: 0; }
+.nc-table { display: grid; grid-template-columns: minmax(7rem, auto) 1fr; gap: 2px var(--space-3); font-size: 0.88rem; margin: var(--space-2) 0; }
+.sc-list > *, .sc-item { min-width: 0; }
+.sc-item .cb-code { max-width: 100%; }

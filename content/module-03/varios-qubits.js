@@ -19,7 +19,7 @@ export default {
     learn: 'Cuántos estados base tienen n qubits, cómo se escribe su estado, el convenio de orden de Qiskit, cómo se combinan qubits independientes, la superposición de n qubits y qué crece exponencialmente (y qué no).',
     why: 'Todo programa útil usa varios qubits. Leer sus resultados exige saber a qué qubit corresponde cada bit de la cadena: equivocarse con el orden es uno de los errores más frecuentes al empezar con Qiskit.',
     previous: 'En [[>entrelazamiento|la lección 3.7]] vimos lo mínimo de dos qubits y los estados entrelazados. En [[>representacion-informacion|la 1.1]], que n bits tienen 2ⁿ combinaciones, y en [[>motivaciones-simulacion|la 2.3]], cuánta memoria cuesta simular muchos qubits.',
-    next: 'La unidad 3.4 enseña a leer circuitos cuánticos, que operan sobre registros de varios qubits como los de esta lección.',
+    next: 'La lección 3.10 enseña a leer circuitos cuánticos, que operan sobre registros de varios qubits como los de esta lección.',
   },
 
   objectives: [

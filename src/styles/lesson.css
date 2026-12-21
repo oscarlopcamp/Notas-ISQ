@@ -189,3 +189,8 @@ a.term { color: inherit; text-decoration: underline dotted var(--accent); text-u
 .essentials { margin: var(--space-4) 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent-soft); }
 .essentials .callout-title { color: var(--accent); }
 .essentials ul { margin: var(--space-2) 0 0; padding-left: 1.2rem; display: grid; gap: var(--space-1); }
+/* Código dentro de recuadros (por ejemplo, el equivalente con Qiskit): se desplaza en horizontal. */
+.callout pre { max-width: 100%; overflow-x: auto; }
+.callout pre code, .callout pre samp { white-space: pre; }
+/* Salidas con dibujos de caracteres (p. ej., qc.draw()): fuentes del sistema que incluyen los caracteres de caja. */
+.callout pre samp { font-family: Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace; line-height: 1.25; }

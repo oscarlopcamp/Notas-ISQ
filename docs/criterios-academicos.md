@@ -185,3 +185,20 @@ Con criterio pedagógico de lo concreto a lo abstracto (concepto → código →
 - Se elimina el módulo de ciberseguridad cuántica, incluida la unidad de distribución cuántica de claves. No tenía lecciones escritas. Las menciones que lo anunciaban en el contenido publicado se reformularon para no depender de él (lecciones 1.3, 1.11, 2.2, 3.7 y 3.14, la línea de tiempo y el clasificador de ventajas). Los hechos históricos de la línea de tiempo (BB84, E91 y los estándares de criptografía poscuántica) se conservan.
 - El Módulo 8 pasa de 12 a 18 lecciones, organizadas según el ciclo de vida del software: fundamentos, requisitos y diseño, arquitectura, pruebas y depuración, construcción, despliegue y operación, y mantenimiento y calidad.
 - Programa resultante: 8 módulos y 91 lecciones.
+
+## Módulo 4: programación con Qiskit (2026-12-20)
+
+- **Versiones:** Qiskit 2.6.3, Qiskit Aer 0.18.4 y qiskit-ibm-runtime 0.53.0 (las vigentes en PyPI ese día), sobre CPython 3.14, en un entorno virtual aislado. Todos los programas de Qiskit que se muestran con salida se ejecutaron y su salida se copió literalmente.
+- **Código ejecutable:** los 8 programas en Python puro se ejecutaron con CPython 3.14 y se comprobaron en Pyodide (68 coincidencias en total). En la lección 4.3, el programa en Python puro y el de Qiskit dan exactamente la misma tabla.
+- **Datos obtenidos con Qiskit y usados en simuladores y cuestionarios:**
+  - Traducción de cada compuerta a las bases {rz, sx, x, cx} y {rz, sx, x, cz} con `optimization_level=0` (por ejemplo, Toffoli = 6 CNOT, 11 rz y 2 sx).
+  - Niveles de optimización en un chip de 5 qubits en línea (`GenericBackendV2`, semilla 1): 14 CNOT con el nivel 0 y 2 con los niveles 1 a 3.
+  - Comparaciones con `Operator`: H,Z,H == X; X,Z y Z,X equivalentes pero no idénticas; Y y Z,X equivalentes pero no idénticas; p(π/2) == S.
+  - Respuestas de los cuestionarios de lectura de código.
+- **Hardware real:** el ejemplo de la lección 4.7 no se envió a una QPU (requiere cuenta). Se comprobaron su API (`save_account`, con el canal `ibm_quantum_platform`; `least_busy`; `SamplerV2(mode=…)`) y su compilación con un chip ficticio. La lección indica que no tiene salida publicada.
+- **Documentación consultada:** guías de instalación, primitivas, transpilación y modelos de ruido de IBM Quantum, y la documentación de `venv` de Python. La guía de primitivas cambió de dirección: se usa la vigente.
+- **Sin temas adelantados:**
+  - Las compuertas con ángulo se presentan como giros de la esfera de Bloch; sus matrices van en «Para profundizar».
+  - Statevector se presenta como la lista de amplitudes de la lección 3.2, y el «+0.j» se explica sin entrar en los números complejos.
+  - El Estimator solo se nombra.
+  - Los ejemplos en Python puro usan amplitudes reales.

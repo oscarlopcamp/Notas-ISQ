@@ -17,9 +17,9 @@ export default {
 
   context: {
     learn: 'Qué es la esfera de Bloch, dónde están |0⟩, |1⟩, |+⟩ y |−⟩, cómo se leen las probabilidades a partir de la altura y qué representa el giro alrededor del eje.',
-    why: 'Es la imagen mental que usan los profesionales para un qubit. Las compuertas de un qubit, que veremos en la unidad 3.5, son giros de esta esfera, y muchas herramientas, como Qiskit, la dibujan.',
+    why: 'Es la imagen mental que usan los profesionales para un qubit. Las compuertas de un qubit, que veremos en las lecciones 3.11 y 3.12, son giros de esta esfera, y muchas herramientas, como Qiskit, la dibujan.',
     previous: 'En [[>estado-general-amplitudes|la lección 3.3]] vimos que un estado es $a|0\\rangle + b|1\\rangle$, con $a^2 + b^2 = 1$, y que el signo de una amplitud importa aunque no cambie las probabilidades.',
-    next: 'La unidad 3.2 estudia las propiedades cuánticas: superposición (lección 3.5), fase relativa (3.6), entrelazamiento (3.7) e interferencia (3.8).',
+    next: 'Las lecciones siguientes estudian las propiedades cuánticas: superposición (lección 3.5), fase relativa (3.6), entrelazamiento (3.7) e interferencia (3.8).',
   },
 
   objectives: [

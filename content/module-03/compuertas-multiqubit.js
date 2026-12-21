@@ -20,7 +20,7 @@ export default {
     learn: 'Qué hacen CNOT, CZ, SWAP y Toffoli, cómo se dibujan, cómo se construyen unas a partir de otras y por qué las compuertas de varios qubits son las únicas que crean entrelazamiento.',
     why: 'Toda la potencia de un circuito pasa por sus compuertas de varios qubits, y también la mayor parte de sus errores: en el hardware actual son las más lentas y las que más fallan (lección 2.6). Saber cuántas usa un circuito, y cómo sustituir unas por otras, es trabajo diario de un ingeniero cuántico.',
     previous: 'En [[>compuertas-logicas|la lección 1.6]] vimos las compuertas reversibles CNOT y Toffoli; en [[>circuitos-logicos|la 1.7]], el semisumador; en [[>entrelazamiento|la 3.7]], el entrelazamiento; y en [[>compuertas-x-h-z|la 3.11]], que H Z H = X.',
-    next: 'La unidad 3.6 estudia la medición con detalle: qué significa medir (lección 3.14) y cómo se leen los resultados de muchas repeticiones (3.15).',
+    next: 'Las lecciones siguientes estudian la medición con detalle: qué significa medir (lección 3.14) y cómo se leen los resultados de muchas repeticiones (3.15).',
   },
 
   objectives: [

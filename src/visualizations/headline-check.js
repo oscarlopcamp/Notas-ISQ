@@ -20,7 +20,7 @@ const ITEMS = [
     headline: '«Hemos protegido un qubit contra los errores».',
     options: ['¿Usa un lenguaje de programación nuevo?', '¿Cuántos qubits extra usa y falla de verdad menos que un qubit sin proteger?', '¿Funciona a temperatura ambiente?'],
     right: 1,
-    why: 'Proteger un qubit exige repartir su información entre muchos (unidad 3.7). Solo vale la pena si el resultado falla menos que un qubit sin proteger, y si mejora al añadir más qubits. Un experimento publicado a finales de 2024 mostró ambas cosas con qubits superconductores: el error bajaba al agrandar la protección y la información duraba más que en su mejor qubit sin proteger [@google2025].',
+    why: 'Proteger un qubit exige repartir su información entre muchos (lección 3.17). Solo vale la pena si el resultado falla menos que un qubit sin proteger, y si mejora al añadir más qubits. Un experimento publicado a finales de 2024 mostró ambas cosas con qubits superconductores: el error bajaba al agrandar la protección y la información duraba más que en su mejor qubit sin proteger [@google2025].',
   },
   {
     headline: '«En 2030 tendremos un millón de qubits».',
