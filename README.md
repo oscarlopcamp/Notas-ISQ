@@ -15,12 +15,12 @@ Combina libro de texto, curso autodidacta, laboratorio de simulaciones, glosario
 | 2 | Módulo 1 completo (fundamentos clásicos): 11 lecciones, 32 simuladores | **Terminada** |
 | 3 | Módulos 2 y 3 (introducción y fundamentos conceptuales cuánticos): 6 + 19 lecciones | **Terminada** |
 | 4 | Módulo 4 (Python y Qiskit): 8 lecciones | **Terminada** |
-| 5 | Módulo 5 (matemáticas) | Pendiente |
+| 5 | Módulo 5 (matemáticas): 12 lecciones | **Terminada** |
 | 6 | Módulos 6 y 7 (protocolos de comunicación; Grover, Shor y algoritmos variacionales) | Pendiente |
 | 7 | Módulo 8 (ingeniería de software cuántico: ciclo de vida, diseño, arquitectura, pruebas, depuración, despliegue y mantenimiento) | Pendiente |
 | 8 | Revisión integral | Pendiente |
 
-El índice muestra el programa completo (8 módulos, 91 lecciones). Están publicados completos el Módulo 1 (11 lecciones, de repaso), el Módulo 2 (6 lecciones), el Módulo 3 (19 lecciones, de «El qubit» a «Refrigeración, control, conectividad y simuladores») y el Módulo 4 (8 lecciones de programación con Qiskit). Las demás lecciones aparecen como «pendiente» con los temas que cubrirán, sin contenido provisional.
+El índice muestra el programa completo (8 módulos, 91 lecciones). Están publicados completos el Módulo 1 (11 lecciones, de repaso), el Módulo 2 (6 lecciones), el Módulo 3 (19 lecciones, de «El qubit» a «Refrigeración, control, conectividad y simuladores») el Módulo 4 (8 lecciones de programación con Qiskit) y el Módulo 5 (12 lecciones de matemáticas). Las demás lecciones aparecen como «pendiente» con los temas que cubrirán, sin contenido provisional.
 
 ## Código editable y ejecutable
 

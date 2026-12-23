@@ -84,17 +84,17 @@
     search.dispatchEvent(new Event('input'));
     await wait(100);
     check('la búsqueda ignora tildes («codificacion» encuentra resultados)', doc().querySelectorAll('.search-result').length > 1);
-    search.value = 'tensorial';
+    search.value = 'teleportación';
     search.dispatchEvent(new Event('input'));
     await wait(100);
-    check('la búsqueda encuentra lecciones pendientes («tensorial»)', [...doc().querySelectorAll('.search-result')].some((r) => r.textContent.includes('pendiente')));
+    check('la búsqueda encuentra lecciones pendientes («teleportación»)', [...doc().querySelectorAll('.search-result')].some((r) => r.textContent.includes('pendiente')));
     search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
 
     // Páginas que dependen del progreso
     await go('#/progreso', () => doc().querySelector('.stat b'));
     check('«Mi progreso» cuenta 1 lección completada', doc().querySelector('.stat b')?.textContent === '1');
     check('«Mi progreso» lista el favorito', doc().querySelector('.page').textContent.includes('¿Cómo representa información'));
-    await go('#/leccion/numeros-complejos', () => doc().querySelector('.pending-note'));
+    await go('#/leccion/teleportacion', () => doc().querySelector('.pending-note'));
     check('una lección pendiente lo indica y no muestra contenido provisional', Boolean(doc().querySelector('.pending-note')));
     await go('#/referencias/rfc3629', () => doc().getElementById('ref-rfc3629')?.textContent.includes('Citada en'));
     check('las referencias muestran en qué lección se citan', doc().getElementById('ref-rfc3629')?.textContent.includes('Citada en'));
@@ -413,6 +413,25 @@
     const es = widgetsByTitle('Preparar el entorno')[0];
     btn(es, 'Windows').click();
     check('4.1: en Windows se activa con .venv\\Scripts\\activate', es.querySelector('pre').textContent.includes('.venv\\Scripts\\activate'));
+
+    // ---------- Módulo 5 ----------
+    await go('#/leccion/numeros-complejos', () => widgetsByTitle('Plano complejo')[0]?.querySelector('.cp-svg'));
+    const cpw = widgetsByTitle('Plano complejo')[0];
+    btn(cpw, 'Volver a 1').click(); btn(cpw, '× i').click(); btn(cpw, '× i').click();
+    check('5.1: 1 · i · i = −1 y el reto se marca', cpw.querySelector('dd').textContent.includes('−1') && cpw.querySelector('.ab-challenges li').classList.contains('ok'), cpw.querySelector('dd').textContent);
+    await go('#/leccion/matrices', () => widgetsByTitle('Matrices de compuertas')[0]?.querySelector('.mv-table'));
+    const mvw = widgetsByTitle('Matrices de compuertas')[0];
+    btn(mvw, 'Vaciar').click(); btn(mvw, 'S').click(); btn(mvw, 'S').click();
+    check('5.5: S, S da la matriz de Z y supera el reto', mvw.querySelector('.ab-challenges li').classList.contains('ok'));
+    await go('#/leccion/operadores', () => widgetsByTitle('¿Unitaria? ¿Hermítica?')[0]?.querySelector('.mv-table'));
+    const ucw = widgetsByTitle('¿Unitaria? ¿Hermítica?')[0];
+    btn(ucw, 'S').click();
+    check('5.6: S es unitaria y no hermítica', ucw.querySelectorAll('dd')[0].textContent.startsWith('Sí') && ucw.querySelectorAll('dd')[1].textContent === 'No');
+    await go('#/leccion/producto-tensorial', () => widgetsByTitle('Producto tensorial')[0]?.querySelector('.tb-table'));
+    const tbw = widgetsByTitle('Producto tensorial')[0];
+    [...tbw.querySelectorAll('button[data-key="q0"]')].find((b) => b.textContent === '|+⟩').click();
+    [...tbw.querySelectorAll('button[data-key="q1"]')].find((b) => b.textContent === '|+⟩').click();
+    check('5.9: |+⟩ ⊗ |+⟩ tiene las cuatro amplitudes iguales', tbw.querySelector('.ab-challenges li').classList.contains('ok'));
 
     try { frame.contentWindow.localStorage.removeItem('isq.v1'); } catch {}
     document.body.dataset.status = failed ? 'fail' : 'pass';

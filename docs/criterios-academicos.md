@@ -202,3 +202,20 @@ Con criterio pedagógico de lo concreto a lo abstracto (concepto → código →
   - Statevector se presenta como la lista de amplitudes de la lección 3.2, y el «+0.j» se explica sin entrar en los números complejos.
   - El Estimator solo se nombra.
   - Los ejemplos en Python puro usan amplitudes reales.
+
+## Módulo 5: matemáticas (2026-12-23)
+
+- **Enfoque:** las matemáticas formalizan lo que el lector ya vio (Módulo 3) y programó (Módulo 4).
+  - En «Comprender» se trabaja con flechas, tablas y simuladores.
+  - En el nivel 2, una fórmula clave con un ejemplo numérico, y las demostraciones en «Para profundizar».
+  - Hay recordatorios de matemáticas donde hacen falta (por ejemplo, seno y coseno en la lección 5.1 y grados y radianes en la 4.3).
+- **Código:** los 12 programas usan solo la biblioteca estándar de Python (complejos con `j`, `math`, `cmath`), sin NumPy. Se ejecutaron con CPython 3.14 y se comprobaron en Pyodide (80 coincidencias en total). Donde los redondeos podían mostrar «-0», se suma 0 al redondear, y la lección lo explica.
+- **Contraste con Qiskit 2.6.3:** se comprobó que coinciden con lo calculado en las lecciones:
+  - `Operator(qc).data` de H seguida de S (la matriz S·H) y de H sobre q0 (I ⊗ H).
+  - `Statevector.tensor`.
+  - `DensityMatrix` y `partial_trace` del par de Bell (pureza 1 del par y 0,5 de cada qubit).
+  - Las matrices de RZ(π/2) y RY(π/3).
+  - La CNOT en el orden de Qiskit, `I ⊗ |0⟩⟨0| + X ⊗ |1⟩⟨1|`.
+- **Simuladores:** la biblioteca `src/utils/linalg.js` (complejos, vectores, matrices, producto tensorial, autovalores de 2×2, matrices de densidad) se prueba en `tests/module5.test.js` con los mismos valores que los programas de las lecciones.
+- **Referencia nueva:** documentación de `cmath` de Python (página consultada).
+- **Convenios:** el producto tensorial sigue el orden de Qiskit (q0 a la derecha), y las lecciones advierten de que Nielsen y Chuang usan el contrario. El plano de amplitudes reales de los simuladores no es la esfera de Bloch, y se indica explícitamente.
