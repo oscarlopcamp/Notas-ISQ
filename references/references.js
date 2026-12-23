@@ -713,6 +713,28 @@ const list = [
     verification: CROSSREF,
   },
 
+  // Módulo 6: comunicación cuántica (DOI resueltos con OpenAlex, 2026-12-23).
+  { key: 'bennett1992', type: 'article', authors: ['Bennett, C. H.', 'Wiesner, S. J.'], year: 1992, title: 'Communication via one- and two-particle operators on Einstein-Podolsky-Rosen states', container: 'Physical Review Letters', volume: '69', issue: '20', pages: '2881–2884', doi: '10.1103/PhysRevLett.69.2881', topics: ['protocolos'], supports: 'Codificación superdensa: con un par EPR compartido, enviar una partícula transmite dos bits.', verification: { status: 'verificado', method: 'DOI resuelto en OpenAlex', date: '2026-12-23' } },
+  { key: 'chsh1969', type: 'article', authors: ['Clauser, J. F.', 'Horne, M. A.', 'Shimony, A.', 'Holt, R. A.'], year: 1969, title: 'Proposed Experiment to Test Local Hidden-Variable Theories', container: 'Physical Review Letters', volume: '23', issue: '15', pages: '880–884', doi: '10.1103/PhysRevLett.23.880', topics: ['protocolos', 'fundamentos'], supports: 'Desigualdad CHSH: con variables ocultas locales, |S| ≤ 2; propuesta de experimento para comprobarla.', verification: { status: 'verificado', method: 'DOI resuelto en OpenAlex', date: '2026-12-23' } },
+  { key: 'tsirelson1980', type: 'article', authors: ["Cirel'son, B. S."], year: 1980, title: "Quantum generalizations of Bell's inequality", container: 'Letters in Mathematical Physics', volume: '4', issue: '2', pages: '93–100', doi: '10.1007/BF00417500', note: 'El autor suele citarse como Tsirelson.', topics: ['protocolos', 'fundamentos'], supports: 'Cota de Tsirelson: el valor cuántico máximo de la cantidad CHSH es 2√2.', verification: { status: 'verificado', method: 'DOI resuelto en OpenAlex', date: '2026-12-23' } },
+  { key: 'bouwmeester1997', type: 'article', authors: ['Bouwmeester, D.', 'Pan, J.-W.', 'Mattle, K.', 'Eibl, M.', 'Weinfurter, H.', 'Zeilinger, A.'], year: 1997, title: 'Experimental quantum teleportation', container: 'Nature', volume: '390', issue: '6660', pages: '575–579', doi: '10.1038/37539', topics: ['protocolos'], supports: 'Primera demostración experimental de la teleportación cuántica, con fotones.', verification: { status: 'verificado', method: 'DOI resuelto en OpenAlex', date: '2026-12-23' } },
+  { key: 'ren2017', type: 'article', authors: ['Ren, J.-G.', 'Xu, P.', 'Yong, H.-L.', 'et al.'], year: 2017, title: 'Ground-to-satellite quantum teleportation', container: 'Nature', volume: '549', issue: '7670', pages: '70–73', doi: '10.1038/nature23675', topics: ['protocolos'], supports: 'Teleportación de qubits de fotones desde una estación en tierra a un satélite en órbita baja, a distancias de hasta 1400 km.', verification: { status: 'verificado', method: 'DOI resuelto en OpenAlex', date: '2026-12-23' } },
+  { key: 'mattle1996', type: 'article', authors: ['Mattle, K.', 'Weinfurter, H.', 'Kwiat, P. G.', 'Zeilinger, A.'], year: 1996, title: 'Dense Coding in Experimental Quantum Communication', container: 'Physical Review Letters', volume: '76', issue: '25', pages: '4656–4659', doi: '10.1103/PhysRevLett.76.4656', topics: ['protocolos'], supports: 'Demostración experimental de la codificación densa: uno de tres mensajes (≈ 1,58 bits) manipulando una sola de dos partículas entrelazadas.', verification: { status: 'verificado', method: 'DOI resuelto en OpenAlex; resumen consultado', date: '2026-12-23' } },
+  {
+    key: 'qiskit-feedforward',
+    short: '«Classical feedforward»',
+    type: 'documentation',
+    authors: ['IBM Quantum'],
+    year: null,
+    title: 'Classical feedforward and control flow (dynamic circuits)',
+    publisher: 'IBM',
+    url: 'https://quantum.cloud.ibm.com/docs/en/guides/classical-feedforward-and-control-flow',
+    note: 'Documentación viva (consultada con Qiskit 2.6.3).',
+    topics: ['programacion'],
+    supports: 'Circuitos dinámicos: medición a mitad de circuito y compuertas condicionadas con QuantumCircuit.if_test usado en un bloque with; el hardware tiene limitaciones para estas operaciones.',
+    verification: { status: 'verificado', method: 'Página consultada', date: '2026-12-23' },
+  },
+
   // ---------- Criptografía poscuántica ----------
   {
     key: 'fips203',

@@ -219,3 +219,18 @@ Con criterio pedagógico de lo concreto a lo abstracto (concepto → código →
 - **Simuladores:** la biblioteca `src/utils/linalg.js` (complejos, vectores, matrices, producto tensorial, autovalores de 2×2, matrices de densidad) se prueba en `tests/module5.test.js` con los mismos valores que los programas de las lecciones.
 - **Referencia nueva:** documentación de `cmath` de Python (página consultada).
 - **Convenios:** el producto tensorial sigue el orden de Qiskit (q0 a la derecha), y las lecciones advierten de que Nielsen y Chuang usan el contrario. El plano de amplitudes reales de los simuladores no es la esfera de Bloch, y se indica explícitamente.
+
+## Módulo 6: protocolos de comunicación (2026-12-23)
+
+- **Contenido:** cuatro lecciones (qué es un protocolo, el par de Bell como recurso, teleportación y codificación superdensa). Se excluyen la distribución de claves y cualquier enfoque de seguridad, que quedan para otro libro.
+- **Requisitos previos:** solo se usa lo ya visto (estados de Bell, medición parcial, no clonación, producto tensorial, medición en bases giradas y matrices de densidad). La cota de Holevo se menciona a gran escala, en un recuadro de anticipo, sin demostración.
+- **Desigualdades de Bell:** se presentan con el juego CHSH. En «Comprender» solo se ven las probabilidades del simulador. La fórmula de S y la deducción de cos²(α − β) van en el nivel 2 y en «Para profundizar».
+- **Código:** los cuatro programas usan solo la biblioteca estándar. Se ejecutaron con CPython 3.14 y se comprobaron en Pyodide (84 coincidencias en total). La semilla de la teleportación se eligió para que se vean los cuatro resultados de Alice.
+- **Contraste con Qiskit 2.6.3 y Qiskit Aer 0.18.4:**
+  - Codificación superdensa con `StatevectorSampler`: los cuatro mensajes se leen con probabilidad 1.
+  - Teleportación como circuito dinámico (`if_test`) con `AerSimulator`: Bob recupera el estado en los 1000 shots. Se comprobó que `StatevectorSampler` no admite circuitos dinámicos (`ControlFlowOp`).
+  - Juego CHSH con `ry(−2α)`: 3418 victorias de 4000.
+  - Interceptación del qubit en la codificación superdensa: Bob acierta el bit de la X y el de la Z sale al azar.
+- **Simuladores:** la lógica está en `src/utils/protocols.js`, sobre el simulador de `src/utils/circuit.js`, y se prueba en `tests/module6.test.js`.
+- **Referencias nuevas:** Bennett y Wiesner (1992), CHSH (1969), Tsirelson (1980), Bouwmeester et al. (1997), Ren et al. (2017) y Mattle et al. (1996), con DOI resueltos en OpenAlex, y la guía de Qiskit sobre circuitos dinámicos (página consultada).
+  - Del experimento de Mattle et al. solo se afirma lo que dice el resumen: uno de tres mensajes, unos 1,58 bits.

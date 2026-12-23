@@ -20,6 +20,7 @@ async function run() {
   await import('./module3.test.js');
   await import('./module4.test.js');
   await import('./module5.test.js');
+  await import('./module6.test.js');
   await import('./content.test.js');
   const out = document.getElementById('results');
   let passed = 0, failed = 0;

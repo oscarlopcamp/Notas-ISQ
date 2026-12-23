@@ -84,17 +84,17 @@
     search.dispatchEvent(new Event('input'));
     await wait(100);
     check('la búsqueda ignora tildes («codificacion» encuentra resultados)', doc().querySelectorAll('.search-result').length > 1);
-    search.value = 'teleportación';
+    search.value = 'amplificación';
     search.dispatchEvent(new Event('input'));
     await wait(100);
-    check('la búsqueda encuentra lecciones pendientes («teleportación»)', [...doc().querySelectorAll('.search-result')].some((r) => r.textContent.includes('pendiente')));
+    check('la búsqueda encuentra lecciones pendientes («amplificación»)', [...doc().querySelectorAll('.search-result')].some((r) => r.textContent.includes('pendiente')));
     search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
 
     // Páginas que dependen del progreso
     await go('#/progreso', () => doc().querySelector('.stat b'));
     check('«Mi progreso» cuenta 1 lección completada', doc().querySelector('.stat b')?.textContent === '1');
     check('«Mi progreso» lista el favorito', doc().querySelector('.page').textContent.includes('¿Cómo representa información'));
-    await go('#/leccion/teleportacion', () => doc().querySelector('.pending-note'));
+    await go('#/leccion/amplificacion-amplitudes', () => doc().querySelector('.pending-note'));
     check('una lección pendiente lo indica y no muestra contenido provisional', Boolean(doc().querySelector('.pending-note')));
     await go('#/referencias/rfc3629', () => doc().getElementById('ref-rfc3629')?.textContent.includes('Citada en'));
     check('las referencias muestran en qué lección se citan', doc().getElementById('ref-rfc3629')?.textContent.includes('Citada en'));
@@ -432,6 +432,39 @@
     [...tbw.querySelectorAll('button[data-key="q0"]')].find((b) => b.textContent === '|+⟩').click();
     [...tbw.querySelectorAll('button[data-key="q1"]')].find((b) => b.textContent === '|+⟩').click();
     check('5.9: |+⟩ ⊗ |+⟩ tiene las cuatro amplitudes iguales', tbw.querySelector('.ab-challenges li').classList.contains('ok'));
+
+    // ---------- Módulo 6 ----------
+    await go('#/leccion/que-es-protocolo', () => widgetsByTitle('Lo que Bob puede saber')[0]?.querySelector('.hl-bars'));
+    const nsw = widgetsByTitle('Lo que Bob puede saber')[0];
+    btn(nsw, 'X').click();
+    nsw.querySelector('input[type="checkbox"]').click();
+    btn(nsw, 'Repartir y medir 1000 pares').click();
+    check('6.1: con X y el canal clásico, los resultados no coinciden nunca y el reto se marca', nsw.querySelector('.widget-stats').textContent.includes('coinciden en 0 de 1000') && nsw.querySelectorAll('.ab-challenges li')[1].classList.contains('ok'), nsw.querySelector('.widget-stats').textContent);
+    const bobOnes = Number(nsw.querySelectorAll('.hl-bar b')[1].textContent);
+    check('6.1: Bob, solo, ve unos 500 unos de 1000', bobOnes > 450 && bobOnes < 550, String(bobOnes));
+    await go('#/leccion/estados-bell-recurso', () => widgetsByTitle('El juego CHSH')[0]?.querySelector('.mv-table'));
+    const chw = widgetsByTitle('El juego CHSH')[0];
+    chw.querySelector('button[data-who="a"][data-k="1"][data-v="0"]').click();
+    chw.querySelector('button[data-who="b"][data-k="1"][data-v="0"]').click();
+    check('6.2: responder siempre 0 gana el 75 % y supera el reto clásico', chw.querySelector('.widget-stats').textContent.includes('ganar (preguntas al azar): 75 %') && chw.querySelector('.ab-challenges li').classList.contains('ok'), chw.querySelector('.widget-stats').textContent);
+    btn(chw, 'Estrategia cuántica (par de Bell)').click();
+    const angles = [0, 45, 22.5, -22.5];
+    chw.querySelectorAll('input[type="range"]').forEach((input, i) => { input.value = String(angles[i]); input.dispatchEvent(new Event('input')); });
+    check('6.2: la estrategia cuántica óptima gana el 85,4 %', chw.querySelector('.widget-stats').textContent.includes('85,4 %') && chw.querySelectorAll('.ab-challenges li')[2].classList.contains('ok'), chw.querySelector('.widget-stats').textContent);
+    await go('#/leccion/teleportacion', () => widgetsByTitle('Teleportación paso a paso')[0]?.querySelector('.mv-table'));
+    const tpw = widgetsByTitle('Teleportación paso a paso')[0];
+    btn(tpw, '|i⟩').click();
+    for (let i = 0; i < 3; i += 1) btn(tpw, 'Siguiente paso').click();
+    check('6.3: tras la H de Alice hay 8 amplitudes', tpw.querySelectorAll('.mv-table tbody tr').length === 8);
+    btn(tpw, 'Ir a la medición').click();
+    btn(tpw, 'q1 q0 = 10').click();
+    check('6.3: con el resultado 10 y sin corregir, Bob aún no tiene el estado', tpw.querySelector('.nc-table').textContent.includes('todavía no'));
+    btn(tpw, 'X').click();
+    check('6.3: con X, Bob tiene |i⟩ y se marcan los retos 1 y 3', tpw.querySelector('.nc-table').textContent.includes('Bob tiene el estado de Alice') && tpw.querySelectorAll('.ab-challenges li')[0].classList.contains('ok') && tpw.querySelectorAll('.ab-challenges li')[2].classList.contains('ok'), tpw.querySelector('.nc-table').textContent);
+    await go('#/leccion/superdense-coding', () => widgetsByTitle('Codificación superdensa')[0]?.querySelector('.nc-table'));
+    const sdw = widgetsByTitle('Codificación superdensa')[0];
+    btn(sdw, '11').click(); btn(sdw, 'X').click(); btn(sdw, 'Z').click(); btn(sdw, 'Enviar el qubit a Bob').click();
+    check('6.4: con X y Z, Bob lee 11', sdw.querySelector('.widget-stats').textContent.includes('Bob leyó 11'), sdw.querySelector('.widget-stats').textContent);
 
     try { frame.contentWindow.localStorage.removeItem('isq.v1'); } catch {}
     document.body.dataset.status = failed ? 'fail' : 'pass';

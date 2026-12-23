@@ -116,8 +116,14 @@ export const concepts = [
   { q: '¿Qué es la regla de Born?', lesson: 'regla-de-born', term: 'regla-de-born', tags: ['matemáticas', 'medición'] },
   { q: '¿Por qué no se puede medir la fase global?', lesson: 'fase-global-relativa', term: 'fase-global', tags: ['matemáticas', 'fase'] },
   { q: '¿Qué es una matriz de densidad?', lesson: 'matrices-de-densidad', term: 'matriz-de-densidad', tags: ['matemáticas', 'ruido'] },
-  // Módulos 6 y 7
-  { q: '¿Qué es la teleportación cuántica?', lesson: 'teleportacion', tags: ['protocolos'] },
+  // Módulo 6
+  { q: '¿Qué es un protocolo cuántico?', lesson: 'que-es-protocolo', term: 'protocolo-cuantico', tags: ['protocolos', 'comunicación'] },
+  { q: '¿Se puede enviar información más rápido que la luz con el entrelazamiento?', lesson: 'que-es-protocolo', term: 'no-senalizacion', tags: ['protocolos', 'entrelazamiento'] },
+  { q: '¿Qué son las desigualdades de Bell?', lesson: 'estados-bell-recurso', term: 'desigualdad-de-bell', tags: ['bell', 'chsh', 'entrelazamiento'] },
+  { q: '¿Qué es la teleportación cuántica?', lesson: 'teleportacion', term: 'teleportacion-cuantica', tags: ['protocolos', 'teleportación'] },
+  { q: '¿Cómo aplico una compuerta según el resultado de una medición?', lesson: 'teleportacion', term: 'circuito-dinamico', tags: ['qiskit', 'if_test', 'circuitos dinámicos'] },
+  { q: '¿Qué es la codificación superdensa?', lesson: 'superdense-coding', term: 'codificacion-superdensa', tags: ['protocolos', 'superdense coding'] },
+  // Módulo 7
   { q: '¿Cómo funciona Grover?', lesson: 'grover-oraculo-difusion', tags: ['algoritmos', 'grover'] },
   { q: '¿Cómo funciona Shor?', lesson: 'shor-periodo', tags: ['algoritmos', 'shor'] },
   // Módulo 8

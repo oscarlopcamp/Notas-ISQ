@@ -234,10 +234,10 @@ export const modules = [
       {
         title: 'Comunicación cuántica',
         lessons: [
-          L('que-es-protocolo', '¿Qué es un protocolo cuántico?', ['¿Qué es un protocolo cuántico?', 'Diferencia entre protocolo y algoritmo', 'Comunicación cuántica', 'Comunicación clásica y cuántica']),
-          L('estados-bell-recurso', 'Estados de Bell como recurso', ['Estados de Bell', 'Desigualdades de Bell']),
-          L('teleportacion', 'Teleportación cuántica', ['Teleportación cuántica']),
-          L('superdense-coding', 'Codificación superdensa', ['Superdense coding']),
+          L('que-es-protocolo', '¿Qué es un protocolo cuántico?', ['¿Qué es un protocolo cuántico?', 'Diferencia entre protocolo y algoritmo', 'Comunicación cuántica', 'Comunicación clásica y cuántica'], { load: () => import('./module-06/que-es-protocolo.js'), minutes: 35 }),
+          L('estados-bell-recurso', 'Estados de Bell como recurso', ['Estados de Bell', 'Desigualdades de Bell'], { load: () => import('./module-06/estados-bell-recurso.js'), minutes: 40 }),
+          L('teleportacion', 'Teleportación cuántica', ['Teleportación cuántica', 'Circuitos dinámicos'], { load: () => import('./module-06/teleportacion.js'), minutes: 45 }),
+          L('superdense-coding', 'Codificación superdensa', ['Superdense coding'], { load: () => import('./module-06/superdense-coding.js'), minutes: 35 }),
         ],
       },
     ],
