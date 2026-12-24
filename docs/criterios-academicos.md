@@ -258,3 +258,52 @@ Con criterio pedagógico de lo concreto a lo abstracto (concepto → código →
   - Diecisiete artículos, con DOI resueltos en OpenAlex y metadatos comprobados en Crossref o en arXiv: Cleve et al., Kitaev, Coppersmith, Brassard et al., Boyer et al., Zalka, RSA, Beauregard, Gidney y Ekerå, Gidney, Martín-López et al., Smolin et al., Boudot et al., McClean et al., Cerezo et al., Schuld et al. y Mitarai et al.
   - Cuatro páginas de la documentación de Qiskit, consultadas: `QFTGate`, `grover_operator`, `UnitaryGate` y `StatevectorEstimator`.
 - **Estilo:** en móvil, las etiquetas de cita pueden partirse en varias líneas. Así no se desbordan las largas, como «National Institute of Standards and Technology».
+
+## Módulo 8: ingeniería de software cuántico (2026-12-24)
+
+- **Contenido:** dieciocho lecciones, ordenadas según el ciclo de vida:
+  - fundamentos;
+  - requisitos y diseño;
+  - arquitectura;
+  - pruebas y depuración;
+  - construcción, despliegue y operación;
+  - mantenimiento y calidad.
+- **Base académica:**
+  - **Ciclo de vida:** las fases de los dos ciclos (aplicación y circuito) se tomaron del texto completo del capítulo de Weder et al. (2022), no de memoria.
+  - **Code smells:** los nombres y siglas salen del código fuente de la herramienta QSmell. Las cifras de prevalencia, del resumen de Chen et al. (2023).
+  - **Retos abiertos:** las áreas de la lección 8.18 siguen el índice de la hoja de ruta de Murillo et al. (2025).
+  - **Resúmenes:** cada afirmación atribuida a un artículo se contrastó con su resumen (OpenAlex o arXiv). Por ejemplo, Paltenghi y Pradel, Sodhi y Kapur, Khan et al., Proctor et al. y Burgholzer y Wille.
+  - **Afirmación retirada:** una afirmación sobre De Stefano et al. (2022) se retiró porque no se pudo contrastar con su resumen.
+- **Datos y supuestos:**
+  - Los precios del simulador de costes son supuestos editables.
+  - La estructura de precios (por tarea y shot, simuladores por minuto) sigue la página de Amazon Braket.
+  - Los modos de ejecución siguen la documentación de IBM Quantum.
+  - Los datos del monitor de deriva son sintéticos y se indica en el propio simulador.
+- **Código:**
+  - Los dieciocho programas usan solo la biblioteca estándar, sin operadores de bits.
+  - Se ejecutaron con CPython 3.14 y se comprobaron en Pyodide (115 coincidencias en total).
+- **Contraste con Qiskit 2.6.3, Qiskit Aer 0.18.4 y qiskit-ibm-runtime 0.53.0:**
+  - **Niveles de abstracción:** QFTGate y MCXGate transpilados con todos los qubits conectados y en cadena. Las cifras del simulador son las de Qiskit.
+  - **Codificaciones:** con StatePreparation, 1, 4, 11 y 26 CNOT para 4, 8, 16 y 32 valores.
+  - **Modo local:** una sesión con FakeManilaV2; la documentación indica que en este modo la sesión se ignora.
+  - **Equivalencias:** Operator.equiv coincide con el simulador en las cinco parejas.
+  - **Niveles de optimización:** el circuito con redundancias tiene 18 compuertas con el nivel 0 y 6 desde el nivel 1.
+  - **Semilla del transpilador:** con las semillas de 1 a 10 salen 20 o 24 CNOT.
+  - **Calibración:** lectura del target de FakeManilaV2.
+  - **Métricas:** la profundidad, el tamaño y las compuertas de dos qubits de seis circuitos coinciden con depth(), size() y num_nonlocal_gates().
+- **Simuladores:**
+  - Son dieciocho; la lógica está en `src/utils/qse.js` (un simulador propio de vector de estado con compuertas con ángulo y mediciones intermedias).
+  - Se prueban en `tests/module8.test.js` (28 pruebas) y en las pruebas de interacción.
+
+## Revisión integral (2026-12-24)
+
+- **Auditoría automática:**
+  - 91 lecciones publicadas y ninguna pendiente;
+  - 109 simuladores, todos usados en alguna lección;
+  - todos los enlaces entre lecciones, términos del glosario, citas, prerrequisitos y lecciones relacionadas resuelven;
+  - 170 términos y 187 referencias, sin claves duplicadas.
+- **Cambios de interfaz:**
+  - La página de inicio y la de simuladores se adaptan a la obra completa (sin la sección de previstos).
+  - Las pruebas que buscaban lecciones pendientes comprueban ahora que la última lección está publicada.
+- **Pruebas:** pasan las cuatro páginas de pruebas: unidades, interacción, ancho de 360 px y ejecución de los programas en Pyodide.
+

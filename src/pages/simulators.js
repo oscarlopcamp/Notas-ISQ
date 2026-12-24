@@ -5,7 +5,6 @@ import { breadcrumbs, setTitle } from '../components/ui.js';
 
 // Simuladores previstos en el programa que aún no están implementados.
 const PLANNED = [
-  ['Arquitecturas híbridas y ciclo de vida', 8],
 ];
 
 export function render(main) {
@@ -19,12 +18,14 @@ export function render(main) {
       h('span', { class: 'num' }, `M${String(w.module).padStart(2, '0')}`),
       h('span', { class: 'title' }, w.title, h('span', { class: 'desc' }, w.description)),
       h('span', { class: 'meta' }, h('span', { class: 'badge available' }, 'Disponible')))))),
-    h('h2', {}, 'Previstos'),
-    h('p', { class: 'muted' }, 'Se implementarán junto con las lecciones correspondientes. Cuando una simulación use un modelo simplificado, se indicará explícitamente.'),
-    h('ul', { class: 'toc-list' }, PLANNED.map(([title, m]) => h('li', {}, h('div', { class: 'toc-row' },
-      h('span', { class: 'num' }, `M${String(m).padStart(2, '0')}`),
-      h('span', { class: 'title' }, title),
-      h('span', { class: 'meta' }, h('span', { class: 'badge pending' }, 'Pendiente')))))),
+    PLANNED.length ? [
+      h('h2', {}, 'Previstos'),
+      h('p', { class: 'muted' }, 'Se implementarán junto con las lecciones correspondientes. Cuando una simulación use un modelo simplificado, se indicará explícitamente.'),
+      h('ul', { class: 'toc-list' }, PLANNED.map(([title, m]) => h('li', {}, h('div', { class: 'toc-row' },
+        h('span', { class: 'num' }, `M${String(m).padStart(2, '0')}`),
+        h('span', { class: 'title' }, title),
+        h('span', { class: 'meta' }, h('span', { class: 'badge pending' }, 'Pendiente')))))),
+    ] : null,
   ));
 }
 

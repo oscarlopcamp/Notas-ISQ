@@ -294,49 +294,49 @@ export const modules = [
       {
         title: 'Fundamentos',
         lessons: [
-          L('que-es-isq', '¿Qué es la ingeniería de software cuántico?', ['¿Qué es ingeniería de software cuántico?', 'Programación frente a ingeniería de software', 'Qué cambia respecto al software clásico']),
-          L('ciclo-de-vida', 'El ciclo de vida del software cuántico', ['Ciclo de vida', 'Fases', 'Modelos de proceso', 'Metodologías ágiles en proyectos cuánticos']),
+          L('que-es-isq', '¿Qué es la ingeniería de software cuántico?', ['¿Qué es ingeniería de software cuántico?', 'Programación frente a ingeniería de software', 'Qué cambia respecto al software clásico'], { load: () => import('./module-08/que-es-isq.js'), minutes: 35 }),
+          L('ciclo-de-vida', 'El ciclo de vida del software cuántico', ['Ciclo de vida', 'Fases', 'Modelos de proceso', 'Metodologías ágiles en proyectos cuánticos'], { load: () => import('./module-08/ciclo-de-vida.js'), minutes: 40 }),
         ],
       },
       {
         title: 'Requisitos y diseño',
         lessons: [
-          L('requisitos-viabilidad', 'Requisitos y viabilidad: ¿cuándo usar un componente cuántico?', ['Ingeniería de requisitos', 'Viabilidad', 'Estimación de recursos', 'Criterios de decisión']),
-          L('diseno-modelado', 'Diseño y modelado de software cuántico', ['Diseño', 'Modelado', 'Abstracciones', 'Notaciones de modelado']),
-          L('patrones-diseno', 'Patrones de diseño cuánticos', ['Patrones de diseño', 'Patrones de codificación de datos', 'Patrones híbridos']),
+          L('requisitos-viabilidad', 'Requisitos y viabilidad: ¿cuándo usar un componente cuántico?', ['Ingeniería de requisitos', 'Viabilidad', 'Estimación de recursos', 'Criterios de decisión'], { load: () => import('./module-08/requisitos-viabilidad.js'), minutes: 40 }),
+          L('diseno-modelado', 'Diseño y modelado de software cuántico', ['Diseño', 'Modelado', 'Abstracciones', 'Notaciones de modelado'], { load: () => import('./module-08/diseno-modelado.js'), minutes: 40 }),
+          L('patrones-diseno', 'Patrones de diseño cuánticos', ['Patrones de diseño', 'Patrones de codificación de datos', 'Patrones híbridos'], { load: () => import('./module-08/patrones-diseno.js'), minutes: 40 }),
         ],
       },
       {
         title: 'Arquitectura',
         lessons: [
-          L('arquitecturas-hibridas', 'Arquitecturas híbridas clásico-cuánticas', ['Sistemas híbridos', 'Arquitecturas clásico-cuánticas', 'Componentes', 'Flujo de datos']),
-          L('servicios-cuanticos', 'Servicios cuánticos, APIs y computación en la nube', ['APIs', 'Servicios cuánticos', 'Computación cuántica como servicio', 'Colas y costes']),
-          L('arquitecturas-referencia', 'Arquitecturas de referencia y atributos de calidad', ['Arquitecturas de referencia', 'Atributos de calidad', 'Decisiones de arquitectura']),
+          L('arquitecturas-hibridas', 'Arquitecturas híbridas clásico-cuánticas', ['Sistemas híbridos', 'Arquitecturas clásico-cuánticas', 'Componentes', 'Flujo de datos'], { load: () => import('./module-08/arquitecturas-hibridas.js'), minutes: 40 }),
+          L('servicios-cuanticos', 'Servicios cuánticos, APIs y computación en la nube', ['APIs', 'Servicios cuánticos', 'Computación cuántica como servicio', 'Colas y costes'], { load: () => import('./module-08/servicios-cuanticos.js'), minutes: 35 }),
+          L('arquitecturas-referencia', 'Arquitecturas de referencia y atributos de calidad', ['Arquitecturas de referencia', 'Atributos de calidad', 'Decisiones de arquitectura'], { load: () => import('./module-08/arquitecturas-referencia.js'), minutes: 35 }),
         ],
       },
       {
         title: 'Pruebas y depuración',
         lessons: [
-          L('pruebas-cuanticas', 'Pruebas de programas cuánticos', ['Pruebas', 'El problema del oráculo', 'Testing estadístico', 'Pruebas en simulador y en hardware']),
-          L('tecnicas-pruebas', 'Técnicas de prueba: unitarias, por propiedades y de mutación', ['Pruebas unitarias', 'Pruebas basadas en propiedades', 'Pruebas de mutación', 'Cobertura']),
-          L('depuracion', 'Depuración y errores típicos', ['Depuración', 'Bugs frecuentes', 'Aserciones', 'Herramientas']),
-          L('verificacion-validacion', 'Verificación y validación', ['Verificación formal', 'Validación', 'Equivalencia de circuitos']),
+          L('pruebas-cuanticas', 'Pruebas de programas cuánticos', ['Pruebas', 'El problema del oráculo', 'Testing estadístico', 'Pruebas en simulador y en hardware'], { load: () => import('./module-08/pruebas-cuanticas.js'), minutes: 45 }),
+          L('tecnicas-pruebas', 'Técnicas de prueba: unitarias, por propiedades y de mutación', ['Pruebas unitarias', 'Pruebas basadas en propiedades', 'Pruebas de mutación', 'Cobertura'], { load: () => import('./module-08/tecnicas-pruebas.js'), minutes: 45 }),
+          L('depuracion', 'Depuración y errores típicos', ['Depuración', 'Bugs frecuentes', 'Aserciones', 'Herramientas'], { load: () => import('./module-08/depuracion.js'), minutes: 40 }),
+          L('verificacion-validacion', 'Verificación y validación', ['Verificación formal', 'Validación', 'Equivalencia de circuitos'], { load: () => import('./module-08/verificacion-validacion.js'), minutes: 40 }),
         ],
       },
       {
         title: 'Construcción, despliegue y operación',
         lessons: [
-          L('optimizacion-recursos', 'Optimización de circuitos, transpilación y gestión de recursos', ['Optimización de circuitos', 'Transpilación', 'Gestión de recursos']),
-          L('reproducibilidad-devops', 'Reproducibilidad, integración continua y despliegue', ['Reproducibilidad', 'Control de versiones', 'Integración continua', 'Despliegue']),
-          L('operacion-observabilidad', 'Operación y observabilidad', ['Monitorización', 'Observabilidad', 'Deriva de calibración', 'Costes']),
+          L('optimizacion-recursos', 'Optimización de circuitos, transpilación y gestión de recursos', ['Optimización de circuitos', 'Transpilación', 'Gestión de recursos'], { load: () => import('./module-08/optimizacion-recursos.js'), minutes: 45 }),
+          L('reproducibilidad-devops', 'Reproducibilidad, integración continua y despliegue', ['Reproducibilidad', 'Control de versiones', 'Integración continua', 'Despliegue'], { load: () => import('./module-08/reproducibilidad-devops.js'), minutes: 40 }),
+          L('operacion-observabilidad', 'Operación y observabilidad', ['Monitorización', 'Observabilidad', 'Deriva de calibración', 'Costes'], { load: () => import('./module-08/operacion-observabilidad.js'), minutes: 35 }),
         ],
       },
       {
         title: 'Mantenimiento y calidad',
         lessons: [
-          L('mantenimiento-code-smells', 'Mantenimiento, refactorización, code smells y deuda técnica', ['Mantenimiento', 'Refactorización', 'Code smells', 'Deuda técnica']),
-          L('calidad-metricas', 'Calidad y métricas del software cuántico', ['Calidad', 'Métricas', 'Estándares']),
-          L('problemas-abiertos-isq', 'Problemas abiertos en ingeniería de software cuántico', ['Problemas abiertos', 'Líneas de investigación']),
+          L('mantenimiento-code-smells', 'Mantenimiento, refactorización, code smells y deuda técnica', ['Mantenimiento', 'Refactorización', 'Code smells', 'Deuda técnica'], { load: () => import('./module-08/mantenimiento-code-smells.js'), minutes: 40 }),
+          L('calidad-metricas', 'Calidad y métricas del software cuántico', ['Calidad', 'Métricas', 'Estándares'], { load: () => import('./module-08/calidad-metricas.js'), minutes: 35 }),
+          L('problemas-abiertos-isq', 'Problemas abiertos en ingeniería de software cuántico', ['Problemas abiertos', 'Líneas de investigación'], { load: () => import('./module-08/problemas-abiertos-isq.js'), minutes: 30 }),
         ],
       },
     ],

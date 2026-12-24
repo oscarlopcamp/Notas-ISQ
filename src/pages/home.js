@@ -50,7 +50,9 @@ export function render(main) {
     })),
 
     h('h2', {}, 'Estado de la obra'),
-    h('p', {}, `La plataforma se construye por etapas y solo publica lecciones cuyo contenido, ejemplos y referencias se han verificado. Actualmente hay ${available} de ${total} lecciones disponibles; el resto aparece en el índice marcado como «pendiente», con los temas que cubrirá.`),
+    h('p', {}, available === total
+      ? `Las ${total} lecciones de los ocho módulos están publicadas. Solo se publicaron con su contenido, sus ejemplos de código y sus referencias verificados.`
+      : `La plataforma se construye por etapas y solo publica lecciones cuyo contenido, ejemplos y referencias se han verificado. Actualmente hay ${available} de ${total} lecciones disponibles; el resto aparece en el índice marcado como «pendiente», con los temas que cubrirá.`),
     h('p', { class: 'muted' }, 'Las referencias académicas incluyen el método y la fecha de verificación. Los recuadros de cada lección distinguen el conocimiento establecido de los modelos simplificados, los resultados experimentales, las propuestas de investigación y los problemas abiertos.'),
   ));
 }

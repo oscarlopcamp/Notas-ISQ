@@ -18,10 +18,10 @@ Combina libro de texto, curso autodidacta, laboratorio de simulaciones, glosario
 | 5 | Módulo 5 (matemáticas): 12 lecciones | **Terminada** |
 | 6 | Módulo 6 (protocolos de comunicación): 4 lecciones | **Terminada** |
 | 6b | Módulo 7 (algoritmos: oráculos, QFT, estimación de fase, Grover, Shor y algoritmos variacionales): 13 lecciones | **Terminada** |
-| 7 | Módulo 8 (ingeniería de software cuántico: ciclo de vida, diseño, arquitectura, pruebas, depuración, despliegue y mantenimiento) | Pendiente |
-| 8 | Revisión integral | Pendiente |
+| 7 | Módulo 8 (ingeniería de software cuántico: ciclo de vida, requisitos, diseño, arquitectura, pruebas, depuración, verificación, despliegue, operación y mantenimiento): 18 lecciones | **Terminada** |
+| 8 | Revisión integral: enlaces, citas, simuladores, glosario y pruebas de todo el libro | **Terminada** |
 
-El índice muestra el programa completo (8 módulos, 91 lecciones). Están publicados completos el Módulo 1 (11 lecciones, de repaso), el Módulo 2 (6 lecciones), el Módulo 3 (19 lecciones, de «El qubit» a «Refrigeración, control, conectividad y simuladores»), el Módulo 4 (8 lecciones de programación con Qiskit), el Módulo 5 (12 lecciones de matemáticas), el Módulo 6 (4 lecciones de protocolos de comunicación) y el Módulo 7 (13 lecciones de algoritmos cuánticos). Las demás lecciones aparecen como «pendiente» con los temas que cubrirán, sin contenido provisional.
+El libro está completo: 8 módulos y 91 lecciones publicadas, con 109 simuladores interactivos, 170 términos de glosario y 187 referencias verificadas. Todos los programas de Python se ejecutan en el navegador (Pyodide) y sus salidas se comprobaron con CPython 3.14; los recuadros de Qiskit se ejecutaron con Qiskit 2.6.3.
 
 ## Código editable y ejecutable
 
