@@ -234,3 +234,27 @@ Con criterio pedagógico de lo concreto a lo abstracto (concepto → código →
 - **Simuladores:** la lógica está en `src/utils/protocols.js`, sobre el simulador de `src/utils/circuit.js`, y se prueba en `tests/module6.test.js`.
 - **Referencias nuevas:** Bennett y Wiesner (1992), CHSH (1969), Tsirelson (1980), Bouwmeester et al. (1997), Ren et al. (2017) y Mattle et al. (1996), con DOI resueltos en OpenAlex, y la guía de Qiskit sobre circuitos dinámicos (página consultada).
   - Del experimento de Mattle et al. solo se afirma lo que dice el resumen: uno de tres mensajes, unos 1,58 bits.
+
+## Módulo 7: algoritmos cuánticos (2026-12-24)
+
+- **Contenido:** trece lecciones en cuatro unidades: introducción (algoritmo cuántico y oráculos, amplificación de amplitudes, QFT y estimación de fase), Grover (problema, circuito y Qiskit con ruido), Shor (motivación, período, circuito y recursos) y algoritmos variacionales (circuitos parametrizados y bucle híbrido).
+- **Requisitos previos:** se introducen aquí los oráculos, el retroceso de fase y las fracciones continuas. Lo demás ya se había visto: interferencia, compuertas multicontroladas, autovalores, valor esperado, Estimator y `Parameter`. Las mesetas estériles y las aplicaciones químicas solo se mencionan a gran escala, en recuadros de anticipo.
+- **Criptografía:** solo a gran escala, en las lecciones 7.8 y 7.11. Se explica por qué Shor afecta a RSA y que existen estándares resistentes (FIPS 203 a 205), pero no se tratan la migración ni otros temas de seguridad.
+- **Código:** los trece programas usan solo la biblioteca estándar. Se ejecutaron con CPython 3.14 y se comprobaron en Pyodide (97 coincidencias en total).
+- **Contraste con Qiskit 2.6.3 y Qiskit Aer 0.18.4:**
+  - Deutsch–Jozsa: 000 en los 1000 shots con la función constante y 101 con la balanceada.
+  - QFT: `QFTGate` usa el mismo convenio de signos que el simulador; la QFT de 3 qubits son 3 H, 3 `cp` y 1 SWAP.
+  - Estimación de fase: la de T es exacta (001); la de 1/3 da 011 en 692 de 1000 shots.
+  - Grover a mano: 955 de 1000 shots para 101.
+  - `grover_operator` con ruido despolarizante (2 % en las CNOT): una iteración da 635 aciertos y dos, 610, frente a 780 y 948 sin ruido.
+  - Shor para N = 15 con `UnitaryGate` controlada: cuatro picos de unos 250 shots.
+  - `StatevectorEstimator`: paisaje de X + Z, y descenso por gradiente con la regla del desplazamiento de parámetros hasta −√3.
+- **Rigor:**
+  - Las cifras de recursos de Shor se toman de los resúmenes de Gidney y Ekerå (2021) y Gidney (2025), con sus supuestos de hardware.
+  - Las demostraciones con 15 y 21 se presentan con la crítica de Smolin et al. (2013).
+  - Las afirmaciones sobre el orden y la factorización se limitan a lo demostrado: encontrar el orden es al menos tan difícil como factorizar.
+- **Simuladores:** trece, con la lógica en `src/utils/algorithms.js` y las gráficas SVG compartidas en `src/visualizations/algo-charts.js`. Se prueban en `tests/module7.test.js` (34 pruebas) y en las pruebas de interacción.
+- **Referencias nuevas:**
+  - Diecisiete artículos, con DOI resueltos en OpenAlex y metadatos comprobados en Crossref o en arXiv: Cleve et al., Kitaev, Coppersmith, Brassard et al., Boyer et al., Zalka, RSA, Beauregard, Gidney y Ekerå, Gidney, Martín-López et al., Smolin et al., Boudot et al., McClean et al., Cerezo et al., Schuld et al. y Mitarai et al.
+  - Cuatro páginas de la documentación de Qiskit, consultadas: `QFTGate`, `grover_operator`, `UnitaryGate` y `StatevectorEstimator`.
+- **Estilo:** en móvil, las etiquetas de cita pueden partirse en varias líneas. Así no se desbordan las largas, como «National Institute of Standards and Technology».

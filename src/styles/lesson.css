@@ -133,6 +133,7 @@ td.mono, th.mono { font-family: var(--font-mono); }
 /* Citas y términos */
 a.cite { font-family: var(--font-sans); font-size: 0.82em; text-decoration: none; white-space: nowrap; }
 a.cite:hover { text-decoration: underline; }
+@media (max-width: 640px) { a.cite { white-space: normal; } }   /* etiquetas largas (p. ej., organismos) no deben desbordar en móvil */
 a.term { color: inherit; text-decoration: underline dotted var(--accent); text-underline-offset: 0.2em; }
 
 .pending-note { border: 1px dashed var(--rule-strong); border-radius: var(--radius); padding: var(--space-4) var(--space-5); background: var(--surface); }

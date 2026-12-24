@@ -252,34 +252,34 @@ export const modules = [
       {
         title: 'Introducción',
         lessons: [
-          L('que-es-algoritmo-cuantico', '¿Qué es un algoritmo cuántico? Oráculos e interferencia', ['Qué es un algoritmo cuántico', 'Diferencia entre algoritmo y protocolo', 'Oráculos', 'Interferencia']),
-          L('amplificacion-amplitudes', 'Amplificación de amplitudes', ['Amplificación de amplitudes']),
-          L('qft', 'Transformada cuántica de Fourier', ['Transformada cuántica de Fourier']),
-          L('estimacion-fase', 'Estimación de fase', ['Estimación de fase']),
+          L('que-es-algoritmo-cuantico', '¿Qué es un algoritmo cuántico? Oráculos e interferencia', ['Qué es un algoritmo cuántico', 'Diferencia entre algoritmo y protocolo', 'Oráculos', 'Interferencia'], { load: () => import('./module-07/que-es-algoritmo-cuantico.js'), minutes: 40 }),
+          L('amplificacion-amplitudes', 'Amplificación de amplitudes', ['Amplificación de amplitudes'], { load: () => import('./module-07/amplificacion-amplitudes.js'), minutes: 35 }),
+          L('qft', 'Transformada cuántica de Fourier', ['Transformada cuántica de Fourier'], { load: () => import('./module-07/qft.js'), minutes: 40 }),
+          L('estimacion-fase', 'Estimación de fase', ['Estimación de fase'], { load: () => import('./module-07/estimacion-fase.js'), minutes: 40 }),
         ],
       },
       {
         title: 'Algoritmo de Grover',
         lessons: [
-          L('grover-problema', 'Búsqueda no estructurada y ventaja cuadrática', ['Problema de búsqueda no estructurada', 'Solución clásica', 'Ventaja cuadrática']),
-          L('grover-oraculo-difusion', 'Oráculo, difusión e iteraciones', ['Oráculo', 'Marcado de soluciones', 'Operador de difusión', 'Amplificación de amplitudes', 'Número de iteraciones', 'Circuito', 'Ejemplo manual']),
-          L('grover-qiskit', 'Grover en Qiskit, resultados y limitaciones', ['Implementación en Qiskit', 'Resultados', 'Limitaciones', 'Aplicaciones']),
+          L('grover-problema', 'Búsqueda no estructurada y ventaja cuadrática', ['Problema de búsqueda no estructurada', 'Solución clásica', 'Ventaja cuadrática'], { load: () => import('./module-07/grover-problema.js'), minutes: 30 }),
+          L('grover-oraculo-difusion', 'Oráculo, difusión e iteraciones', ['Oráculo', 'Marcado de soluciones', 'Operador de difusión', 'Amplificación de amplitudes', 'Número de iteraciones', 'Circuito', 'Ejemplo manual'], { load: () => import('./module-07/grover-oraculo-difusion.js'), minutes: 45 }),
+          L('grover-qiskit', 'Grover en Qiskit, resultados y limitaciones', ['Implementación en Qiskit', 'Resultados', 'Limitaciones', 'Aplicaciones'], { load: () => import('./module-07/grover-qiskit.js'), minutes: 40 }),
         ],
       },
       {
         title: 'Algoritmo de Shor',
         lessons: [
-          L('shor-motivacion', 'Factorización e importancia criptográfica', ['Factorización', 'Importancia criptográfica']),
-          L('shor-periodo', 'Búsqueda de período y aritmética modular', ['Búsqueda de período', 'Aritmética modular', 'Reducción del problema']),
-          L('shor-circuito', 'Circuito, QFT, estimación de fase y procesamiento clásico', ['Transformada cuántica de Fourier', 'Estimación de fase', 'Circuito', 'Procesamiento clásico', 'Ejemplo numérico', 'Implementación educativa']),
-          L('shor-recursos-rsa', 'Recursos necesarios e implicaciones para RSA', ['Recursos necesarios', 'Limitaciones actuales', 'Implicaciones para RSA']),
+          L('shor-motivacion', 'Factorización e importancia criptográfica', ['Factorización', 'Importancia criptográfica'], { load: () => import('./module-07/shor-motivacion.js'), minutes: 30 }),
+          L('shor-periodo', 'Búsqueda de período y aritmética modular', ['Búsqueda de período', 'Aritmética modular', 'Reducción del problema'], { load: () => import('./module-07/shor-periodo.js'), minutes: 40 }),
+          L('shor-circuito', 'Circuito, QFT, estimación de fase y procesamiento clásico', ['Transformada cuántica de Fourier', 'Estimación de fase', 'Circuito', 'Procesamiento clásico', 'Ejemplo numérico', 'Implementación educativa'], { load: () => import('./module-07/shor-circuito.js'), minutes: 50 }),
+          L('shor-recursos-rsa', 'Recursos necesarios e implicaciones para RSA', ['Recursos necesarios', 'Limitaciones actuales', 'Implicaciones para RSA'], { load: () => import('./module-07/shor-recursos-rsa.js'), minutes: 35 }),
         ],
       },
       {
         title: 'Algoritmos variacionales híbridos',
         lessons: [
-          L('circuitos-variacionales', 'Circuitos parametrizados y variacionales', ['Circuitos parametrizados', 'Circuitos variacionales']),
-          L('programas-hibridos', 'Programas híbridos clásico-cuánticos', ['Programas híbridos']),
+          L('circuitos-variacionales', 'Circuitos parametrizados y variacionales', ['Circuitos parametrizados', 'Circuitos variacionales'], { load: () => import('./module-07/circuitos-variacionales.js'), minutes: 40 }),
+          L('programas-hibridos', 'Programas híbridos clásico-cuánticos', ['Programas híbridos'], { load: () => import('./module-07/programas-hibridos.js'), minutes: 45 }),
         ],
       },
     ],

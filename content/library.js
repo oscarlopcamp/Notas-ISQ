@@ -124,8 +124,16 @@ export const concepts = [
   { q: '¿Cómo aplico una compuerta según el resultado de una medición?', lesson: 'teleportacion', term: 'circuito-dinamico', tags: ['qiskit', 'if_test', 'circuitos dinámicos'] },
   { q: '¿Qué es la codificación superdensa?', lesson: 'superdense-coding', term: 'codificacion-superdensa', tags: ['protocolos', 'superdense coding'] },
   // Módulo 7
-  { q: '¿Cómo funciona Grover?', lesson: 'grover-oraculo-difusion', tags: ['algoritmos', 'grover'] },
-  { q: '¿Cómo funciona Shor?', lesson: 'shor-periodo', tags: ['algoritmos', 'shor'] },
+  { q: '¿Qué es un oráculo en un algoritmo cuántico?', lesson: 'que-es-algoritmo-cuantico', term: 'oraculo', tags: ['algoritmos', 'oráculo', 'deutsch-jozsa'] },
+  { q: '¿Un algoritmo cuántico prueba todas las respuestas a la vez?', lesson: 'que-es-algoritmo-cuantico', term: 'algoritmo-cuantico', tags: ['algoritmos', 'interferencia'] },
+  { q: '¿Qué es la transformada cuántica de Fourier?', lesson: 'qft', term: 'qft', tags: ['algoritmos', 'qft', 'fourier'] },
+  { q: '¿Qué es la estimación de fase?', lesson: 'estimacion-fase', term: 'estimacion-de-fase', tags: ['algoritmos', 'autovalores', 'qpe'] },
+  { q: '¿Cuánto más rápido busca Grover?', lesson: 'grover-problema', term: 'busqueda-no-estructurada', tags: ['algoritmos', 'grover', 'búsqueda'] },
+  { q: '¿Cómo funciona Grover?', lesson: 'grover-oraculo-difusion', term: 'operador-de-difusion', tags: ['algoritmos', 'grover'] },
+  { q: '¿Cómo funciona Shor?', lesson: 'shor-periodo', term: 'algoritmo-de-shor', tags: ['algoritmos', 'shor'] },
+  { q: '¿Cuántos qubits hacen falta para romper RSA?', lesson: 'shor-recursos-rsa', term: 'algoritmo-de-shor', tags: ['shor', 'rsa', 'recursos'] },
+  { q: '¿Qué es un algoritmo variacional?', lesson: 'circuitos-variacionales', term: 'circuito-variacional', tags: ['variacional', 'vqe', 'qaoa'] },
+  { q: '¿Cómo se calcula el gradiente de un circuito?', lesson: 'programas-hibridos', term: 'desplazamiento-de-parametros', tags: ['variacional', 'híbrido', 'optimización'] },
   // Módulo 8
   { q: '¿Qué es la ingeniería de software cuántico?', lesson: 'que-es-isq', tags: ['isq'] },
   { q: '¿Cómo se prueba un programa cuántico?', lesson: 'pruebas-cuanticas', tags: ['pruebas'] },

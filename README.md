@@ -17,11 +17,11 @@ Combina libro de texto, curso autodidacta, laboratorio de simulaciones, glosario
 | 4 | Módulo 4 (Python y Qiskit): 8 lecciones | **Terminada** |
 | 5 | Módulo 5 (matemáticas): 12 lecciones | **Terminada** |
 | 6 | Módulo 6 (protocolos de comunicación): 4 lecciones | **Terminada** |
-| 6b | Módulo 7 (algoritmos: Grover, Shor y algoritmos variacionales) | Pendiente |
+| 6b | Módulo 7 (algoritmos: oráculos, QFT, estimación de fase, Grover, Shor y algoritmos variacionales): 13 lecciones | **Terminada** |
 | 7 | Módulo 8 (ingeniería de software cuántico: ciclo de vida, diseño, arquitectura, pruebas, depuración, despliegue y mantenimiento) | Pendiente |
 | 8 | Revisión integral | Pendiente |
 
-El índice muestra el programa completo (8 módulos, 91 lecciones). Están publicados completos el Módulo 1 (11 lecciones, de repaso), el Módulo 2 (6 lecciones), el Módulo 3 (19 lecciones, de «El qubit» a «Refrigeración, control, conectividad y simuladores»), el Módulo 4 (8 lecciones de programación con Qiskit), el Módulo 5 (12 lecciones de matemáticas) y el Módulo 6 (4 lecciones de protocolos de comunicación). Las demás lecciones aparecen como «pendiente» con los temas que cubrirán, sin contenido provisional.
+El índice muestra el programa completo (8 módulos, 91 lecciones). Están publicados completos el Módulo 1 (11 lecciones, de repaso), el Módulo 2 (6 lecciones), el Módulo 3 (19 lecciones, de «El qubit» a «Refrigeración, control, conectividad y simuladores»), el Módulo 4 (8 lecciones de programación con Qiskit), el Módulo 5 (12 lecciones de matemáticas), el Módulo 6 (4 lecciones de protocolos de comunicación) y el Módulo 7 (13 lecciones de algoritmos cuánticos). Las demás lecciones aparecen como «pendiente» con los temas que cubrirán, sin contenido provisional.
 
 ## Código editable y ejecutable
 

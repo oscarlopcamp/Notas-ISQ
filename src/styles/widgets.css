@@ -881,3 +881,52 @@
 .tb-wrap { overflow-x: auto; margin: var(--space-2) 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .tb-table { border: 1px solid var(--rule); }
 .tb-table th { color: var(--muted); font-weight: 500; }
+
+/* ---------- Módulo 7: algoritmos ---------- */
+.al-svg { width: 100%; height: auto; display: block; margin: var(--space-2) 0; }
+.al-heat { max-width: 320px; }
+.al-heat.click { cursor: crosshair; }
+.al-axis { stroke: var(--rule-strong); stroke-width: 1; }
+.al-grid { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 4; }
+.al-tick, .al-label, .al-val { font: 10px var(--font-mono); fill: var(--muted); }
+.al-label { fill: var(--ink-2); }
+.al-bar { fill: var(--muted); }
+.al-bar.neg { fill: var(--warn); }
+.al-bar.hi { fill: var(--accent); }
+.al-hit { fill: transparent; cursor: pointer; }
+.al-hit:hover, .al-hit:focus { fill: var(--accent-soft); fill-opacity: 0.45; outline: none; }
+.al-mean { stroke: var(--ok); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.al-line { fill: none; stroke: var(--accent); stroke-width: 2; }
+.al-line.alt { stroke: var(--warn); stroke-dasharray: 5 3; }
+.al-line.muted { stroke: var(--muted); stroke-width: 1.2; }
+.al-dot { fill: var(--accent); }
+.al-dot.alt { fill: var(--warn); }
+.al-marker { fill: var(--surface); stroke: var(--bad); stroke-width: 2.5; }
+.al-cell { fill: var(--accent); shape-rendering: crispEdges; }
+.al-path { fill: none; stroke: var(--bad); stroke-width: 1.6; }
+.al-path-dot { fill: var(--bad); }
+.al-truth { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; margin: var(--space-2) 0; }
+.al-truth .chip { justify-content: center; padding-left: 0; padding-right: 0; }
+.al-truth small { display: block; text-align: center; font: 0.7rem var(--font-mono); color: var(--muted); }
+.al-cell-in { display: grid; gap: 2px; min-width: 0; }
+.al-steps { display: grid; gap: var(--space-2); }
+.al-step-title { font: 600 0.8rem var(--font-mono); color: var(--muted); margin: var(--space-2) 0 0; }
+.al-dials { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.al-dial { display: grid; justify-items: center; gap: 2px; font: 0.7rem var(--font-mono); color: var(--muted); }
+.al-dial svg { width: 100%; max-width: 54px; height: auto; }
+.al-dial circle { fill: none; stroke: var(--rule-strong); }
+.al-dial line { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.al-dial circle.al-dial-c { fill: var(--accent); stroke: none; }
+.al-boxes { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; margin: var(--space-2) 0; }
+.al-box { aspect-ratio: 1; border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--surface-2); font: 0.75rem var(--font-mono); color: var(--ink-2); cursor: pointer; padding: 0; }
+.al-box:disabled { cursor: default; }
+.al-box.open { background: var(--bg); color: var(--muted); }
+.al-box.found { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+.al-range { display: grid; grid-template-columns: minmax(8rem, auto) 1fr 4.5rem; gap: var(--space-2); align-items: center; font-size: 0.88rem; margin: var(--space-1) 0; }
+.al-range output { font-family: var(--font-mono); text-align: right; }
+.al-grid2 { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+@media (max-width: 640px) { .al-grid2 { grid-template-columns: minmax(0, 1fr); } .al-range { grid-template-columns: 1fr 4.5rem; } .al-range > span { grid-column: 1 / -1; } }
+.al-seq { display: flex; flex-wrap: wrap; gap: 4px; margin: var(--space-2) 0; }
+.al-seq span { min-width: 2.2rem; padding: 2px 4px; text-align: center; border: 1px solid var(--rule); border-radius: 4px; font: 0.8rem var(--font-mono); background: var(--bg); }
+.al-seq span.one { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.al-seq small { display: block; font-size: 0.65rem; color: var(--muted); }

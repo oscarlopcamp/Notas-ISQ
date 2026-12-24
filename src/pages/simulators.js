@@ -5,8 +5,6 @@ import { breadcrumbs, setTitle } from '../components/ui.js';
 
 // Simuladores previstos en el programa que aún no están implementados.
 const PLANNED = [
-  ['Amplificación de amplitudes (Grover)', 7],
-  ['QFT y búsqueda de período (Shor)', 7],
   ['Arquitecturas híbridas y ciclo de vida', 8],
 ];
 
