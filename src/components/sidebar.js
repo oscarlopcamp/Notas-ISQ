@@ -6,7 +6,7 @@ import { store } from '../utils/storage.js';
 
 const EXTRA = [
   ['#/biblioteca', 'Biblioteca'],
-  ['#/tutoriales', 'Tutoriales'],
+  ['#/tutoriales', 'Guía de programación'],
   ['#/simuladores', 'Simuladores'],
   ['#/glosario', 'Glosario'],
   ['#/referencias', 'Referencias'],

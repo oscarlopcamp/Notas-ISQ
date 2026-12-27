@@ -21,7 +21,7 @@ Combina libro de texto, curso autodidacta, laboratorio de simulaciones, glosario
 | 7 | Módulo 8 (ingeniería de software cuántico: ciclo de vida, requisitos, diseño, arquitectura, pruebas, depuración, verificación, despliegue, operación y mantenimiento): 18 lecciones | **Terminada** |
 | 8 | Revisión integral: enlaces, citas, simuladores, glosario y pruebas de todo el libro | **Terminada** |
 
-El libro está completo: 8 módulos y 91 lecciones publicadas, con 109 simuladores interactivos, 170 términos de glosario y 187 referencias verificadas. Todos los programas de Python se ejecutan en el navegador (Pyodide) y sus salidas se comprobaron con CPython 3.14; los recuadros de Qiskit se ejecutaron con Qiskit 2.6.3.
+El libro está completo: 8 módulos y 91 lecciones publicadas, con 109 simuladores interactivos, 170 términos de glosario y 190 referencias verificadas. Todos los programas de Python se ejecutan en el navegador (Pyodide) y sus salidas se comprobaron con CPython 3.14; los recuadros de Qiskit se ejecutaron con Qiskit 2.6.3.
 
 ## Código editable y ejecutable
 
@@ -77,7 +77,8 @@ src/
 content/
   curriculum.js            Índice del libro: módulos, unidades y lecciones
   module-01/…              Contenido de cada lección, como datos
-  glossary.js, library.js, tutorials.js
+  glossary.js, library.js
+  tutorials.js             Guía de programación: tareas y la lección que las resuelve
 references/references.js   Biblioteca académica con estado de verificación
 tests/                     Pruebas en el navegador
 tools/                     Servidor de desarrollo y ejecutor de pruebas
@@ -105,9 +106,15 @@ Decisiones principales:
 
 Navegación completa con teclado (atajo `/` para buscar, enlace para saltar al contenido, foco visible), controles con etiquetas accesibles, contraste en ambos temas, tamaño de letra ajustable, respeto de `prefers-reduced-motion` y fórmulas con MathML para lectores de pantalla.
 
+## Autoría y cómo citar
+
+Autor: Oscar Alejandro López Campero.
+
+> López Campero, O. A. (2026). *Del bit al qubit: ingeniería de software cuántico* [Libro interactivo]. https://oscarlopcamp.github.io/Notas-ISQ/
+
 ## Limitaciones conocidas
 
 - La ejecución en el navegador usa Python 3.12 (Pyodide) y necesita conexión la primera vez. No admite `input()` interactivo ni bibliotecas que no estén en Pyodide. Qiskit no existe para Pyodide: en el Módulo 4, el código ejecutable es Python puro que imita a Qiskit, y el programa equivalente con Qiskit se muestra para ejecutarlo en local (comprobado con Qiskit 2.6.3 y Qiskit Aer 0.18.4).
 - El progreso no se sincroniza entre dispositivos (se puede exportar como JSON desde «Mi progreso»).
 - La MiniCPU de la lección 1.9 es un procesador educativo propio, no una ISA real; la lección lo indica y la compara con RISC-V.
-- Los simuladores cuánticos del Módulo 3 son propios: calculan exactamente el vector de estado de pocos qubits (hasta 3 en el editor de circuitos). Los modelos de ruido (decoherencia, histogramas con ruido, código de repetición) son simplificados y lo indican en su pie. La página «Simuladores» enumera los previstos para los módulos siguientes.
+- Los simuladores cuánticos del Módulo 3 son propios: calculan exactamente el vector de estado de pocos qubits (hasta 3 en el editor de circuitos). Los modelos de ruido (decoherencia, histogramas con ruido, código de repetición) son simplificados y lo indican en su pie.

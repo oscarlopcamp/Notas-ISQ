@@ -4,22 +4,18 @@ import { lessonById } from '../../content/curriculum.js';
 import { breadcrumbs, setTitle } from '../components/ui.js';
 
 export function render(main) {
-  setTitle('Tutoriales');
+  setTitle('Guía de programación');
   main.append(h('div', { class: 'page' },
-    breadcrumbs([['Inicio', '#/'], ['Tutoriales']]),
-    h('h1', {}, 'Tutoriales guiados'),
-    h('p', { class: 'lede' }, 'Tutoriales de programación cuántica con Python y Qiskit, pensados para ejecutarse en tu propio entorno.'),
-    h('p', {}, 'Cada tutorial incluirá: objetivo, explicación conceptual, circuito visual, código completo, explicación línea por línea, resultado esperado, interpretación, errores frecuentes y referencias a la documentación oficial vigente.'),
-    h('aside', { class: 'callout warning' },
-      h('div', { class: 'callout-title' }, 'Estado'),
-      h('p', {}, 'Los tutoriales de Qiskit se desarrollarán en la Etapa 5. Se publicarán solo después de ejecutar el código con la versión vigente de Qiskit y registrar la versión utilizada; la plataforma no simula la ejecución de Python. Mientras tanto, la lección 1.1 contiene ejemplos de Python estándar con su salida real.')),
-    h('h2', {}, 'Tutoriales previstos'),
+    breadcrumbs([['Inicio', '#/'], ['Guía de programación']]),
+    h('h1', {}, 'Guía de programación'),
+    h('p', { class: 'lede' }, '¿Qué quieres programar? Elige una tarea y ve directamente a la lección que la explica, con su código.'),
+    h('p', {}, 'El código en Python puro se edita y se ejecuta en el navegador. Los programas con Qiskit se ejecutan en tu equipo; la lección ', h('a', { href: '#/leccion/entorno-desarrollo' }, `${lessonById('entorno-desarrollo').number} ${lessonById('entorno-desarrollo').title}`), ' explica cómo prepararlo.'),
+    h('h2', {}, 'Tareas'),
     h('ul', { class: 'toc-list' }, tutorials.map((t, i) => {
       const l = lessonById(t.lesson);
-      return h('li', {}, h('div', { class: 'toc-row' },
-        h('span', { class: 'num' }, `T${i + 1}`),
-        h('span', { class: 'title' }, t.title, h('span', { class: 'desc', html: `Asociado a la lección <a href="#/leccion/${l.id}">${l.number} ${l.title}</a>` })),
-        h('span', { class: 'meta' }, h('span', { class: 'badge pending' }, 'Pendiente'))));
+      return h('li', {}, h('a', { class: 'toc-row', href: `#/leccion/${l.id}` },
+        h('span', { class: 'num' }, String(i + 1)),
+        h('span', { class: 'title' }, t.title, h('span', { class: 'desc' }, `Lección ${l.number} · ${l.title}`))));
     })),
   ));
 }

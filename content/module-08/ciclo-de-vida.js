@@ -1,17 +1,18 @@
 // Lección 8.2 — El ciclo de vida del software cuántico
 // Salida de código obtenida con CPython 3.14 (2026-12-24). Las fases siguen a Weder, Barzen,
-// Leymann y Vietz (2022), capítulo «Quantum Software Development Lifecycle».
+// Leymann y Vietz (2022), capítulo «Quantum Software Development Lifecycle». Los modelos de proceso,
+// a Royce (1970), Boehm (1988) y Boehm et al. (2014).
 
 export default {
   id: 'ciclo-de-vida',
   title: 'El ciclo de vida del software cuántico',
   lede: 'Un sistema con componentes cuánticos pasa por las fases de siempre: requisitos, diseño, implementación, pruebas, despliegue y operación. Pero añade decisiones que no existen en el software clásico, como qué parte será cuántica, en qué equipo se ejecuta o cómo se mitiga el ruido, y dentro de él se abre otro ciclo: el de cada circuito.',
-  updated: '2026-12-24',
+  updated: '2026-12-27',
   essentials: [
     'El ciclo de una aplicación cuántica tiene ocho fases: requisitos, división clásico-cuántica, arquitectura y diseño, implementación, pruebas, despliegue, observabilidad y análisis.',
     'La fase nueva más importante es la división clásico-cuántica: decidir qué se ejecuta en la QPU y qué en la computadora clásica.',
     'Cada circuito tiene su propio ciclo: implementación independiente del hardware, pruebas, enriquecimiento con los datos, selección del equipo, compilación, ejecución y mitigación de errores.',
-    'Es un ciclo iterativo: el hardware y los algoritmos cambian, y lo que hoy no compensa puede compensar mañana. Las metodologías ágiles encajan bien con esa incertidumbre.',
+    'Es un ciclo iterativo: el hardware y los algoritmos cambian, y lo que hoy no compensa puede compensar mañana. Los modelos guiados por el riesgo, como la espiral, y las metodologías ágiles encajan bien con esa incertidumbre.',
   ],
 
   context: {
@@ -24,7 +25,7 @@ export default {
   objectives: [
     'Enumerar y describir las fases del ciclo de vida de una aplicación cuántica y de un circuito.',
     'Explicar qué decisiones son específicas del software cuántico.',
-    'Relacionar el ciclo con modelos de proceso clásicos y con metodologías ágiles.',
+    'Comparar los modelos en cascada, en espiral, ICSM y ágil, y explicar cuáles encajan con un proyecto cuántico.',
   ],
 
   prerequisites: { lessons: ['que-es-isq', 'transpilacion-hardware'], knowledge: [] },
@@ -74,9 +75,25 @@ export default {
         },
         {
           id: 'procesos',
-          title: 'Modelos de proceso y metodologías ágiles',
+          title: 'Modelos de proceso: cascada, espiral, ICSM y ágil',
           blocks: [
-            { type: 'p', text: 'El ciclo describe <em>qué</em> fases hay, no <em>cómo</em> se organizan en el tiempo. Un modelo en cascada, que recorre las fases una vez, encaja mal con la computación cuántica actual: el hardware cambia cada pocos meses, la viabilidad es incierta y a menudo hay que volver a la división clásico-cuántica cuando un circuito resulta demasiado profundo.' },
+            { type: 'p', text: 'El ciclo describe <em>qué</em> fases hay, no <em>cómo</em> se organizan en el tiempo. De eso se ocupan los <b>modelos de proceso</b>. Estos son cuatro de los más conocidos, y lo que pasa al usarlos en un proyecto con un componente cuántico:' },
+            { type: 'table', head: ['Modelo', 'Idea', 'En un proyecto cuántico'], rows: [
+              ['Cascada', 'Las fases se recorren en orden, una después de otra', 'Encaja mal: la viabilidad se comprueba tarde, cuando cambiar la división clásico-cuántica ya es caro'],
+              ['Espiral [@boehm1988]', 'Se avanza en ciclos, y en cada uno se atiende primero el mayor riesgo', 'Encaja bien: el primer riesgo suele ser si el circuito cabe en el hardware y compensa'],
+              ['ICSM, espiral de compromiso incremental [@boehm2014]', 'Los recursos se comprometen poco a poco, según la evidencia y el riesgo', 'Encaja bien: permite parar pronto si no hay evidencia de que el componente cuántico compense'],
+              ['Ágil', 'Iteraciones cortas que entregan algo utilizable y recogen opiniones', 'Útil para la parte clásica y los prototipos; por sí solo no dice cuándo abandonar la vía cuántica'],
+            ], caption: 'La última columna es una valoración didáctica de este libro, no un resultado de las obras citadas.' },
+            { type: 'p', text: 'El ICSM no obliga a seguir un único proceso. Se apoya en cuatro principios: guiarse por el valor para las partes interesadas, comprometer recursos de forma incremental y con responsables claros, trabajar en varias disciplinas a la vez y decidir según la evidencia y el riesgo. Antes de desarrollar, define el sistema en tres fases: exploración, valoración y fundamentos [@boehm2014].' },
+            { type: 'callout', kind: 'note', title: 'Ejemplo: las tres primeras fases en la planificación de rutas', blocks: [
+              { type: 'list', ordered: true, items: [
+                '<b>Exploración:</b> ¿hay un problema que valga la pena? Se mide cuánto tarda y qué calidad da el método clásico actual.',
+                '<b>Valoración:</b> ¿hay alguna opción viable? Se prueba un caso pequeño en simulador y se estiman qubits, profundidad y coste.',
+                '<b>Fundamentos:</b> ¿la arquitectura aguanta? Se ejecuta un prototipo en hardware y se fija la interfaz con la parte clásica.',
+              ] },
+              { type: 'p', text: 'Al final de cada fase se decide con lo medido: seguir, ajustar o continuar solo con la solución clásica. Dejar la vía cuántica en la primera fase es un buen resultado: se ha evitado un gasto mayor.' },
+            ] },
+            { type: 'p', text: 'Los modelos se pueden combinar. Sea cual sea el elegido, en un proyecto cuántico conviene mantener cuatro prácticas:' },
             { type: 'list', items: [
               '<b>Iteraciones cortas con prototipos</b> en simulador antes de comprometerse con hardware.',
               '<b>Criterios de salida medibles</b> en cada iteración: ¿mejora a la alternativa clásica? ¿con qué coste?',
@@ -150,6 +167,7 @@ equipo elegido: B   éxito estimado: 0.986` },
   },
 
   misconceptions: [
+    { myth: '«Royce propuso la cascada como un proceso de una sola pasada».', reality: 'Su artículo de 1970 describe esa secuencia, pero advierte que aplicarla tal cual es arriesgado y añade pasos para reducir el riesgo [@royce1970].' },
     { myth: '«El ciclo de vida cuántico es el clásico con una fase de “programar en Qiskit”».', reality: 'Añade la división clásico-cuántica, la selección de hardware, el enriquecimiento con datos y la mitigación de errores, y un ciclo propio para cada circuito [@weder2022].' },
     { myth: '«Una vez decidida la división clásico-cuántica, no se toca».', reality: 'Es de las decisiones que más a menudo se revisan: cuando un circuito es demasiado profundo o cuando el hardware mejora.' },
     { myth: '«Conviene escribir el circuito para el equipo que se usará».', reality: 'Mejor independiente del hardware y de los datos, y adaptarlo al final, cuando se conoce la calibración.' },
@@ -159,12 +177,13 @@ equipo elegido: B   éxito estimado: 0.986` },
     'El ciclo de una aplicación cuántica: requisitos, división clásico-cuántica, diseño, implementación, pruebas, despliegue, observabilidad y análisis [@weder2022].',
     'Cada circuito tiene su ciclo: implementación independiente, pruebas, enriquecimiento, selección de hardware, compilación, ejecución y mitigación.',
     'El presupuesto de error (1 − ε)^G es una primera criba para decidir si hay que volver atrás.',
-    'La incertidumbre del hardware favorece procesos iterativos con la alternativa clásica siempre disponible.',
+    'La incertidumbre del hardware favorece procesos iterativos y guiados por el riesgo, como la espiral y el ICSM, con la alternativa clásica siempre disponible [@boehm1988; @boehm2014].',
   ],
 
   exercises: [
     { level: 'comprender', question: '¿En qué fase se decide si un problema de autovalores se resuelve con estimación de fase o con un algoritmo variacional?', answer: 'En la división del ciclo del circuito: algoritmo puramente cuántico (estimación de fase) o híbrido (variacional).' },
     { level: 'comprender', question: '¿Por qué el enriquecimiento va después de las pruebas del circuito?', answer: 'Porque el circuito se prueba de forma independiente de los datos; el enriquecimiento añade la preparación del estado y los oráculos de cada problema concreto, que se generan cada vez.' },
+    { level: 'comprender', question: 'Tras tres semanas, un prototipo en simulador muestra que el circuito necesitaría diez veces más CNOT de las que admite el hardware. ¿Qué harías en un modelo en cascada y qué en uno guiado por el riesgo?', answer: 'En cascada, el problema suele aparecer en las pruebas, con el diseño ya cerrado, y obliga a rehacer fases completas. En la espiral o el ICSM, la viabilidad se comprueba al principio: con esa evidencia se decide reducir el problema, cambiar de algoritmo o seguir solo con la solución clásica, antes de gastar más.' },
     { level: 'matematico', question: 'Con ε = 0,005, ¿cuántas CNOT puede tener un circuito para que la probabilidad sin errores sea al menos del 50 %?', answer: '$0{,}995^G \\ge 0{,}5$ ⇒ $G \\le \\ln 0{,}5 / \\ln 0{,}995 \\approx 138$.' },
     { level: 'implementar', question: 'Añade a <code>ciclo_circuito.py</code> un equipo D con 4 qubits y error 0,005. ¿Cuál se elige ahora?', answer: 'D: es válido (4 qubits ≥ 3) y tiene menos error que A y B. El éxito estimado sube a 0,995² ≈ 0,990.' },
   ],
@@ -172,6 +191,9 @@ equipo elegido: B   éxito estimado: 0.986` },
   references: [
     { key: 'weder2022', use: 'Ciclo de vida de aplicaciones cuánticas híbridas y ciclo de los circuitos.' },
     { key: 'weder2020', use: 'Primera propuesta del ciclo de vida del software cuántico.' },
+    { key: 'royce1970', use: 'Origen de la secuencia en cascada y sus advertencias.' },
+    { key: 'boehm1988', use: 'Modelo en espiral.' },
+    { key: 'boehm2014', use: 'ICSM: principios y fases de definición.' },
     { key: 'temme2017', use: 'Mitigación de errores.' },
   ],
 

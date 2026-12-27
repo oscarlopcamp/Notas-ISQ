@@ -32,7 +32,7 @@ export function render(main) {
     h('div', { class: 'level-legend' },
       h('div', {}, h('strong', {}, '1 · Comprender'), 'Intuición, analogías, diagramas y simulaciones, con comparaciones con la computación clásica.'),
       h('div', {}, h('strong', {}, '2 · Entender matemáticamente'), 'La idea con números y ejemplos sencillos; las demostraciones, en un apartado opcional.'),
-      h('div', {}, h('strong', {}, '3 · Implementar'), 'Código en Python (y, desde el Módulo 4, Qiskit) que puedes editar y ejecutar en el propio navegador, con su resultado esperado.')),
+      h('div', {}, h('strong', {}, '3 · Implementar'), 'Código en Python que puedes editar y ejecutar en el propio navegador, con su resultado esperado. Desde el Módulo 4 se añade el programa equivalente con Qiskit, para ejecutarlo en tu equipo.')),
 
     h('h3', {}, 'Dos formas de usarlo'),
     h('div', { class: 'two-col' },
@@ -54,5 +54,9 @@ export function render(main) {
       ? `Las ${total} lecciones de los ocho módulos están publicadas. Solo se publicaron con su contenido, sus ejemplos de código y sus referencias verificados.`
       : `La plataforma se construye por etapas y solo publica lecciones cuyo contenido, ejemplos y referencias se han verificado. Actualmente hay ${available} de ${total} lecciones disponibles; el resto aparece en el índice marcado como «pendiente», con los temas que cubrirá.`),
     h('p', { class: 'muted' }, 'Las referencias académicas incluyen el método y la fecha de verificación. Los recuadros de cada lección distinguen el conocimiento establecido de los modelos simplificados, los resultados experimentales, las propuestas de investigación y los problemas abiertos.'),
+
+    h('h2', {}, 'Autoría y cómo citar'),
+    h('p', {}, 'Autor: Oscar Alejandro López Campero.'),
+    h('p', { class: 'small' }, 'López Campero, O. A. (2026). ', h('em', {}, 'Del bit al qubit: ingeniería de software cuántico'), ' [Libro interactivo]. ', h('a', { href: 'https://oscarlopcamp.github.io/Notas-ISQ/' }, 'https://oscarlopcamp.github.io/Notas-ISQ/')),
   ));
 }

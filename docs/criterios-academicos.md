@@ -15,12 +15,12 @@
 ## Código
 
 - Todo fragmento de código con salida se **ejecuta** y su salida se copia literalmente. En el archivo de la lección se anotan el intérprete y la fecha.
-- El código de Qiskit (Etapa 5) se comprobará con la versión vigente y se indicará qué versión se usó. No se usan APIs obsoletas.
-- La plataforma no simula ejecuciones de Python. Los simuladores JavaScript documentan sus capacidades y limitaciones.
+- El código de Qiskit se comprueba con la versión vigente y se indica qué versión se usó. No se usan APIs obsoletas.
+- El código en Python puro se ejecuta de verdad en el navegador, con Pyodide. El de Qiskit se muestra para ejecutarlo en local. Los simuladores JavaScript documentan sus capacidades y limitaciones.
 
 ## Contenido
 
-Antes de publicar una lección se revisa (sección 12 del encargo original):
+Antes de publicar una lección se revisa:
 
 1. ¿Por qué necesita aprender esto un ingeniero de software?
 2. ¿Qué conocimientos previos requiere?
@@ -307,3 +307,8 @@ Con criterio pedagógico de lo concreto a lo abstracto (concepto → código →
   - Las pruebas que buscaban lecciones pendientes comprueban ahora que la última lección está publicada.
 - **Pruebas:** pasan las cuatro páginas de pruebas: unidades, interacción, ancho de 360 px y ejecución de los programas en Pyodide.
 
+
+## Ampliación de la lección 8.2 (2026-12-27)
+
+- Se amplía la sección de modelos de proceso: cascada, espiral, ICSM y ágil. La valoración de cada modelo para proyectos cuánticos es didáctica y propia del libro, y así se indica.
+- **Referencias nuevas (total: 190):** Boehm (1988), DOI y metadatos en Crossref; Boehm et al. (2014), ISBN, autores e índice en los catálogos de la editorial; Royce (1970), fragmentos del texto y datos de publicación en línea.
