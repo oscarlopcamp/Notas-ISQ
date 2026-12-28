@@ -34,6 +34,28 @@ export const videos = [
       { time: 297, lesson: 'circuitos-logicos' },
     ],
   },
+  {
+    id: 'arquitectura-y-ejecucion',
+    youtube: 'abZNcQ1UDv0',
+    module: 'm01',
+    unit: 'Arquitectura y ejecución',
+    duration: '7:41',
+    parts: [
+      { time: 23, lesson: 'procesador-memoria' },
+      { time: 162, lesson: 'von-neumann' },
+      { time: 311, lesson: 'ejecucion-programas' },
+    ],
+  },
+  {
+    id: 'limites-computacion-clasica',
+    youtube: 'X3YLP_u9FUw',
+    module: 'm01',
+    unit: 'Límites de la computación clásica',
+    duration: '6:34',
+    parts: [
+      { time: 25, lesson: 'limites-complejidad' },
+    ],
+  },
 ];
 
 export const publishedVideos = videos.filter((v) => v.youtube);
