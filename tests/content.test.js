@@ -7,6 +7,7 @@ import { lessons, modules, lessonById } from '../content/curriculum.js';
 import { glossary, glossaryById } from '../content/glossary.js';
 import { concepts } from '../content/library.js';
 import { tutorials } from '../content/tutorials.js';
+import { videos } from '../content/videos.js';
 import { referenceList, references, citationLabel } from '../references/references.js';
 import { widgets } from '../src/visualizations/registry.js';
 import { figures } from '../src/visualizations/figures.js';
@@ -113,6 +114,11 @@ suite('Glosario, biblioteca, tutoriales y referencias', (t) => {
   });
   t('las preguntas de la biblioteca apuntan a lecciones existentes', () => concepts.forEach((c) => assert(lessonById(c.lesson), c.q)));
   t('los tutoriales apuntan a lecciones existentes', () => tutorials.forEach((tu) => assert(lessonById(tu.lesson), tu.id)));
+  t('cada video corresponde a una unidad del índice y sus partes a las lecciones de esa unidad', () => videos.forEach((v) => {
+    const unit = modules.find((m) => m.id === v.module)?.units.find((u) => u.title === v.unit);
+    assert(unit, v.id);
+    assert(v.parts.map((p) => p.lesson).join() === unit.lessons.map((l) => l.id).join(), `${v.id}: las partes no coinciden con las lecciones`);
+  }));
   t('referencias: campos obligatorios y DOI/ISBN/URL verificable', () => {
     referenceList.forEach((r) => {
       ['key', 'type', 'authors', 'title', 'topics', 'verification'].forEach((k) => assert(r[k], `${r.key}: falta ${k}`));

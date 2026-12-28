@@ -78,6 +78,7 @@ content/
   curriculum.js            Índice del libro: módulos, unidades y lecciones
   module-01/…              Contenido de cada lección, como datos
   glossary.js, library.js
+  videos.js                Video de YouTube de cada unidad y en qué segundo empieza cada lección
   tutorials.js             Guía de programación: tareas y la lección que las resuelve
 references/references.js   Biblioteca académica con estado de verificación
 tests/                     Pruebas en el navegador

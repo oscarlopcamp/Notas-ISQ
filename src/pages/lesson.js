@@ -7,6 +7,7 @@ import { store } from '../utils/storage.js';
 import { renderBlocks } from '../components/blocks.js';
 import { createCodeEditor } from '../components/code-editor.js';
 import { breadcrumbs, statusBadge, setTitle } from '../components/ui.js';
+import { lessonVideo } from '../components/video.js';
 import { lessonById, moduleById, nextLesson, previousLesson } from '../../content/curriculum.js';
 import { references, formatReference, SOURCE_TYPES } from '../../references/references.js';
 
@@ -74,6 +75,8 @@ export async function render(main, [id], ctx) {
         lesson.updated ? h('span', {}, `Revisada: ${lesson.updated}`) : null),
       h('div', { class: 'btn-row' }, completeButtons[0], favBtn)),
   );
+  const video = lessonVideo(id);
+  if (video) body.append(video);
 
   // ---------- En 1 minuto: las ideas clave, antes de empezar ----------
   if (lesson.essentials?.length) {

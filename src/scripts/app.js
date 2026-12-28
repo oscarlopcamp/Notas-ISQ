@@ -10,6 +10,7 @@ const routes = [
   [/^\/$/, 'inicio', () => import('../pages/home.js')],
   [/^\/modulo\/([\w-]+)$/, 'modulo', () => import('../pages/module.js')],
   [/^\/leccion\/([\w-]+)$/, 'leccion', () => import('../pages/lesson.js')],
+  [/^\/video\/([\w-]+)$/, 'video', () => import('../pages/video.js')],
   [/^\/biblioteca$/, 'biblioteca', () => import('../pages/library.js')],
   [/^\/tutoriales$/, 'tutoriales', () => import('../pages/tutorials.js')],
   [/^\/simuladores$/, 'simuladores', () => import('../pages/simulators.js')],

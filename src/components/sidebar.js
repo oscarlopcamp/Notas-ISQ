@@ -2,6 +2,7 @@
 
 import { h, clear } from '../utils/dom.js';
 import { modules, lessonById } from '../../content/curriculum.js';
+import { publishedVideos } from '../../content/videos.js';
 import { store } from '../utils/storage.js';
 
 const EXTRA = [
@@ -15,7 +16,9 @@ const EXTRA = [
 
 export function renderSidebar(nav, route) {
   const currentLesson = route.name === 'leccion' ? lessonById(route.params[0]) : null;
-  const currentModule = route.name === 'modulo' ? route.params[0] : currentLesson?.moduleId;
+  const currentModule = route.name === 'modulo' ? route.params[0]
+    : route.name === 'video' ? publishedVideos.find((v) => v.id === route.params[0])?.module
+    : currentLesson?.moduleId;
   const href = `#${route.path}`;
 
   clear(nav);
@@ -29,6 +32,13 @@ export function renderSidebar(nav, route) {
       link(`#/modulo/${mod.id}`, 'Presentación del módulo', href === `#/modulo/${mod.id}`));
     mod.units.forEach((unit) => {
       body.append(h('div', { class: 'nav-unit' }, unit.title));
+      const video = publishedVideos.find((v) => v.module === mod.id && v.unit === unit.title);
+      if (video) {
+        body.append(h('a', {
+          class: 'nav-link nav-lesson nav-video', href: `#/video/${video.id}`,
+          'aria-current': href === `#/video/${video.id}` ? 'page' : null,
+        }, h('span', { class: 'play', 'aria-hidden': 'true' }, '▶'), h('span', {}, 'Video de la sección')));
+      }
       unit.lessons.forEach((lesson) => {
         const state = store.isCompleted(lesson.id) ? 'done' : lesson.status === 'disponible' ? 'available' : 'pending';
         const label = lesson.status === 'pendiente' ? `${lesson.title} (pendiente)` : lesson.title;
